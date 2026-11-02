@@ -36,37 +36,27 @@
 </head>
 <body class="bg-mist text-crimson font-syne antialiased select-none overflow-hidden h-screen w-screen relative">
 
-  <!-- Clean Editorial Navbar (Tailwind CSS - No Border, No Numbers, Red Light Font) -->
+  <!-- Clean Editorial Navbar (Spread Equally Across Screen) -->
   <header class="editorial-nav fixed top-0 left-0 w-full z-50 bg-mist/85 backdrop-blur-md transition-all duration-300" role="banner">
-    <div class="max-w-[1300px] mx-auto px-5 sm:px-8 md:px-12 py-5 flex flex-col md:flex-row items-center justify-between gap-3 md:gap-6">
-      
-      <!-- Brand Monogram (Coordinates Removed) -->
-      <a href="#" class="font-mono text-xs md:text-sm font-normal tracking-[0.16em] uppercase text-crimson hover:opacity-75 transition-opacity flex items-center gap-2" aria-label="Yashaswi Gusain Home">
-        <span class="text-[10px]">▲</span>
-        <span>YG</span>
-      </a>
-
-      <!-- Navigation Links (Red, Light Monospace, No Numbers) -->
-      <nav aria-label="Main Navigation">
-        <ul class="flex items-center gap-5 sm:gap-8 md:gap-12 list-none m-0 p-0">
-          <li>
-            <a href="#about" class="nav-link font-mono text-xs md:text-sm font-normal uppercase tracking-[0.14em] text-crimson hover:opacity-75 transition-opacity whitespace-nowrap">
-              Who is Yashaswi Gusain
-            </a>
-          </li>
-          <li>
-            <a href="#work" class="nav-link font-mono text-xs md:text-sm font-normal uppercase tracking-[0.14em] text-crimson hover:opacity-75 transition-opacity whitespace-nowrap">
-              What he do
-            </a>
-          </li>
-          <li>
-            <a href="#vision" class="nav-link font-mono text-xs md:text-sm font-normal uppercase tracking-[0.14em] text-crimson hover:opacity-75 transition-opacity whitespace-nowrap">
-              What he want to do
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </div>
+    <nav class="w-full px-6 sm:px-10 md:px-16 lg:px-24 py-5" aria-label="Main Navigation">
+      <ul class="flex items-center justify-between w-full list-none m-0 p-0 gap-4">
+        <li class="flex-1 text-left">
+          <a href="#about" class="nav-link font-mono text-xs sm:text-[13px] md:text-sm font-normal uppercase tracking-[0.14em] text-crimson hover:opacity-75 transition-opacity whitespace-nowrap">
+            Who is Yashaswi Gusain
+          </a>
+        </li>
+        <li class="flex-1 text-center">
+          <a href="#work" class="nav-link font-mono text-xs sm:text-[13px] md:text-sm font-normal uppercase tracking-[0.14em] text-crimson hover:opacity-75 transition-opacity whitespace-nowrap">
+            What he do
+          </a>
+        </li>
+        <li class="flex-1 text-right">
+          <a href="#vision" class="nav-link font-mono text-xs sm:text-[13px] md:text-sm font-normal uppercase tracking-[0.14em] text-crimson hover:opacity-75 transition-opacity whitespace-nowrap">
+            What he want to do
+          </a>
+        </li>
+      </ul>
+    </nav>
   </header>
 
   <!-- Editorial Alpinism Main Canvas (Tailwind CSS) -->
