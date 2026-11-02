@@ -3,16 +3,15 @@
    ========================================================================== */
 :root {
   --color-bg: #edf2f4;              /* Ice mist pale background */
-  --color-crimson: #ef233c;         /* Vibrant crimson mountaineering red */
+  --color-crimson: #ef233c;         /* Crimson red */
   --color-crimson-hover: #d90429;
-  --color-crimson-subtle: rgba(239, 35, 60, 0.15);
+  --color-crimson-glow: rgba(239, 35, 60, 0.22);
   --color-crimson-faint: rgba(239, 35, 60, 0.08);
 
   --font-syne: 'Syne', system-ui, -apple-system, sans-serif;
   --font-mono: 'Space Mono', monospace;
 
-  --transition-normal: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ==========================================================================
@@ -39,301 +38,158 @@ html, body {
   width: 100vw;
   height: 100dvh;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   position: relative;
-  padding: clamp(1rem, 4vw, 3rem);
+  padding: clamp(1.2rem, 5vw, 3.5rem);
   user-select: none;
 }
 
 /* ==========================================================================
-   Concept Views (Smooth Tab Switching)
+   Editorial Alpinism Stage
    ========================================================================== */
-.concept-view {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  pointer-events: none;
-  transform: scale(0.97) translateY(12px);
-  transition: opacity var(--transition-slow), transform var(--transition-slow);
-}
-
-.concept-view.active {
-  opacity: 1;
-  pointer-events: auto;
-  transform: scale(1) translateY(0);
-}
-
-/* ==========================================================================
-   Shared Typography & Text Stage
-   ========================================================================== */
-.text-stage {
+.editorial-stage {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
   width: 100%;
-  max-width: 1200px;
-  cursor: pointer;
-  transition: transform var(--transition-normal);
+  max-width: 1300px;
+  gap: clamp(1.2rem, 3.2vh, 2.8rem);
+  animation: heroFadeIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.text-stage:hover {
-  transform: scale(1.01);
+/* Top Metadata */
+.editorial-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3.5vw, 2.5rem);
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: clamp(0.72rem, 0.65rem + 0.3vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--color-crimson);
+  text-transform: uppercase;
+  opacity: 0.82;
+}
+
+/* Central Headline */
+.editorial-headline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+  transition: transform var(--transition-smooth), text-shadow var(--transition-smooth);
+  cursor: default;
+}
+
+.editorial-headline:hover {
+  transform: translateY(-2px);
+  text-shadow: 0 16px 48px var(--color-crimson-glow);
 }
 
 .phrase-line {
   font-family: var(--font-syne);
-  font-size: clamp(3.2rem, 9.5vw + 0.8rem, 9.8rem);
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.035em;
+  font-size: clamp(3.4rem, 10vw + 1rem, 11rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
   color: var(--color-crimson);
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: clamp(0.6rem, 1.8vw, 1.8rem);
   white-space: nowrap;
 }
 
-/* ==========================================================================
-   Idea 1: Ice Pick & Mountain Ridge Integrated Glyphs
-   ========================================================================== */
-.ice-pick-wrapper {
-  position: relative;
-  display: inline-flex;
-  align-items: baseline;
-}
-
-.ice-axe-svg {
-  position: absolute;
-  top: clamp(-2.2rem, -4vw, -4.5rem);
-  left: clamp(-1rem, -1.8vw, -2.4rem);
-  width: clamp(3rem, 7.5vw, 7.5rem);
-  height: auto;
-  color: var(--color-crimson);
-  pointer-events: none;
-  filter: drop-shadow(0 4px 12px rgba(239, 35, 60, 0.25));
-  transition: transform 0.3s ease;
-}
-
-.text-stage:hover .ice-axe-svg {
-  transform: rotate(-4deg) translateY(-2px);
-}
-
-.mountain-b-wrapper {
-  position: relative;
-  display: inline-flex;
-  align-items: baseline;
-}
-
-.mountain-ridge-svg {
-  position: absolute;
-  top: clamp(-1.6rem, -3vw, -3.4rem);
-  left: clamp(-0.4rem, -0.8vw, -1rem);
-  width: clamp(2.4rem, 6vw, 6rem);
-  height: auto;
-  color: var(--color-crimson);
-  pointer-events: none;
-  filter: drop-shadow(0 4px 10px rgba(239, 35, 60, 0.22));
-  transition: transform 0.3s ease;
-}
-
-.text-stage:hover .mountain-ridge-svg {
-  transform: translateY(-3px);
-}
-
-/* ==========================================================================
-   Idea 2: Topographic Contour Elevation Swirl
-   ========================================================================== */
-.topo-stage {
-  position: relative;
-}
-
-.topo-bg-svg {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: clamp(360px, 85vw, 1050px);
-  height: auto;
-  color: var(--color-crimson);
-  opacity: 0.38;
-  pointer-events: none;
-  transition: opacity var(--transition-normal), transform var(--transition-normal);
-}
-
-.text-stage:hover .topo-bg-svg {
-  opacity: 0.55;
-  transform: translate(-50%, -50%) scale(1.02);
-}
-
-.topo-line {
-  transition: stroke-dashoffset 2s ease;
-}
-
-.topo-tag {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  opacity: 0.85;
-}
-
-/* ==========================================================================
-   Idea 3: Alpine Ridge Traverse Line
-   ========================================================================== */
-.traverse-stage {
-  gap: clamp(0.2rem, 1vh, 1rem);
-}
-
-.ridge-divider {
-  width: 100%;
-  max-width: 900px;
-  margin-block: clamp(0.2rem, 1vh, 0.8rem);
-  display: flex;
-  justify-content: center;
-}
-
-.ridge-svg {
-  width: 100%;
-  height: clamp(30px, 6vw, 65px);
-  color: var(--color-crimson);
-  overflow: visible;
-}
-
-.ridge-tag {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
-
-/* ==========================================================================
-   Idea 4: Editorial High-Altitude Coordinates & Alpinist Spec
-   ========================================================================== */
-.editorial-stage {
-  gap: clamp(1rem, 2.5vh, 2.2rem);
-}
-
-.editorial-meta-top,
-.editorial-meta-bot {
-  font-family: var(--font-mono);
-  font-size: clamp(0.7rem, 0.6rem + 0.3vw, 0.88rem);
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--color-crimson);
-  display: flex;
-  gap: clamp(1rem, 4vw, 3rem);
-  flex-wrap: wrap;
-  justify-content: center;
-  opacity: 0.75;
-  text-transform: uppercase;
-}
-
-.editorial-headline {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
-}
-
+/* Crosshair Editorial Accents */
 .editorial-headline::before,
 .editorial-headline::after {
   content: '+';
   position: absolute;
   font-family: var(--font-mono);
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 1.6vw, 1.5rem);
+  font-weight: 400;
   color: var(--color-crimson);
-  opacity: 0.4;
+  opacity: 0.45;
+  transition: opacity var(--transition-smooth), transform var(--transition-smooth);
 }
 
 .editorial-headline::before {
-  top: -10px;
-  left: -20px;
+  top: clamp(-14px, -1.5vw, -6px);
+  left: 0;
 }
 
 .editorial-headline::after {
-  bottom: -10px;
-  right: -20px;
+  bottom: clamp(-14px, -1.5vw, -6px);
+  right: 0;
+}
+
+.editorial-headline:hover::before {
+  opacity: 0.85;
+  transform: scale(1.15);
+}
+
+.editorial-headline:hover::after {
+  opacity: 0.85;
+  transform: scale(1.15);
+}
+
+/* Bottom Metadata & Coordinates */
+.editorial-meta-bot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3.5vw, 2.5rem);
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: clamp(0.72rem, 0.65rem + 0.3vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-crimson);
+  text-transform: uppercase;
+  opacity: 0.82;
+}
+
+.coord-line {
+  letter-spacing: 0.18em;
+}
+
+.coord-status {
+  opacity: 0.7;
 }
 
 /* ==========================================================================
-   Interactive Concept Switcher Dock (Clean & Minimal)
+   Entrance Animation
    ========================================================================== */
-.concept-switcher {
-  position: absolute;
-  bottom: clamp(1.2rem, 3.5vh, 2.8rem);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background-color: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  padding: 0.35rem 0.5rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(141, 153, 174, 0.25);
-  box-shadow: 0 4px 20px rgba(20, 23, 31, 0.05);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  z-index: 100;
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-.switcher-pill {
-  background: transparent;
-  border: none;
-  font-family: var(--font-syne);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: rgba(20, 23, 31, 0.6);
-  padding: 0.45rem 0.95rem;
-  border-radius: 9999px;
-  cursor: pointer;
-  transition: all 0.22s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  letter-spacing: -0.01em;
-}
-
-.pill-num {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  opacity: 0.65;
-}
-
-.switcher-pill:hover {
-  color: var(--color-crimson);
-  background-color: var(--color-crimson-faint);
-}
-
-.switcher-pill.active {
-  background-color: var(--color-crimson);
-  color: #ffffff;
-  box-shadow: 0 3px 12px rgba(239, 35, 60, 0.32);
-}
-
-.switcher-pill.active .pill-num {
-  opacity: 0.9;
-}
-
-/* Responsive adjustment for small mobile */
-@media (max-width: 680px) {
-  .concept-switcher {
-    max-width: 92vw;
-    overflow-x: auto;
-    padding: 0.25rem 0.4rem;
-    bottom: 1rem;
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+@media (max-width: 600px) {
+  .editorial-meta-top,
+  .editorial-meta-bot {
+    flex-direction: column;
+    gap: 0.4rem;
   }
 
-  .switcher-pill {
-    padding: 0.35rem 0.65rem;
-    font-size: 0.7rem;
-    white-space: nowrap;
+  .editorial-headline::before {
+    left: 4px;
+  }
+
+  .editorial-headline::after {
+    right: 4px;
   }
 }
