@@ -29,12 +29,27 @@
             syne: ['Syne', 'system-ui', '-apple-system', 'sans-serif'],
             mono: ['Space Mono', 'monospace'],
           },
+          keyframes: {
+            wave: {
+              '0%, 100%': { height: '3px' },
+              '50%': { height: '14px' },
+            }
+          },
+          animation: {
+            'wave-1': 'wave 1.1s ease-in-out infinite',
+            'wave-2': 'wave 0.8s ease-in-out infinite 0.2s',
+            'wave-3': 'wave 1.3s ease-in-out infinite 0.4s',
+            'wave-4': 'wave 0.9s ease-in-out infinite 0.1s',
+          }
         }
       }
     }
   </script>
 </head>
 <body class="bg-mist text-crimson font-syne antialiased select-none overflow-hidden h-screen w-screen relative">
+
+  <!-- Background Audio Element (Initially Unmuted & Autoplay) -->
+  <audio id="bgAudio" src="assets/thando-re-thando.mp3" autoplay loop preload="auto"></audio>
 
   <!-- Clean Editorial Navbar (Spread Equally Across Screen) -->
   <header class="editorial-nav fixed top-0 left-0 w-full z-50 bg-mist/85 backdrop-blur-md transition-all duration-300" role="banner">
@@ -86,8 +101,21 @@
     </div>
   </main>
 
+  <!-- Ambient Audio / Mute Controller (Initially Active & Unmuted) -->
+  <button id="audioToggle" class="fixed bottom-6 right-6 md:bottom-8 md:right-10 z-50 bg-mist/90 backdrop-blur-md px-3.5 py-2 rounded-full border border-crimson/25 flex items-center gap-2.5 font-mono text-[10px] md:text-xs tracking-[0.12em] text-crimson hover:bg-crimson hover:text-mist transition-all duration-300 shadow-sm cursor-pointer opacity-100 group" aria-label="Toggle mountain ambient audio" aria-pressed="false">
+    <!-- Sound Waves / Equalizer Bars (Initially Animated) -->
+    <span class="sound-bars flex items-end gap-[3px] h-3.5" aria-hidden="true">
+      <span class="bar bar-1 w-[2px] h-[3px] bg-current rounded-full transition-all duration-300 animate-wave-1"></span>
+      <span class="bar bar-2 w-[2px] h-[3px] bg-current rounded-full transition-all duration-300 animate-wave-2"></span>
+      <span class="bar bar-3 w-[2px] h-[3px] bg-current rounded-full transition-all duration-300 animate-wave-3"></span>
+      <span class="bar bar-4 w-[2px] h-[3px] bg-current rounded-full transition-all duration-300 animate-wave-4"></span>
+    </span>
+    <span id="audioLabel" class="uppercase select-none">MUTE</span>
+  </button>
+
   <!-- Modular Scripts -->
   <script src="script.js" defer></script>
   <script src="navbar.js" defer></script>
+  <script src="audio.js" defer></script>
 </body>
 </html>
