@@ -12,7 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 2. Full-Page Scroll Navigation (Scroll Down Indicator)
-  const scrollContainer = document.getElementById('scrollContainer');
   const scrollIndicator = document.getElementById('scrollIndicator');
   const splitSection = document.getElementById('splitSection');
 
@@ -23,9 +22,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Keyboard navigation between full pages (ArrowUp / ArrowDown / Space)
+  // Keyboard navigation between full pages (ArrowUp / ArrowDown / PageDown / PageUp)
   window.addEventListener('keydown', (e) => {
-    // Only handle if no dialog is open
     const modal = document.getElementById('regionModal');
     if (modal && modal.open) return;
 
@@ -37,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 3. Clickable Garhwali & Kumauni Regions Dialog
+  // 3. Clickable गढ़वाल & कुमाऊं Regions Dialog
   const garhwaliCard = document.getElementById('garhwaliCard');
   const kumauniCard = document.getElementById('kumauniCard');
   const modal = document.getElementById('regionModal');
@@ -51,14 +49,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const regionData = {
     garhwali: {
-      title: 'GARHWAL // गढ़वाल',
+      title: 'गढ़वाल',
       meta: '▲ REGION 01 · WESTERN HIMALAYAS',
       desc: 'The domain of jagged granite massifs, sacred confluence rivers, and raw mountain grit. From the deep gorges of the Bhagirathi to the high alpine walls of Nanda Devi, Garhwal represents the unyielding spirit of Himalayan exploration.',
       peaks: 'Nanda Devi (7,816m), Kamet (7,756m), Chaukhamba, Shivling',
       districts: 'Dehradun, Tehri, Chamoli, Pauri, Uttarkashi, Rudraprayag'
     },
     kumauni: {
-      title: 'KUMAON // कुमाऊं',
+      title: 'कुमाऊं',
       meta: '▲ REGION 02 · EASTERN HIMALAYAS',
       desc: 'The land of eternal deodar groves, ridge trails, and panoramic Himalayan vistas. Kumaon cradles the five peaks of Panchachuli and sacred high-altitude passes, where timeless folk ballads celebrate the cold mountain winds and clear glacier waters.',
       peaks: 'Trishul (7,120m), Panchachuli (6,904m), Nanda Kot, Om Parvat',
@@ -102,7 +100,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (modalClose && modal) {
     modalClose.addEventListener('click', () => modal.close());
 
-    // Close when clicking outside the modal box
     modal.addEventListener('click', (e) => {
       const rect = modal.getBoundingClientRect();
       const isInDialog = (
