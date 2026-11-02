@@ -3,29 +3,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>It's In My Blood</title>
+  <title>It's In My Blood | Mountaineering Editions</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Curated Classy Modern Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Italiana&family=Syne:wght@700;800&family=Cinzel:wght@600;700;900&family=Cabinet+Grotesk:wght@800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="canvas" id="canvas">
-    <div class="text-wrapper">
-      <h1 class="headline" id="headline" data-font="instrument">
-        <span class="line line-1">It’s In</span>
-        <span class="line line-2">My Blood</span>
-      </h1>
+
+    <!-- Idea 1: Ice Pick & Summit Peak (Direct tribute to user's sketch) -->
+    <div class="concept-view active" id="concept-pick" data-concept="1">
+      <div class="text-stage">
+        <div class="phrase-line line-top">
+          <span>IT’S</span>
+          <span class="ice-pick-wrapper">
+            <span class="letter-i">I</span>
+            <svg class="ice-axe-svg" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Ice Axe Adze & Curved Pick -->
+              <path d="M12 42 C20 18, 48 8, 88 16 C98 18, 92 23, 76 25 C52 28, 38 35, 32 46 Z" fill="currentColor"/>
+              <path d="M8 38 L30 46 L26 52 L6 42 Z" fill="currentColor"/>
+              <!-- Shaft Collar Pin -->
+              <circle cx="28" cy="46" r="3" fill="#edf2f4"/>
+            </svg>
+            <span class="letter-n">N</span>
+          </span>
+        </div>
+
+        <div class="phrase-line line-mid">
+          <span>MY</span>
+        </div>
+
+        <div class="phrase-line line-bot">
+          <span class="mountain-b-wrapper">
+            <!-- Mountain Ridge silhouette integrated on B -->
+            <svg class="mountain-ridge-svg" viewBox="0 0 70 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M5 45 L32 10 L45 26 L55 14 L68 45 Z" fill="currentColor"/>
+              <path d="M32 10 L30 45" stroke="#edf2f4" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M55 14 L52 45" stroke="#edf2f4" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>B</span>
+          </span>
+          <span>LOOD</span>
+        </div>
+      </div>
     </div>
 
-    <!-- Minimal, unobtrusive aesthetic font switcher (click or press 1-4) -->
-    <div class="font-switch" role="toolbar" aria-label="Font Style Switcher">
-      <button class="font-pill active" data-style="instrument" title="Editorial Serif (Press 1)">Instrument Serif</button>
-      <button class="font-pill" data-style="italiana" title="Italiana Elegance (Press 2)">Italiana</button>
-      <button class="font-pill" data-style="syne" title="Syne Avant-Garde (Press 3)">Syne Modern</button>
-      <button class="font-pill" data-style="cinzel" title="Cinzel Sculpted (Press 4)">Cinzel</button>
+    <!-- Idea 2: Topographic Contour Elevation Swirl (Echoing contour loops around Blood) -->
+    <div class="concept-view" id="concept-topo" data-concept="2">
+      <div class="text-stage topo-stage">
+        <!-- SVG Topographic Contour Elevation Lines -->
+        <svg class="topo-bg-svg" viewBox="0 0 900 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Swirling Contour Curves around the words -->
+          <path class="topo-line topo-1" d="M120 180 C240 80, 560 60, 780 140 C880 180, 840 380, 680 440 C520 500, 280 540, 140 460 C40 400, 30 260, 120 180 Z" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 3"/>
+          <path class="topo-line topo-2" d="M180 210 C280 130, 520 110, 720 180 C800 220, 780 350, 650 400 C500 450, 320 480, 200 420 C110 370, 110 270, 180 210 Z" stroke="currentColor" stroke-width="2.2"/>
+          <path class="topo-line topo-3" d="M240 240 C320 180, 480 160, 650 220 C720 260, 700 330, 600 370 C480 410, 350 420, 260 380 C180 340, 180 280, 240 240 Z" stroke="currentColor" stroke-width="1.8"/>
+          <path class="topo-line topo-4" d="M300 280 C360 230, 460 210, 580 260 C640 290, 620 330, 540 350 C460 370, 380 370, 320 340 C280 320, 270 290, 300 280 Z" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <!-- Elevation Markers -->
+          <text x="730" y="170" fill="currentColor" class="topo-tag">8,611m</text>
+          <text x="660" y="390" fill="currentColor" class="topo-tag">8,400m</text>
+          <text x="130" y="480" fill="currentColor" class="topo-tag">8,200m</text>
+        </svg>
+
+        <div class="phrase-line">IT’S IN</div>
+        <div class="phrase-line">MY</div>
+        <div class="phrase-line">BLOOD</div>
+      </div>
     </div>
+
+    <!-- Idea 3: Alpine Ridge Traverse (Climbing line across a jagged horizon) -->
+    <div class="concept-view" id="concept-traverse" data-concept="3">
+      <div class="text-stage traverse-stage">
+        <div class="phrase-line">IT’S IN</div>
+        
+        <!-- Mountain Ridge Dividing Line -->
+        <div class="ridge-divider">
+          <svg class="ridge-svg" viewBox="0 0 800 90" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Jagged Razor Ridge Line -->
+            <path d="M0 70 L90 55 L160 65 L240 30 L320 50 L410 12 L500 45 L580 25 L670 60 L740 40 L800 65" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Ascent Route (Dotted Waypoints) -->
+            <path d="M0 70 L90 55 L240 30 L410 12" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 5"/>
+            <!-- Summit Flag / Peak Point -->
+            <circle cx="410" cy="12" r="4.5" fill="currentColor"/>
+            <text x="422" y="16" fill="currentColor" class="ridge-tag">SUMMIT 8,611M</text>
+          </svg>
+        </div>
+
+        <div class="phrase-line">MY BLOOD</div>
+      </div>
+    </div>
+
+    <!-- Idea 4: Editorial High-Altitude Coordinates & Alpinist Spec -->
+    <div class="concept-view" id="concept-editorial" data-concept="4">
+      <div class="text-stage editorial-stage">
+        <div class="editorial-meta-top">
+          <span class="coord-tag">▲ ELEV 8,611M // K2 DEATH ZONE</span>
+          <span class="coord-tag">GRADE VI · PURE ALPINE ETHIC</span>
+        </div>
+
+        <div class="editorial-headline">
+          <span class="phrase-line">IT’S IN</span>
+          <span class="phrase-line">MY BLOOD</span>
+        </div>
+
+        <div class="editorial-meta-bot">
+          <span class="coord-line">LAT 35°52′57″N &nbsp;·&nbsp; LON 76°30′48″E</span>
+          <span class="coord-status">[ ZERO COMPROMISE ]</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Concept Switcher Pill Dock -->
+    <div class="concept-switcher" role="toolbar" aria-label="Mountaineering Concept Switcher">
+      <button class="switcher-pill active" data-target="1" title="Ice Axe & Peak (Press 1)">
+        <span class="pill-num">01</span> Ice Axe & Peak
+      </button>
+      <button class="switcher-pill" data-target="2" title="Topographic Elevation (Press 2)">
+        <span class="pill-num">02</span> Topo Contours
+      </button>
+      <button class="switcher-pill" data-target="3" title="Ridge Line Traverse (Press 3)">
+        <span class="pill-num">03</span> Ridge Traverse
+      </button>
+      <button class="switcher-pill" data-target="4" title="Editorial Coordinates (Press 4)">
+        <span class="pill-num">04</span> Editorial Alpinism
+      </button>
+    </div>
+
   </main>
 
   <script src="script.js"></script>

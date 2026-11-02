@@ -3,21 +3,20 @@
    ========================================================================== */
 :root {
   --color-bg: #edf2f4;              /* Ice mist pale background */
-  --color-crimson: #ef233c;         /* Vibrant crimson text */
-  --color-crimson-glow: rgba(239, 35, 60, 0.18);
-  --color-ui-subtle: rgba(239, 35, 60, 0.12);
-  --color-ui-text: rgba(20, 23, 31, 0.45);
+  --color-crimson: #ef233c;         /* Vibrant crimson mountaineering red */
+  --color-crimson-hover: #d90429;
+  --color-crimson-subtle: rgba(239, 35, 60, 0.15);
+  --color-crimson-faint: rgba(239, 35, 60, 0.08);
 
-  --font-instrument: 'Instrument Serif', Georgia, serif;
-  --font-italiana: 'Italiana', serif;
-  --font-syne: 'Syne', system-ui, sans-serif;
-  --font-cinzel: 'Cinzel', serif;
+  --font-syne: 'Syne', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', monospace;
 
-  --transition-smooth: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ==========================================================================
-   Reset & Viewport Center
+   Reset & Canvas Framing
    ========================================================================== */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -31,6 +30,7 @@ html, body {
   overflow: hidden;
   background-color: var(--color-bg);
   color: var(--color-crimson);
+  font-family: var(--font-syne);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -43,170 +43,297 @@ html, body {
   align-items: center;
   justify-content: center;
   position: relative;
-  padding: clamp(1.5rem, 5vw, 3rem);
+  padding: clamp(1rem, 4vw, 3rem);
   user-select: none;
 }
 
 /* ==========================================================================
-   Headline & Typographic Staging
+   Concept Views (Smooth Tab Switching)
    ========================================================================== */
-.text-wrapper {
+.concept-view {
+  position: absolute;
+  inset: 0;
   display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.97) translateY(12px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.concept-view.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1) translateY(0);
+}
+
+/* ==========================================================================
+   Shared Typography & Text Stage
+   ========================================================================== */
+.text-stage {
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
   width: 100%;
-  max-width: 1400px;
+  max-width: 1200px;
+  cursor: pointer;
+  transition: transform var(--transition-normal);
 }
 
-.headline {
+.text-stage:hover {
+  transform: scale(1.01);
+}
+
+.phrase-line {
+  font-family: var(--font-syne);
+  font-size: clamp(3.2rem, 9.5vw + 0.8rem, 9.8rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
   color: var(--color-crimson);
-  font-size: clamp(3.8rem, 10vw + 1rem, 11.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.02em;
-  text-align: center;
-  cursor: default;
-  transition: font-family var(--transition-smooth), transform var(--transition-smooth), letter-spacing var(--transition-smooth);
-  animation: heroFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.headline .line {
-  display: block;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(0.6rem, 1.8vw, 1.8rem);
   white-space: nowrap;
 }
 
-.headline .line-1 {
-  font-weight: 400;
-  opacity: 0.96;
+/* ==========================================================================
+   Idea 1: Ice Pick & Mountain Ridge Integrated Glyphs
+   ========================================================================== */
+.ice-pick-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
 }
 
-.headline .line-2 {
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: -0.01em;
+.ice-axe-svg {
+  position: absolute;
+  top: clamp(-2.2rem, -4vw, -4.5rem);
+  left: clamp(-1rem, -1.8vw, -2.4rem);
+  width: clamp(3rem, 7.5vw, 7.5rem);
+  height: auto;
+  color: var(--color-crimson);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 12px rgba(239, 35, 60, 0.25));
+  transition: transform 0.3s ease;
+}
+
+.text-stage:hover .ice-axe-svg {
+  transform: rotate(-4deg) translateY(-2px);
+}
+
+.mountain-b-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.mountain-ridge-svg {
+  position: absolute;
+  top: clamp(-1.6rem, -3vw, -3.4rem);
+  left: clamp(-0.4rem, -0.8vw, -1rem);
+  width: clamp(2.4rem, 6vw, 6rem);
+  height: auto;
+  color: var(--color-crimson);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(239, 35, 60, 0.22));
+  transition: transform 0.3s ease;
+}
+
+.text-stage:hover .mountain-ridge-svg {
+  transform: translateY(-3px);
 }
 
 /* ==========================================================================
-   Font Style Presets
+   Idea 2: Topographic Contour Elevation Swirl
    ========================================================================== */
-.headline[data-font="instrument"] {
-  font-family: var(--font-instrument);
+.topo-stage {
+  position: relative;
 }
 
-.headline[data-font="instrument"] .line-2 {
-  font-style: italic;
-  transform: scale(1.02);
+.topo-bg-svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(360px, 85vw, 1050px);
+  height: auto;
+  color: var(--color-crimson);
+  opacity: 0.38;
+  pointer-events: none;
+  transition: opacity var(--transition-normal), transform var(--transition-normal);
 }
 
-.headline[data-font="italiana"] {
-  font-family: var(--font-italiana);
-  letter-spacing: 0.04em;
-  line-height: 0.98;
+.text-stage:hover .topo-bg-svg {
+  opacity: 0.55;
+  transform: translate(-50%, -50%) scale(1.02);
 }
 
-.headline[data-font="italiana"] .line-2 {
-  font-style: normal;
+.topo-line {
+  transition: stroke-dashoffset 2s ease;
 }
 
-.headline[data-font="syne"] {
-  font-family: var(--font-syne);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: -0.035em;
-  line-height: 0.88;
-}
-
-.headline[data-font="syne"] .line-1 {
+.topo-tag {
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.headline[data-font="syne"] .line-2 {
-  font-style: normal;
-  font-weight: 800;
-}
-
-.headline[data-font="cinzel"] {
-  font-family: var(--font-cinzel);
-  font-weight: 700;
-  text-transform: uppercase;
   letter-spacing: 0.08em;
-  line-height: 1.05;
-  font-size: clamp(2.8rem, 7vw + 1rem, 8.5rem);
+  opacity: 0.85;
 }
 
-.headline[data-font="cinzel"] .line-2 {
-  font-style: normal;
+/* ==========================================================================
+   Idea 3: Alpine Ridge Traverse Line
+   ========================================================================== */
+.traverse-stage {
+  gap: clamp(0.2rem, 1vh, 1rem);
+}
+
+.ridge-divider {
+  width: 100%;
+  max-width: 900px;
+  margin-block: clamp(0.2rem, 1vh, 0.8rem);
+  display: flex;
+  justify-content: center;
+}
+
+.ridge-svg {
+  width: 100%;
+  height: clamp(30px, 6vw, 65px);
+  color: var(--color-crimson);
+  overflow: visible;
+}
+
+.ridge-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 0.12em;
 }
 
-/* Micro-interaction on hover */
-.headline:hover {
-  text-shadow: 0 12px 40px var(--color-crimson-glow);
-  transform: translateY(-2px);
+/* ==========================================================================
+   Idea 4: Editorial High-Altitude Coordinates & Alpinist Spec
+   ========================================================================== */
+.editorial-stage {
+  gap: clamp(1rem, 2.5vh, 2.2rem);
+}
+
+.editorial-meta-top,
+.editorial-meta-bot {
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 0.6rem + 0.3vw, 0.88rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-crimson);
+  display: flex;
+  gap: clamp(1rem, 4vw, 3rem);
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0.75;
+  text-transform: uppercase;
+}
+
+.editorial-headline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.editorial-headline::before,
+.editorial-headline::after {
+  content: '+';
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  color: var(--color-crimson);
+  opacity: 0.4;
+}
+
+.editorial-headline::before {
+  top: -10px;
+  left: -20px;
+}
+
+.editorial-headline::after {
+  bottom: -10px;
+  right: -20px;
 }
 
 /* ==========================================================================
-   Subtle Aesthetic Font Switcher (Minimal floating dock)
+   Interactive Concept Switcher Dock (Clean & Minimal)
    ========================================================================== */
-.font-switch {
+.concept-switcher {
   position: absolute;
-  bottom: clamp(1.2rem, 3vh, 2.5rem);
+  bottom: clamp(1.2rem, 3.5vh, 2.8rem);
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background-color: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   padding: 0.35rem 0.5rem;
   border-radius: 9999px;
-  border: 1px solid rgba(141, 153, 174, 0.22);
-  box-shadow: 0 4px 16px rgba(20, 23, 31, 0.04);
-  opacity: 0.35;
+  border: 1px solid rgba(141, 153, 174, 0.25);
+  box-shadow: 0 4px 20px rgba(20, 23, 31, 0.05);
   transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 100;
 }
 
-.font-switch:hover,
-.font-switch:focus-within {
-  opacity: 1;
-  transform: translateY(-2px);
-}
-
-.font-pill {
+.switcher-pill {
   background: transparent;
   border: none;
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-ui-text);
-  padding: 0.4rem 0.85rem;
+  font-family: var(--font-syne);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(20, 23, 31, 0.6);
+  padding: 0.45rem 0.95rem;
   border-radius: 9999px;
   cursor: pointer;
-  transition: all 0.2s ease;
-  letter-spacing: 0.02em;
+  transition: all 0.22s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  letter-spacing: -0.01em;
 }
 
-.font-pill:hover {
+.pill-num {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  opacity: 0.65;
+}
+
+.switcher-pill:hover {
   color: var(--color-crimson);
-  background-color: rgba(239, 35, 60, 0.06);
+  background-color: var(--color-crimson-faint);
 }
 
-.font-pill.active {
+.switcher-pill.active {
   background-color: var(--color-crimson);
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(239, 35, 60, 0.28);
+  box-shadow: 0 3px 12px rgba(239, 35, 60, 0.32);
 }
 
-/* ==========================================================================
-   Entrance Animation
-   ========================================================================== */
-@keyframes heroFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.98);
+.switcher-pill.active .pill-num {
+  opacity: 0.9;
+}
+
+/* Responsive adjustment for small mobile */
+@media (max-width: 680px) {
+  .concept-switcher {
+    max-width: 92vw;
+    overflow-x: auto;
+    padding: 0.25rem 0.4rem;
+    bottom: 1rem;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+
+  .switcher-pill {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.7rem;
+    white-space: nowrap;
   }
 }

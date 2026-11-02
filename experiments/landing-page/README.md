@@ -1,18 +1,21 @@
-# Minimal Editorial Landing Page: "It's In My Blood"
+# "It's In My Blood" — Mountaineering Typography Editions
 
-An ultra-clean, aesthetic typographic landing page with pure visual focus.
+An aesthetic, high-impact landing page built on the bold **Syne** typography, featuring four distinct mountaineering design treatments in `#ef233c` (Crimson) on `#edf2f4` (Ice Mist).
 
-## Design Specifications
-- **Background**: `#edf2f4` (Ice Mist)
-- **Typography Color**: `#ef233c` (Crimson)
-- **Composition**: Centered in full dynamic viewport (`100dvh`), fluid `clamp()` scaling.
-- **Curated Classy Fonts**:
-  1. **Instrument Serif** (Default — High-fashion editorial serif with italic emphasis)
-  2. **Italiana** (Timeless Italian haute-couture elegance)
-  3. **Syne Modern** (Bold avant-garde contemporary display)
-  4. **Cinzel** (Sculpted classical monumentality)
+## The 4 Mountaineering Concepts (All in Syne Modern)
+
+1. **01 — Ice Axe & Summit Peak** (Direct tribute to your reference sketch)
+   - Integrated minimalist vector Ice Axe pick emerging from the "I" of "IN".
+   - Jagged alpine mountain ridge silhouette carved into the capital "B" of "BLOOD".
+2. **02 — Topo Contours**
+   - Fine, multi-layered topographic elevation contour lines (8,611m, 8,400m, 8,200m) swirling dynamically around the letters.
+3. **03 — Ridge Traverse**
+   - A razor-sharp mountain horizon silhouette line cutting between the words with a dotted summit ascent route.
+4. **04 — Editorial Alpinism**
+   - High-altitude expedition coordinates (`LAT 35°52′57″N · LON 76°30′48″E`), technical elevation specs (`▲ 8,611M`), and minimal alignment crosshairs.
 
 ## Interactions
-- **Click Headline**: Cycles through font styles.
-- **Number Keys (`1`–`4`)**: Instantly preview styles.
-- **Bottom Dock**: Subtle font selector.
+- **Click Text**: Cycles to the next mountaineering idea.
+- **Keys `1` – `4`**: Jump straight to any concept.
+- **Arrow Keys / Spacebar**: Cycle forward and backward.
+- **Bottom Dock**: Clickable pill switcher.

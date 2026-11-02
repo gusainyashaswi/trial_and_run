@@ -1,44 +1,58 @@
-// Minimal Font Switcher & Interactive Typography
+// Mountaineering Concept Switcher (Powered by Syne Modern Font)
 document.addEventListener('DOMContentLoaded', () => {
-  const headline = document.getElementById('headline');
-  const pills = document.querySelectorAll('.font-pill');
-  const styles = ['instrument', 'italiana', 'syne', 'cinzel'];
+  const views = document.querySelectorAll('.concept-view');
+  const pills = document.querySelectorAll('.switcher-pill');
+  const totalConcepts = views.length;
+  let currentConcept = 1;
 
-  function setFontStyle(styleName) {
-    if (!styles.includes(styleName)) return;
+  function setConcept(num) {
+    num = parseInt(num, 10);
+    if (isNaN(num) || num < 1 || num > totalConcepts) return;
+    currentConcept = num;
 
-    headline.setAttribute('data-font', styleName);
+    // Toggle active view
+    views.forEach(view => {
+      const match = parseInt(view.dataset.concept, 10) === num;
+      view.classList.toggle('active', match);
+      view.setAttribute('aria-hidden', !match);
+    });
 
+    // Toggle active pill
     pills.forEach(pill => {
-      if (pill.dataset.style === styleName) {
-        pill.classList.add('active');
-        pill.setAttribute('aria-pressed', 'true');
-      } else {
-        pill.classList.remove('active');
-        pill.setAttribute('aria-pressed', 'false');
-      }
+      const match = parseInt(pill.dataset.target, 10) === num;
+      pill.classList.toggle('active', match);
+      pill.setAttribute('aria-selected', match);
     });
   }
 
-  // Click on pill buttons
+  // Pill click listeners
   pills.forEach(pill => {
     pill.addEventListener('click', () => {
-      setFontStyle(pill.dataset.style);
+      setConcept(pill.dataset.target);
     });
   });
 
-  // Click on headline to cycle to next font style
-  headline.addEventListener('click', () => {
-    const current = headline.getAttribute('data-font');
-    const nextIndex = (styles.indexOf(current) + 1) % styles.length;
-    setFontStyle(styles[nextIndex]);
+  // Clicking the text stages cycles to the next mountaineering idea
+  views.forEach(view => {
+    const stage = view.querySelector('.text-stage');
+    if (stage) {
+      stage.addEventListener('click', () => {
+        const next = (currentConcept % totalConcepts) + 1;
+        setConcept(next);
+      });
+    }
   });
 
-  // Keyboard number keys 1-4 for quick font preview
+  // Keyboard navigation: 1-4, Space, or Arrow keys
   window.addEventListener('keydown', (e) => {
-    const keyMap = { '1': 'instrument', '2': 'italiana', '3': 'syne', '4': 'cinzel' };
-    if (keyMap[e.key]) {
-      setFontStyle(keyMap[e.key]);
+    if (['1', '2', '3', '4'].includes(e.key)) {
+      setConcept(e.key);
+    } else if (e.key === 'ArrowRight' || e.key === ' ') {
+      const next = (currentConcept % totalConcepts) + 1;
+      setConcept(next);
+    } else if (e.key === 'ArrowLeft') {
+      const prev = currentConcept === 1 ? totalConcepts : currentConcept - 1;
+      setConcept(prev);
     }
   });
 });
