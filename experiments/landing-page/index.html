@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>It's In My Blood | High-Altitude Expeditions & Alpine Lab</title>
+  <meta name="description" content="Explore high-altitude expeditions, alpine gear, and raw mountaineering passion. It's In My Blood.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="site-header" id="header">
+    <div class="nav-container">
+      <a href="#" class="brand-logo" aria-label="It's In My Blood - Home">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+        </svg>
+        <span class="brand-name">BLOODLINE<span class="brand-dot">.</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#expeditions" class="nav-link">Expeditions</a>
+        <a href="#manifesto" class="nav-link">Manifesto</a>
+        <a href="#gearlab" class="nav-link">Gear Lab</a>
+        <a href="#dispatch" class="nav-link">Dispatches</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#expeditions" class="btn btn-primary nav-cta">Join The Climb</a>
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-nav-links">
+      <a href="#hero" class="mobile-nav-link">Home</a>
+      <a href="#expeditions" class="mobile-nav-link">Expeditions</a>
+      <a href="#manifesto" class="mobile-nav-link">Manifesto</a>
+      <a href="#gearlab" class="mobile-nav-link">Gear Lab</a>
+      <a href="#dispatch" class="mobile-nav-link">Dispatches</a>
+    </div>
+    <div class="mobile-drawer-footer">
+      <a href="#expeditions" class="btn btn-primary w-full">Join The Climb</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-container">
+        <div class="hero-badge">
+          <span class="pulse-indicator" aria-hidden="true"></span>
+          <span>ALPINE SUMMIT SEASON 2026 // KARAKORAM & ALPS</span>
+        </div>
+
+        <!-- Featured User Artwork (LCP Image with fetchpriority=high) -->
+        <div class="hero-artwork-wrapper">
+          <img 
+            src="assets/hero-artwork.jpg" 
+            alt="It's In My Blood artwork with mountaineering ice axe and topographic ridge motif"
+            class="hero-artwork"
+            fetchpriority="high"
+            width="1024"
+            height="572"
+          >
+        </div>
+
+        <p class="hero-tagline">
+          Where extreme altitude meets raw human determination. An alpine expedition collective dedicated to uncharted ridges, technical ascents, and uncompromised mountain grit.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#expeditions" class="btn btn-primary">
+            Explore Expeditions
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#manifesto" class="btn btn-secondary">
+            Read The Manifesto
+          </a>
+        </div>
+
+        <!-- Metric Counters -->
+        <div class="hero-metrics">
+          <div class="metric-card">
+            <span class="metric-value">8,611<span class="metric-unit">m</span></span>
+            <span class="metric-label">Max Elevation Conquered</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">48<span class="metric-unit">+</span></span>
+            <span class="metric-label">Unbeaten Alpine Routes</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">-42<span class="metric-unit">°C</span></span>
+            <span class="metric-label">Tested Gear Endurance</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">100<span class="metric-unit">%</span></span>
+            <span class="metric-label">Pure Alpine Style</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manifesto / Philosophy Section -->
+    <section class="manifesto-section" id="manifesto">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">THE CREED</span>
+          <h2 class="section-title">The mountain does not negotiate. Neither do we.</h2>
+        </div>
+
+        <div class="manifesto-grid">
+          <div class="manifesto-card quote-card">
+            <div class="quote-symbol" aria-hidden="true">“</div>
+            <p class="quote-text">
+              High on the seracs, when oxygen drops to one-third and the blizzard howls across the razor edge, fear dissolves into absolute clarity. You don't climb because you want to; you climb because it is in your blood.
+            </p>
+            <div class="quote-author">
+              <span class="author-name">K. V. Lindholm</span>
+              <span class="author-title">Lead Expedition Guide & High-Altitude Specialist</span>
+            </div>
+          </div>
+
+          <div class="manifesto-card feature-list-card">
+            <div class="feature-item">
+              <div class="feature-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </div>
+              <div class="feature-content">
+                <h3>Uncompromising Safety Protocol</h3>
+                <p>Triple-redundant satellite communication, precision weather radars, and medical oxygen logistics on every push.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="m13 2-2 2.5V9l4 4-4 4v4.5l2 2.5"/>
+                  <path d="M10 12h8"/>
+                </svg>
+              </div>
+              <div class="feature-content">
+                <h3>Clean Alpine Ethic</h3>
+                <p>Pack-it-in, pack-it-out. Zero fixed ropes left behind, leaving mountains cleaner than we discovered them.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="m4.93 4.93 4.24 4.24"/>
+                  <path d="m14.83 9.17 4.24-4.24"/>
+                  <path d="m14.83 14.83 4.24 4.24"/>
+                  <path d="m9.17 14.83-4.24 4.24"/>
+                </svg>
+              </div>
+              <div class="feature-content">
+                <h3>Small Team Autonomy</h3>
+                <p>No commercial crowds. Maximum 4 climbers per summit wave for nimble movement through dangerous couloirs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expeditions Showcase Section -->
+    <section class="expeditions-section" id="expeditions">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-label">UPCOMING SEASONS</span>
+            <h2 class="section-title">2026 Summit Expeditions</h2>
+          </div>
+          <!-- Filter Buttons -->
+          <div class="filter-group" role="tablist" aria-label="Expedition Categories">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Ascents</button>
+            <button class="filter-btn" data-filter="extreme" role="tab" aria-selected="false">8,000m Giants</button>
+            <button class="filter-btn" data-filter="technical" role="tab" aria-selected="false">Technical Walls</button>
+            <button class="filter-btn" data-filter="polar" role="tab" aria-selected="false">Alpine Classic</button>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 1 -->
+          <article class="expedition-card" data-category="extreme">
+            <div class="card-badge">Grade VI / EXTREME</div>
+            <div class="card-header-visual">
+              <span class="summit-elevation">8,611m</span>
+              <span class="summit-location">Karakoram, Pakistan</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">K2 Abruzzi Spur & Black Pyramid</h3>
+              <p class="card-desc">The King of Mountains. Unforgiving weather, steep technical mixed terrain, and pure alpine fortitude above the Bottleneck.</p>
+              
+              <ul class="card-specs">
+                <li><span class="spec-label">Duration</span><span class="spec-value">55 Days</span></li>
+                <li><span class="spec-label">Difficulty</span><span class="spec-value text-red">Extreme Technical</span></li>
+                <li><span class="spec-label">Slots</span><span class="spec-value">3 Remaining</span></li>
+              </ul>
+              
+              <button class="btn btn-outline w-full expedition-details-btn" data-target="k2">Inquire for Screening</button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="expedition-card" data-category="technical">
+            <div class="card-badge">Grade V / TECHNICAL</div>
+            <div class="card-header-visual">
+              <span class="summit-elevation">3,405m</span>
+              <span class="summit-location">Patagonia, Argentina</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Cerro Fitz Roy Supercanaleta</h3>
+              <p class="card-desc">1,600m of vertical ice couloir followed by relentless granite rock pitches in the windswept Patagonian wilderness.</p>
+              
+              <ul class="card-specs">
+                <li><span class="spec-label">Duration</span><span class="spec-value">21 Days</span></li>
+                <li><span class="spec-label">Difficulty</span><span class="spec-value text-red">Very High</span></li>
+                <li><span class="spec-label">Slots</span><span class="spec-value">2 Remaining</span></li>
+              </ul>
+
+              <button class="btn btn-outline w-full expedition-details-btn" data-target="fitzroy">Inquire for Screening</button>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="expedition-card" data-category="polar">
+            <div class="card-badge">Grade IV / ALPINE</div>
+            <div class="card-header-visual">
+              <span class="summit-elevation">4,478m</span>
+              <span class="summit-location">Pennine Alps, Switzerland</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Matterhorn Winter Hörnli Ridge</h3>
+              <p class="card-desc">An iconic winter traverse demanding pinpoint crampon accuracy, razor ridge balance, and lightning speed above Zermatt.</p>
+              
+              <ul class="card-specs">
+                <li><span class="spec-label">Duration</span><span class="spec-value">8 Days</span></li>
+                <li><span class="spec-label">Difficulty</span><span class="spec-value text-red">Demanding</span></li>
+                <li><span class="spec-label">Slots</span><span class="spec-value">4 Remaining</span></li>
+              </ul>
+
+              <button class="btn btn-outline w-full expedition-details-btn" data-target="matterhorn">Inquire for Screening</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gear Lab Section -->
+    <section class="gearlab-section" id="gearlab">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">FIELD TESTED HARDWARE</span>
+          <h2 class="section-title">Engineered for the Death Zone</h2>
+        </div>
+
+        <div class="gear-grid">
+          <div class="gear-card">
+            <div class="gear-icon" aria-hidden="true">⛏️</div>
+            <span class="gear-category">CARBON HARDWARE</span>
+            <h3 class="gear-title">Apex Hybrid Ice Tool</h3>
+            <p class="gear-desc">Aircraft titanium pick mated to a shock-absorbing carbon fiber shaft. Engineered for steep serac hooks and dry-tooling.</p>
+            <div class="gear-meta">
+              <span class="gear-weight">485g</span>
+              <span class="gear-status">EN 13089 Certified</span>
+            </div>
+          </div>
+
+          <div class="gear-card">
+            <div class="gear-icon" aria-hidden="true">⛺</div>
+            <span class="gear-category">THERMAL SHELTER</span>
+            <h3 class="gear-title">StratoBivy Single-Wall Tent</h3>
+            <p class="gear-desc">Aerogel-insulated membrane tested at -45°C windchill. Sets up with two internal carbon poles in under 90 seconds.</p>
+            <div class="gear-meta">
+              <span class="gear-weight">920g</span>
+              <span class="gear-status">Windproof to 110 km/h</span>
+            </div>
+          </div>
+
+          <div class="gear-card">
+            <div class="gear-icon" aria-hidden="true">🪢</div>
+            <span class="gear-category">SAFETY SYSTEMS</span>
+            <h3 class="gear-title">Bloodline 8.7mm Triple-Rated Rope</h3>
+            <p class="gear-desc">Dry-treated sheath with zero water absorption in subzero glacial runoffs. Certified as single, half, and twin rope.</p>
+            <div class="gear-meta">
+              <span class="gear-weight">51g/m</span>
+              <span class="gear-status">UIAA Dry Certified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dispatches / Newsletter Section -->
+    <section class="dispatch-section" id="dispatch">
+      <div class="container">
+        <div class="dispatch-box">
+          <div class="dispatch-content">
+            <span class="section-label text-white">STAY CONNECTED</span>
+            <h2 class="dispatch-title">High-Altitude Dispatches</h2>
+            <p class="dispatch-desc">Receive live satellite dispatches from ongoing base camps, route condition updates, and invitations to private screening calls.</p>
+          </div>
+          <form class="dispatch-form" id="dispatchForm" novalidate>
+            <div class="input-wrapper">
+              <input 
+                type="email" 
+                id="climberEmail" 
+                class="dispatch-input" 
+                placeholder="Enter your email address" 
+                required 
+                aria-label="Email address for high-altitude dispatches"
+              >
+              <button type="submit" class="btn btn-primary dispatch-submit">Transmit</button>
+            </div>
+            <span class="form-feedback" id="formFeedback" role="alert" aria-live="polite"></span>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="#" class="brand-logo footer-logo">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+          </svg>
+          <span class="brand-name">BLOODLINE<span class="brand-dot">.</span></span>
+        </a>
+        <p class="footer-tagline">It's In My Blood. Designed for alpine purists, ridge pioneers, and vertical dreamers.</p>
+        <span class="footer-coords">BASECAMP COORD: 35°52′57″N 76°30′48″E</span>
+      </div>
+
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <h4>Expeditions</h4>
+          <ul>
+            <li><a href="#expeditions">Karakoram Giants</a></li>
+            <li><a href="#expeditions">Patagonia Technical</a></li>
+            <li><a href="#expeditions">Alps Traverse</a></li>
+            <li><a href="#expeditions">Himalayan Spikes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Gear Lab</h4>
+          <ul>
+            <li><a href="#gearlab">Apex Ice Tools</a></li>
+            <li><a href="#gearlab">StratoBivy Tents</a></li>
+            <li><a href="#gearlab">Alpine Ropes</a></li>
+            <li><a href="#gearlab">Field Repair Kits</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Philosophy</h4>
+          <ul>
+            <li><a href="#manifesto">The Creed</a></li>
+            <li><a href="#manifesto">Leave No Trace</a></li>
+            <li><a href="#dispatch">Live Dispatches</a></li>
+            <li><a href="#">Medical Protocols</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-container">
+        <p>© 2026 Bloodline Expeditions. All rights reserved.</p>
+        <div class="palette-indicator">
+          <span>Palette:</span>
+          <span class="color-chip" style="background:#ef233c;" title="#ef233c"></span>
+          <span class="color-chip" style="background:#edf2f4;" title="#edf2f4"></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
