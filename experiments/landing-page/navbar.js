@@ -2,18 +2,24 @@
 document.addEventListener('DOMContentLoaded', () => {
   const nav = document.querySelector('.editorial-nav');
   const navLinks = document.querySelectorAll('.nav-link');
+  const scrollContainer = document.getElementById('scrollContainer');
 
   if (!nav) return;
 
-  // 1. Elevation & background blur on scroll (no border underneath)
-  window.addEventListener('scroll', () => {
-    const isScrolled = window.scrollY > 20;
+  function handleScroll(scrollTop) {
+    const isScrolled = scrollTop > 20;
     nav.classList.toggle('bg-mist/95', isScrolled);
     nav.classList.toggle('shadow-sm', isScrolled);
     nav.classList.toggle('bg-mist/85', !isScrolled);
-  }, { passive: true });
+  }
 
-  // 2. Interactive active link indicator
+  // Listen to both window and container scroll
+  window.addEventListener('scroll', () => handleScroll(window.scrollY), { passive: true });
+  if (scrollContainer) {
+    scrollContainer.addEventListener('scroll', () => handleScroll(scrollContainer.scrollTop), { passive: true });
+  }
+
+  // Interactive active link indicator
   navLinks.forEach(link => {
     link.addEventListener('click', () => {
       navLinks.forEach(l => {

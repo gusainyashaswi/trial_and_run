@@ -46,12 +46,12 @@
     }
   </script>
 </head>
-<body class="bg-mist text-crimson font-syne antialiased select-none overflow-hidden h-screen w-screen relative">
+<body class="bg-mist text-crimson font-syne antialiased select-none h-screen w-screen overflow-hidden relative">
 
   <!-- Background Audio Element (Initially Unmuted & Autoplay) -->
   <audio id="bgAudio" src="assets/thando-re-thando.mp3" autoplay loop preload="auto"></audio>
 
-  <!-- Clean Editorial Navbar (Spread Equally Across Screen) -->
+  <!-- Clean Editorial Navbar (Fixed Top, 3 Equal Links) -->
   <header class="editorial-nav fixed top-0 left-0 w-full z-50 bg-mist/85 backdrop-blur-md transition-all duration-300" role="banner">
     <nav class="w-full px-6 sm:px-10 md:px-16 lg:px-24 py-5" aria-label="Main Navigation">
       <ul class="flex items-center justify-between w-full list-none m-0 p-0 gap-4">
@@ -74,36 +74,178 @@
     </nav>
   </header>
 
-  <!-- Editorial Alpinism Main Canvas (Tailwind CSS) -->
-  <main class="w-screen h-screen flex items-center justify-center relative p-6 md:p-12">
-    <div class="editorial-stage flex flex-col items-center justify-center text-center w-full max-w-[1300px] gap-5 md:gap-8 transition-transform duration-500 ease-out animate-[fadeIn_0.9s_ease-out]">
+  <!-- Full-Page Snapping Scroll Container -->
+  <main id="scrollContainer" class="h-screen w-screen overflow-y-scroll overflow-x-hidden snap-y snap-mandatory scroll-smooth relative">
+
+    <!-- =========================================================================
+         PAGE 1: "It's In My Blood" Hero Landing
+         ========================================================================= -->
+    <section id="heroSection" class="h-screen w-screen snap-start shrink-0 flex flex-col items-center justify-center relative p-6 md:p-12">
+      <div class="editorial-stage flex flex-col items-center justify-center text-center w-full max-w-[1300px] gap-5 md:gap-8 transition-transform duration-500 ease-out animate-[fadeIn_0.9s_ease-out]">
+        
+        <!-- Top Metadata -->
+        <div class="flex items-center justify-center gap-4 md:gap-8 flex-wrap font-mono text-[11px] md:text-xs font-bold tracking-[0.18em] uppercase text-crimson/80">
+          <span class="inline-block">▲ DEHRADUN</span>
+          <span class="hidden sm:inline opacity-40">/</span>
+          <span class="inline-block">FOOTHILLS OF THE HIMALAYAS</span>
+        </div>
+
+        <!-- Central Headline with Crosshair Accents -->
+        <div class="editorial-headline relative flex flex-col items-center justify-center px-6 md:px-10 transition-all duration-500 group cursor-default hover:-translate-y-0.5 hover:drop-shadow-[0_16px_36px_rgba(239,35,60,0.25)] before:content-['+'] before:absolute before:-top-3 md:before:-top-4 before:left-1 md:before:left-0 before:font-mono before:text-base md:before:text-xl before:text-crimson/45 before:transition-all group-hover:before:opacity-90 group-hover:before:scale-110 after:content-['+'] after:absolute after:-bottom-3 md:after:-bottom-4 after:right-1 md:after:right-0 after:font-mono after:text-base md:after:text-xl after:text-crimson/45 after:transition-all group-hover:after:opacity-90 group-hover:after:scale-110">
+          <span class="font-syne text-[clamp(3.4rem,10vw+1rem,11rem)] font-black leading-[0.88] tracking-[-0.04em] uppercase text-crimson whitespace-nowrap block">IT’S IN</span>
+          <span class="font-syne text-[clamp(3.4rem,10vw+1rem,11rem)] font-black leading-[0.88] tracking-[-0.04em] uppercase text-crimson whitespace-nowrap block">MY BLOOD</span>
+        </div>
+
+        <!-- Bottom Metadata & Coordinates -->
+        <div class="flex items-center justify-center gap-4 md:gap-8 flex-wrap font-mono text-[11px] md:text-xs font-bold tracking-[0.18em] uppercase text-crimson/80">
+          <span class="tracking-[0.18em]">30.3165° N LATITUDE &nbsp;·&nbsp; 78.0322° E LONGITUDE</span>
+          <span class="hidden sm:inline opacity-40">/</span>
+          <span class="opacity-70">[ ZERO COMPROMISE ]</span>
+        </div>
+
+      </div>
+
+      <!-- Scroll Down Indicator (Page 1 -> Page 2) -->
+      <a href="#splitSection" id="scrollIndicator" class="absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-[10px] md:text-xs font-normal tracking-[0.2em] uppercase text-crimson/70 hover:text-crimson flex flex-col items-center gap-1.5 transition-colors cursor-pointer" aria-label="Scroll to Garhwali and Kumauni split page">
+        <span>SCROLL TO EXPLORE</span>
+        <span class="animate-bounce text-sm">↓</span>
+      </a>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 2: Garhwali vs Kumauni Split Section (Both Clickable)
+         ========================================================================= -->
+    <section id="splitSection" class="h-screen w-screen snap-start shrink-0 flex flex-col md:flex-row relative pt-20 md:pt-24 bg-mist">
       
-      <!-- Top Metadata -->
-      <div class="flex items-center justify-center gap-4 md:gap-8 flex-wrap font-mono text-[11px] md:text-xs font-bold tracking-[0.18em] uppercase text-crimson/80">
-        <span class="inline-block">▲ DEHRADUN</span>
-        <span class="hidden sm:inline opacity-40">/</span>
-        <span class="inline-block">FOOTHILLS OF THE HIMALAYAS</span>
+      <!-- Center Emblem / Divider Tag (Desktop) -->
+      <div class="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none">
+        <span class="bg-mist px-4 py-2 border border-crimson/25 rounded-full font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-crimson shadow-sm">
+          DEVBHUMI // 02 REGIONS
+        </span>
       </div>
 
-      <!-- Central Headline with Crosshair Accents -->
-      <div class="editorial-headline relative flex flex-col items-center justify-center px-6 md:px-10 transition-all duration-500 group cursor-default hover:-translate-y-0.5 hover:drop-shadow-[0_16px_36px_rgba(239,35,60,0.25)] before:content-['+'] before:absolute before:-top-3 md:before:-top-4 before:left-1 md:before:left-0 before:font-mono before:text-base md:before:text-xl before:text-crimson/45 before:transition-all group-hover:before:opacity-90 group-hover:before:scale-110 after:content-['+'] after:absolute after:-bottom-3 md:after:-bottom-4 after:right-1 md:after:right-0 after:font-mono after:text-base md:after:text-xl after:text-crimson/45 after:transition-all group-hover:after:opacity-90 group-hover:after:scale-110">
-        <span class="font-syne text-[clamp(3.4rem,10vw+1rem,11rem)] font-black leading-[0.88] tracking-[-0.04em] uppercase text-crimson whitespace-nowrap block">IT’S IN</span>
-        <span class="font-syne text-[clamp(3.4rem,10vw+1rem,11rem)] font-black leading-[0.88] tracking-[-0.04em] uppercase text-crimson whitespace-nowrap block">MY BLOOD</span>
-      </div>
+      <!-- Left Section: GARHWALI (Clickable) -->
+      <article 
+        id="garhwaliCard" 
+        class="region-card group flex-1 flex flex-col justify-between p-8 sm:p-12 md:p-16 lg:p-20 border-b md:border-b-0 md:border-r border-crimson/20 hover:bg-crimson/[0.035] transition-all duration-500 cursor-pointer relative overflow-hidden focus:outline-none focus:ring-2 focus:ring-crimson" 
+        tabindex="0" 
+        role="button" 
+        aria-haspopup="dialog"
+        aria-label="Click to explore Garhwali region"
+      >
+        <!-- Top Metadata -->
+        <div class="flex items-center justify-between font-mono text-[11px] md:text-xs tracking-[0.16em] uppercase text-crimson/75">
+          <span class="font-bold flex items-center gap-2">
+            <span>▲ REGION 01</span>
+            <span class="opacity-40">/</span>
+            <span>WESTERN HIMALAYAS</span>
+          </span>
+          <span class="hidden sm:inline font-bold opacity-60">ALAKNANDA & BHAGIRATHI</span>
+        </div>
 
-      <!-- Bottom Metadata & Coordinates -->
-      <div class="flex items-center justify-center gap-4 md:gap-8 flex-wrap font-mono text-[11px] md:text-xs font-bold tracking-[0.18em] uppercase text-crimson/80">
-        <span class="tracking-[0.18em]">30.3165° N LATITUDE &nbsp;·&nbsp; 78.0322° E LONGITUDE</span>
-        <span class="hidden sm:inline opacity-40">/</span>
-        <span class="opacity-70">[ ZERO COMPROMISE ]</span>
-      </div>
+        <!-- Center Typography -->
+        <div class="my-auto py-6">
+          <span class="font-mono text-xs md:text-sm font-bold tracking-[0.24em] uppercase text-crimson/60 block mb-2">LAND OF THE GODS</span>
+          <h2 class="font-syne text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black uppercase tracking-tight text-crimson group-hover:scale-[1.02] transition-transform duration-500">
+            GARHWALI
+          </h2>
+          <p class="font-mono text-xs sm:text-sm text-crimson/75 tracking-wider uppercase mt-4 max-w-md leading-relaxed">
+            Rugged vertical ridges, thunderous glacier rivers, and raw mountain grit etched into our bloodline.
+          </p>
+        </div>
 
-    </div>
+        <!-- Bottom Action Strip -->
+        <div class="flex items-center justify-between border-t border-crimson/20 pt-6 font-mono text-xs tracking-widest text-crimson uppercase">
+          <span class="font-bold opacity-75 hidden sm:inline">[ DEHRADUN · TEHRI · CHAMOLI · PAURI ]</span>
+          <span class="font-bold flex items-center gap-2 group-hover:translate-x-2 transition-transform">
+            <span>ENTER GARHWAL</span>
+            <span>→</span>
+          </span>
+        </div>
+
+        <!-- Watermark Coordinates -->
+        <div class="absolute bottom-6 right-6 font-mono text-[9px] text-crimson/20 tracking-widest pointer-events-none hidden lg:block">
+          30.3165° N · 78.0322° E
+        </div>
+      </article>
+
+      <!-- Right Section: KUMAUNI (Clickable) -->
+      <article 
+        id="kumauniCard" 
+        class="region-card group flex-1 flex flex-col justify-between p-8 sm:p-12 md:p-16 lg:p-20 hover:bg-crimson/[0.035] transition-all duration-500 cursor-pointer relative overflow-hidden focus:outline-none focus:ring-2 focus:ring-crimson" 
+        tabindex="0" 
+        role="button" 
+        aria-haspopup="dialog"
+        aria-label="Click to explore Kumauni region"
+      >
+        <!-- Top Metadata -->
+        <div class="flex items-center justify-between font-mono text-[11px] md:text-xs tracking-[0.16em] uppercase text-crimson/75">
+          <span class="font-bold flex items-center gap-2">
+            <span>▲ REGION 02</span>
+            <span class="opacity-40">/</span>
+            <span>EASTERN HIMALAYAS</span>
+          </span>
+          <span class="hidden sm:inline font-bold opacity-60">KALI & SARAYU BASIN</span>
+        </div>
+
+        <!-- Center Typography -->
+        <div class="my-auto py-6">
+          <span class="font-mono text-xs md:text-sm font-bold tracking-[0.24em] uppercase text-crimson/60 block mb-2">LAND OF FOLK & RIDGE</span>
+          <h2 class="font-syne text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black uppercase tracking-tight text-crimson group-hover:scale-[1.02] transition-transform duration-500">
+            KUMAUNI
+          </h2>
+          <p class="font-mono text-xs sm:text-sm text-crimson/75 tracking-wider uppercase mt-4 max-w-md leading-relaxed">
+            Enchanted deodar forests, sacred five-horned summits, and eternal folk poetry reverberating across high valleys.
+          </p>
+        </div>
+
+        <!-- Bottom Action Strip -->
+        <div class="flex items-center justify-between border-t border-crimson/20 pt-6 font-mono text-xs tracking-widest text-crimson uppercase">
+          <span class="font-bold opacity-75 hidden sm:inline">[ ALMORA · NAINITAL · PITHORAGARH ]</span>
+          <span class="font-bold flex items-center gap-2 group-hover:translate-x-2 transition-transform">
+            <span>ENTER KUMAON</span>
+            <span>→</span>
+          </span>
+        </div>
+
+        <!-- Watermark Coordinates -->
+        <div class="absolute bottom-6 right-6 font-mono text-[9px] text-crimson/20 tracking-widest pointer-events-none hidden lg:block">
+          29.5971° N · 79.6591° E
+        </div>
+      </article>
+
+    </section>
+
   </main>
+
+  <!-- Interactive Region Modal Dialog (Opens when Garhwali or Kumauni is clicked) -->
+  <dialog id="regionModal" class="backdrop:bg-black/60 bg-transparent p-4 sm:p-6 max-w-2xl w-full outline-none z-50">
+    <div class="bg-mist border border-crimson/30 rounded-2xl p-6 sm:p-10 shadow-2xl relative text-crimson font-syne animate-[fadeIn_0.3s_ease-out]">
+      <!-- Close Button -->
+      <button id="modalClose" class="absolute top-6 right-6 font-mono text-xs font-bold tracking-widest uppercase border border-crimson/30 px-3 py-1.5 rounded-full hover:bg-crimson hover:text-mist transition-colors" aria-label="Close dialog">
+        CLOSE [×]
+      </button>
+
+      <span id="modalMeta" class="font-mono text-xs font-bold tracking-[0.2em] uppercase text-crimson/70 block mb-3">▲ REGION EXPLORATION</span>
+      <h3 id="modalTitle" class="text-4xl sm:text-5xl font-black uppercase tracking-tight mb-4">GARHWALI</h3>
+      <p id="modalDesc" class="font-mono text-xs sm:text-sm text-crimson/85 leading-relaxed tracking-wide mb-6"></p>
+
+      <div class="border-t border-crimson/20 pt-5 mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
+        <div>
+          <span class="opacity-60 block uppercase tracking-wider mb-1">Key Summits & Passes:</span>
+          <span id="modalPeaks" class="font-bold block"></span>
+        </div>
+        <div>
+          <span class="opacity-60 block uppercase tracking-wider mb-1">Districts & Valleys:</span>
+          <span id="modalDistricts" class="font-bold block"></span>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Ambient Audio / Mute Controller (Initially Active & Unmuted) -->
   <button id="audioToggle" class="fixed bottom-6 right-6 md:bottom-8 md:right-10 z-50 bg-mist/90 backdrop-blur-md px-3.5 py-2 rounded-full border border-crimson/25 flex items-center gap-2.5 font-mono text-[10px] md:text-xs tracking-[0.12em] text-crimson hover:bg-crimson hover:text-mist transition-all duration-300 shadow-sm cursor-pointer opacity-100 group" aria-label="Toggle mountain ambient audio" aria-pressed="false">
-    <!-- Sound Waves / Equalizer Bars (Initially Animated) -->
+    <!-- Sound Waves / Equalizer Bars -->
     <span class="sound-bars flex items-end gap-[3px] h-3.5" aria-hidden="true">
       <span class="bar bar-1 w-[2px] h-[3px] bg-current rounded-full transition-all duration-300 animate-wave-1"></span>
       <span class="bar bar-2 w-[2px] h-[3px] bg-current rounded-full transition-all duration-300 animate-wave-2"></span>
