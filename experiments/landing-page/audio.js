@@ -7,13 +7,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!audio || !toggleBtn) return;
 
-  let isPlaying = false;
+  // 1. Initially unmuted with full fidelity
+  audio.muted = false;
+  audio.volume = 0.85;
+  let isSoundActive = true; // Default state: unmuted
 
-  function updateUI(playing) {
-    isPlaying = playing;
-    toggleBtn.setAttribute('aria-pressed', playing);
+  function updateUI(active) {
+    isSoundActive = active;
+    toggleBtn.setAttribute('aria-pressed', !active);
 
-    if (playing) {
+    if (active) {
       if (audioLabel) audioLabel.textContent = 'MUTE';
       bars.forEach((bar, i) => {
         bar.classList.add(`animate-wave-${i + 1}`);
@@ -30,39 +33,47 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Attempt autoplay immediately upon entering the page
-  function attemptPlay() {
-    const playPromise = audio.play();
-    if (playPromise !== undefined) {
-      playPromise
-        .then(() => {
-          updateUI(true);
-        })
-        .catch(() => {
-          // Browser prevented unmuted autoplay:
-          // Listen for the first user interaction to trigger playback smoothly
-          updateUI(false);
-          const startPlaybackOnInteraction = () => {
-            audio.play().then(() => updateUI(true)).catch(() => {});
-          };
+  // Set default UI state to active / unmuted immediately
+  updateUI(true);
 
-          window.addEventListener('click', startPlaybackOnInteraction, { once: true });
-          window.addEventListener('keydown', startPlaybackOnInteraction, { once: true });
-          window.addEventListener('touchstart', startPlaybackOnInteraction, { once: true });
-        });
-    }
+  function startPlayback() {
+    audio.muted = false;
+    return audio.play();
   }
 
-  // User click on the Mute / Unmute button
+  // 2. Attempt immediate unmuted autoplay on load
+  const playPromise = startPlayback();
+  if (playPromise !== undefined) {
+    playPromise
+      .then(() => {
+        updateUI(true);
+      })
+      .catch(() => {
+        // When browser autoplay policy requires user gesture,
+        // keep the initial state unmuted and play on first click/touch/keypress
+        const unlockAudio = () => {
+          if (isSoundActive) {
+            startPlayback().then(() => updateUI(true)).catch(() => {});
+          }
+        };
+
+        const interactionEvents = ['click', 'pointerdown', 'keydown', 'scroll', 'touchstart'];
+        interactionEvents.forEach(eventName => {
+          window.addEventListener(eventName, unlockAudio, { once: true, passive: true });
+        });
+      });
+  }
+
+  // 3. User toggle on the Mute / Unmute button
   toggleBtn.addEventListener('click', (e) => {
-    e.stopPropagation(); // Avoid duplicate trigger on window interaction listener
-    if (audio.paused) {
+    e.stopPropagation();
+    if (audio.paused || audio.muted) {
+      audio.muted = false;
       audio.play().then(() => updateUI(true)).catch(() => {});
     } else {
       audio.pause();
+      audio.muted = true;
       updateUI(false);
     }
   });
-
-  attemptPlay();
 });
