@@ -1,25 +1,18 @@
-# Experiment: "It's In My Blood" Landing Page
+# Minimal Editorial Landing Page: "It's In My Blood"
 
-An alpine mountaineering and high-altitude expedition landing page built around the custom "It's In My Blood" typography artwork.
+An ultra-clean, aesthetic typographic landing page with pure visual focus.
 
-## Palette
-- **Primary Accent**: `#ef233c` (Crimson Red)
-- **Background**: `#edf2f4` (Ice Mist / Glacier White)
-- **Contrast / Text**: `#14171f` & `#596172`
+## Design Specifications
+- **Background**: `#edf2f4` (Ice Mist)
+- **Typography Color**: `#ef233c` (Crimson)
+- **Composition**: Centered in full dynamic viewport (`100dvh`), fluid `clamp()` scaling.
+- **Curated Classy Fonts**:
+  1. **Instrument Serif** (Default — High-fashion editorial serif with italic emphasis)
+  2. **Italiana** (Timeless Italian haute-couture elegance)
+  3. **Syne Modern** (Bold avant-garde contemporary display)
+  4. **Cinzel** (Sculpted classical monumentality)
 
-## Key Features
-- **Modern Sticky Navbar**: Glassmorphism backdrop filter with responsive mobile drawer navigation.
-- **Hero Section**: High-priority loading (`fetchpriority="high"`, aspect-ratio preserved) for the core artwork, high-impact mountaineering stats, and call-to-actions.
-- **The Creed & Manifesto**: Alpine ethics, safety protocols, and philosophy.
-- **2026 Summit Expeditions**: Interactive category filtering for 8,000m Giants, Technical Walls, and Alpine Classics.
-- **Gear Lab Showcase**: Technical hardware highlights (carbon ice axe, sub-zero bivy, dynamic ropes).
-- **Satellite Dispatch Capture**: Accessible interactive newsletter form with validation.
-
-## How to Preview
-Open `index.html` in your browser or run a local static server:
-
-```bash
-# From this directory:
-python3 -m http.server 8080
-# Then visit: http://localhost:8080
-```
+## Interactions
+- **Click Headline**: Cycles through font styles.
+- **Number Keys (`1`–`4`)**: Instantly preview styles.
+- **Bottom Dock**: Subtle font selector.
