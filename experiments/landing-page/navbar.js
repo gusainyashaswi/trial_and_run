@@ -1,0 +1,29 @@
+// Editorial Alpinism Navbar Interactions (Tailwind CSS)
+document.addEventListener('DOMContentLoaded', () => {
+  const nav = document.querySelector('.editorial-nav');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  if (!nav) return;
+
+  // 1. Elevation & background blur on scroll (no border underneath)
+  window.addEventListener('scroll', () => {
+    const isScrolled = window.scrollY > 20;
+    nav.classList.toggle('bg-mist/95', isScrolled);
+    nav.classList.toggle('shadow-sm', isScrolled);
+    nav.classList.toggle('bg-mist/85', !isScrolled);
+  }, { passive: true });
+
+  // 2. Interactive active link indicator
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.forEach(l => {
+        l.classList.remove('opacity-100', 'font-bold');
+        l.classList.add('opacity-75', 'font-normal');
+        l.removeAttribute('aria-current');
+      });
+      link.classList.remove('opacity-75', 'font-normal');
+      link.classList.add('opacity-100', 'font-bold');
+      link.setAttribute('aria-current', 'page');
+    });
+  });
+});
