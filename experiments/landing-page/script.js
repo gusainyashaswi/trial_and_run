@@ -1,20 +1,28 @@
 // Editorial Alpinism & Full-Page Snapping Interactions
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Subtle parallax on Hero
-  const stage = document.querySelector('.editorial-stage');
-  if (window.matchMedia('(pointer: fine)').matches && stage) {
+  // 1. Subtle parallax on Hero & Nanda Devi Stages
+  const stages = document.querySelectorAll('.editorial-stage');
+  if (window.matchMedia('(pointer: fine)').matches && stages.length > 0) {
     window.addEventListener('mousemove', (e) => {
       const { innerWidth, innerHeight } = window;
       const x = (e.clientX / innerWidth - 0.5) * 8;
       const y = (e.clientY / innerHeight - 0.5) * 8;
-      stage.style.transform = `translate(${x}px, ${y}px)`;
+      stages.forEach(stage => {
+        stage.style.transform = `translate(${x}px, ${y}px)`;
+      });
     }, { passive: true });
   }
 
-  // 2. Full-Page Scroll Navigation (Scroll Down Indicator)
+  // 2. Full-Page Scroll Navigation Elements
   const scrollIndicator = document.getElementById('scrollIndicator');
+  const heroSection = document.getElementById('heroSection');
   const splitSection = document.getElementById('splitSection');
+  const nandaDeviSection = document.getElementById('nandaDeviSection');
+  const backToSplit = document.getElementById('backToSplit');
+  const garhwaliCard = document.getElementById('garhwaliCard');
+  const kumauniCard = document.getElementById('kumauniCard');
 
+  // Scroll Down Indicator (Page 1 -> Page 2)
   if (scrollIndicator && splitSection) {
     scrollIndicator.addEventListener('click', (e) => {
       e.preventDefault();
@@ -22,77 +30,105 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Keyboard navigation between full pages (ArrowUp / ArrowDown / PageDown / PageUp)
+  // 3. Smooth Transition from गढ़वाल to NANDA DEVI (Page 2 -> Page 3)
+  function navigateToNandaDevi() {
+    if (!nandaDeviSection) return;
+
+    if (document.startViewTransition) {
+      document.startViewTransition(() => {
+        nandaDeviSection.scrollIntoView({ behavior: 'smooth' });
+      });
+    } else {
+      nandaDeviSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Accessible focus routing
+    setTimeout(() => {
+      document.getElementById('nandaDeviHeading')?.focus();
+    }, 400);
+  }
+
+  if (garhwaliCard) {
+    garhwaliCard.addEventListener('click', navigateToNandaDevi);
+    garhwaliCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        navigateToNandaDevi();
+      }
+    });
+  }
+
+  // Return button from Nanda Devi back to Split page (Page 3 -> Page 2)
+  if (backToSplit && splitSection) {
+    backToSplit.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (document.startViewTransition) {
+        document.startViewTransition(() => {
+          splitSection.scrollIntoView({ behavior: 'smooth' });
+        });
+      } else {
+        splitSection.scrollIntoView({ behavior: 'smooth' });
+      }
+      setTimeout(() => garhwaliCard?.focus(), 400);
+    });
+  }
+
+  // Keyboard navigation between 3 full-page sections
   window.addEventListener('keydown', (e) => {
     const modal = document.getElementById('regionModal');
     if (modal && modal.open) return;
 
+    const currentScrollY = document.getElementById('scrollContainer')?.scrollTop || window.scrollY;
+    const viewportHeight = window.innerHeight;
+
     if (e.key === 'ArrowDown' || e.key === 'PageDown') {
-      splitSection.scrollIntoView({ behavior: 'smooth' });
+      if (currentScrollY < viewportHeight * 0.5) {
+        splitSection?.scrollIntoView({ behavior: 'smooth' });
+      } else if (currentScrollY < viewportHeight * 1.5) {
+        nandaDeviSection?.scrollIntoView({ behavior: 'smooth' });
+      }
     } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-      const heroSection = document.getElementById('heroSection');
-      if (heroSection) heroSection.scrollIntoView({ behavior: 'smooth' });
+      if (currentScrollY > viewportHeight * 1.5) {
+        splitSection?.scrollIntoView({ behavior: 'smooth' });
+      } else if (currentScrollY > viewportHeight * 0.5) {
+        heroSection?.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   });
 
-  // 3. Clickable गढ़वाल & कुमाऊं Regions Dialog
-  const garhwaliCard = document.getElementById('garhwaliCard');
-  const kumauniCard = document.getElementById('kumauniCard');
+  // 4. Kumaon Region Interactive Modal Dialog
   const modal = document.getElementById('regionModal');
   const modalClose = document.getElementById('modalClose');
-
   const modalTitle = document.getElementById('modalTitle');
   const modalMeta = document.getElementById('modalMeta');
   const modalDesc = document.getElementById('modalDesc');
   const modalPeaks = document.getElementById('modalPeaks');
   const modalDistricts = document.getElementById('modalDistricts');
 
-  const regionData = {
-    garhwali: {
-      title: 'गढ़वाल',
-      meta: '▲ REGION 01 · WESTERN HIMALAYAS',
-      desc: 'The domain of jagged granite massifs, sacred confluence rivers, and raw mountain grit. From the deep gorges of the Bhagirathi to the high alpine walls of Nanda Devi, Garhwal represents the unyielding spirit of Himalayan exploration.',
-      peaks: 'Nanda Devi (7,816m), Kamet (7,756m), Chaukhamba, Shivling',
-      districts: 'Dehradun, Tehri, Chamoli, Pauri, Uttarkashi, Rudraprayag'
-    },
-    kumauni: {
-      title: 'कुमाऊं',
-      meta: '▲ REGION 02 · EASTERN HIMALAYAS',
-      desc: 'The land of eternal deodar groves, ridge trails, and panoramic Himalayan vistas. Kumaon cradles the five peaks of Panchachuli and sacred high-altitude passes, where timeless folk ballads celebrate the cold mountain winds and clear glacier waters.',
-      peaks: 'Trishul (7,120m), Panchachuli (6,904m), Nanda Kot, Om Parvat',
-      districts: 'Almora, Nainital, Pithoragarh, Bageshwar, Champawat'
-    }
+  const kumaunData = {
+    title: 'कुमाऊं',
+    meta: '▲ REGION 02 · EASTERN HIMALAYAS',
+    desc: 'The land of eternal deodar groves, ridge trails, and panoramic Himalayan vistas. Kumaon cradles the five peaks of Panchachuli and sacred high-altitude passes, where timeless folk ballads celebrate the cold mountain winds and clear glacier waters.',
+    peaks: 'Trishul (7,120m), Panchachuli (6,904m), Nanda Kot, Om Parvat',
+    districts: 'Almora, Nainital, Pithoragarh, Bageshwar, Champawat'
   };
 
-  function openRegionModal(regionKey) {
-    const data = regionData[regionKey];
-    if (!data || !modal) return;
-
-    modalTitle.textContent = data.title;
-    modalMeta.textContent = data.meta;
-    modalDesc.textContent = data.desc;
-    modalPeaks.textContent = data.peaks;
-    modalDistricts.textContent = data.districts;
-
+  function openKumaunModal() {
+    if (!modal) return;
+    modalTitle.textContent = kumaunData.title;
+    modalMeta.textContent = kumaunData.meta;
+    modalDesc.textContent = kumaunData.desc;
+    modalPeaks.textContent = kumaunData.peaks;
+    modalDistricts.textContent = kumaunData.districts;
     modal.showModal();
   }
 
-  if (garhwaliCard) {
-    garhwaliCard.addEventListener('click', () => openRegionModal('garhwali'));
-    garhwaliCard.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openRegionModal('garhwali');
-      }
-    });
-  }
-
   if (kumauniCard) {
-    kumauniCard.addEventListener('click', () => openRegionModal('kumauni'));
+    kumauniCard.addEventListener('click', openKumaunModal);
     kumauniCard.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        openRegionModal('kumauni');
+        openKumaunModal();
       }
     });
   }
