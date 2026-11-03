@@ -1,4 +1,4 @@
-// Editorial Alpinism & Full-Page Snapping Interactions
+// Editorial Alpinism & Full-Page Navigation Interactions
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Subtle parallax on Hero & Nanda Devi Stages
   const stages = document.querySelectorAll('.editorial-stage');
@@ -13,14 +13,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   }
 
-  // 2. Full-Page Scroll Navigation Elements
+  // 2. Full-Page Scroll Navigation (Strictly between Page 1 and Page 2)
   const scrollIndicator = document.getElementById('scrollIndicator');
   const heroSection = document.getElementById('heroSection');
   const splitSection = document.getElementById('splitSection');
-  const nandaDeviSection = document.getElementById('nandaDeviSection');
-  const backToSplit = document.getElementById('backToSplit');
-  const garhwaliCard = document.getElementById('garhwaliCard');
-  const kumauniCard = document.getElementById('kumauniCard');
 
   // Scroll Down Indicator (Page 1 -> Page 2)
   if (scrollIndicator && splitSection) {
@@ -30,73 +26,95 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Smooth Transition from गढ़वाल to NANDA DEVI (Page 2 -> Page 3)
-  function navigateToNandaDevi() {
-    if (!nandaDeviSection) return;
-
-    if (document.startViewTransition) {
-      document.startViewTransition(() => {
-        nandaDeviSection.scrollIntoView({ behavior: 'smooth' });
-      });
-    } else {
-      nandaDeviSection.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // Accessible focus routing
-    setTimeout(() => {
-      document.getElementById('nandaDeviHeading')?.focus();
-    }, 400);
-  }
-
-  if (garhwaliCard) {
-    garhwaliCard.addEventListener('click', navigateToNandaDevi);
-    garhwaliCard.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        navigateToNandaDevi();
-      }
-    });
-  }
-
-  // Return button from Nanda Devi back to Split page (Page 3 -> Page 2)
-  if (backToSplit && splitSection) {
-    backToSplit.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (document.startViewTransition) {
-        document.startViewTransition(() => {
-          splitSection.scrollIntoView({ behavior: 'smooth' });
-        });
-      } else {
-        splitSection.scrollIntoView({ behavior: 'smooth' });
-      }
-      setTimeout(() => garhwaliCard?.focus(), 400);
-    });
-  }
-
-  // Keyboard navigation between 3 full-page sections
+  // Keyboard navigation strictly between Page 1 and Page 2
   window.addEventListener('keydown', (e) => {
     const modal = document.getElementById('regionModal');
-    if (modal && modal.open) return;
-
-    const currentScrollY = document.getElementById('scrollContainer')?.scrollTop || window.scrollY;
-    const viewportHeight = window.innerHeight;
+    const nandaView = document.getElementById('nandaDeviView');
+    
+    // Ignore if modal or Nanda Devi view is open
+    if ((modal && modal.open) || (nandaView && !nandaView.classList.contains('pointer-events-none'))) {
+      if (e.key === 'Escape' && nandaView && !nandaView.classList.contains('pointer-events-none')) {
+        closeNandaDevi();
+      }
+      return;
+    }
 
     if (e.key === 'ArrowDown' || e.key === 'PageDown') {
-      if (currentScrollY < viewportHeight * 0.5) {
-        splitSection?.scrollIntoView({ behavior: 'smooth' });
-      } else if (currentScrollY < viewportHeight * 1.5) {
-        nandaDeviSection?.scrollIntoView({ behavior: 'smooth' });
-      }
+      splitSection?.scrollIntoView({ behavior: 'smooth' });
     } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-      if (currentScrollY > viewportHeight * 1.5) {
-        splitSection?.scrollIntoView({ behavior: 'smooth' });
-      } else if (currentScrollY > viewportHeight * 0.5) {
-        heroSection?.scrollIntoView({ behavior: 'smooth' });
-      }
+      heroSection?.scrollIntoView({ behavior: 'smooth' });
     }
   });
 
+  // 3. Dedicated Nanda Devi Page Transition (ONLY triggered when clicking "गढ़वाल")
+  const garhwaliCard = document.getElementById('garhwaliCard');
+  const nandaDeviView = document.getElementById('nandaDeviView');
+  const backToSplit = document.getElementById('backToSplit');
+  const nandaHeading = document.getElementById('nandaDeviHeading');
+
+  function openNandaDevi() {
+    if (!nandaDeviView) return;
+
+    const showView = () => {
+      nandaDeviView.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-full');
+      nandaDeviView.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      nandaDeviView.setAttribute('aria-hidden', 'false');
+    };
+
+    if (document.startViewTransition) {
+      document.startViewTransition(showView);
+    } else {
+      showView();
+    }
+
+    setTimeout(() => {
+      nandaHeading?.focus();
+    }, 350);
+  }
+
+  function closeNandaDevi() {
+    if (!nandaDeviView) return;
+
+    const hideView = () => {
+      nandaDeviView.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      nandaDeviView.classList.add('opacity-0', 'pointer-events-none', 'translate-y-full');
+      nandaDeviView.setAttribute('aria-hidden', 'true');
+    };
+
+    if (document.startViewTransition) {
+      document.startViewTransition(hideView);
+    } else {
+      hideView();
+    }
+
+    setTimeout(() => {
+      garhwaliCard?.focus();
+    }, 350);
+  }
+
+  if (garhwaliCard) {
+    garhwaliCard.addEventListener('click', (e) => {
+      e.preventDefault();
+      openNandaDevi();
+    });
+
+    garhwaliCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openNandaDevi();
+      }
+    });
+  }
+
+  if (backToSplit) {
+    backToSplit.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeNandaDevi();
+    });
+  }
+
   // 4. Kumaon Region Interactive Modal Dialog
+  const kumauniCard = document.getElementById('kumauniCard');
   const modal = document.getElementById('regionModal');
   const modalClose = document.getElementById('modalClose');
   const modalTitle = document.getElementById('modalTitle');
