@@ -10,6 +10,35 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@700;800;900&family=Rozha+One&family=Syne:wght@400;500;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   
+  <!-- Native Cross-Document View Transition -->
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition {
+        navigation: auto;
+      }
+      ::view-transition-old(root) {
+        animation: 0.45s cubic-bezier(0.22, 1, 0.36, 1) both vt-fade-out;
+      }
+      ::view-transition-new(root) {
+        animation: 0.5s cubic-bezier(0.22, 1, 0.36, 1) both vt-fade-in;
+      }
+    }
+    @keyframes vt-fade-out {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.985); }
+    }
+    @keyframes vt-fade-in {
+      0% { opacity: 0; transform: scale(1.015); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .editorial-nav {
+      view-transition-name: editorial-nav;
+    }
+    #audioToggle {
+      view-transition-name: audio-toggle;
+    }
+  </style>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -49,8 +78,8 @@
 </head>
 <body class="bg-mist text-crimson font-syne antialiased select-none h-screen w-screen overflow-hidden relative">
 
-  <!-- Background Audio Element -->
-  <audio id="bgAudio" src="assets/thando-re-thando.mp3" autoplay loop preload="auto"></audio>
+  <!-- Background Audio Element (Plays Nanda Devi Folk Track Immediately) -->
+  <audio id="bgAudio" src="assets/nanda-devi.mp3" autoplay loop preload="auto"></audio>
 
   <!-- Clean Editorial Navbar (Fixed Top, 3 Equal Links) -->
   <header class="editorial-nav fixed top-0 left-0 w-full z-30 bg-mist/85 backdrop-blur-md transition-all duration-300" role="banner">
@@ -79,7 +108,7 @@
   <main class="w-screen h-screen flex flex-col items-center justify-center relative p-6 md:p-12">
     
     <!-- Return to Split Section Link -->
-    <a href="index.html#splitSection" class="absolute top-24 left-6 sm:left-10 md:left-16 font-mono text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase text-crimson/75 hover:text-crimson hover:opacity-100 flex items-center gap-2 border border-crimson/25 px-4 py-2 rounded-full bg-mist/90 backdrop-blur-md transition-all shadow-sm group" aria-label="Return to Garhwal and Kumaon regions">
+    <a href="index.html#splitSection" id="backToSplit" class="absolute top-24 left-6 sm:left-10 md:left-16 font-mono text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase text-crimson/75 hover:text-crimson hover:opacity-100 flex items-center gap-2 border border-crimson/25 px-4 py-2 rounded-full bg-mist/90 backdrop-blur-md transition-all shadow-sm group" aria-label="Return to Garhwal and Kumaon regions">
       <span class="group-hover:-translate-x-1 transition-transform">←</span>
       <span>BACK TO गढ़वाल / कुमाऊं</span>
     </a>
@@ -137,3 +166,4 @@
   <script src="audio.js" defer></script>
 </body>
 </html>
+

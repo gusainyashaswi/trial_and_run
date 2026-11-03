@@ -37,32 +37,48 @@ document.addEventListener('DOMContentLoaded', () => {
   updateUI(true);
 
   function startPlayback() {
+    if (!isSoundActive) return;
     audio.muted = false;
-    return audio.play();
-  }
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          updateUI(true);
+        })
+        .catch(() => {
+          // When browser autoplay policy requires user gesture,
+          // keep the initial state unmuted and play on first user interaction
+          const unlockAudio = () => {
+            if (isSoundActive && audio.paused) {
+              audio.muted = false;
+              audio.play().then(() => updateUI(true)).catch(() => {});
+            }
+          };
 
-  // 2. Attempt immediate unmuted autoplay on load
-  const playPromise = startPlayback();
-  if (playPromise !== undefined) {
-    playPromise
-      .then(() => {
-        updateUI(true);
-      })
-      .catch(() => {
-        // When browser autoplay policy requires user gesture,
-        // keep the initial state unmuted and play on first click/touch/keypress
-        const unlockAudio = () => {
-          if (isSoundActive) {
-            startPlayback().then(() => updateUI(true)).catch(() => {});
-          }
-        };
-
-        const interactionEvents = ['click', 'pointerdown', 'keydown', 'scroll', 'touchstart'];
-        interactionEvents.forEach(eventName => {
-          window.addEventListener(eventName, unlockAudio, { once: true, passive: true });
+          const interactionEvents = ['click', 'pointerdown', 'keydown', 'scroll', 'touchstart', 'mousemove'];
+          interactionEvents.forEach(eventName => {
+            window.addEventListener(eventName, unlockAudio, { once: true, passive: true });
+          });
         });
-      });
+    }
   }
+
+  // Attempt immediate unmuted playback
+  startPlayback();
+
+  // Also trigger if canplay fires after DOMContentLoaded
+  audio.addEventListener('canplay', () => {
+    if (audio.paused && isSoundActive) {
+      startPlayback();
+    }
+  }, { once: true });
+
+  // Handle bfcache page restoration (pageshow)
+  window.addEventListener('pageshow', () => {
+    if (isSoundActive && audio.paused) {
+      startPlayback();
+    }
+  });
 
   // 3. User toggle on the Mute / Unmute button
   toggleBtn.addEventListener('click', (e) => {

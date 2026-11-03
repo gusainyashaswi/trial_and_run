@@ -18,6 +18,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const heroSection = document.getElementById('heroSection');
   const splitSection = document.getElementById('splitSection');
 
+  // Handle returning to Split Section if URL has hash #splitSection
+  if (window.location.hash === '#splitSection' && splitSection) {
+    requestAnimationFrame(() => {
+      splitSection.scrollIntoView({ behavior: 'instant' });
+    });
+  }
+
   // Scroll Down Indicator (Page 1 -> Page 2)
   if (scrollIndicator && splitSection) {
     scrollIndicator.addEventListener('click', (e) => {

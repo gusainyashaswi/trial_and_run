@@ -10,6 +10,35 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@700;800;900&family=Rozha+One&family=Syne:wght@400;500;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   
+  <!-- Native Cross-Document View Transition -->
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition {
+        navigation: auto;
+      }
+      ::view-transition-old(root) {
+        animation: 0.45s cubic-bezier(0.22, 1, 0.36, 1) both vt-fade-out;
+      }
+      ::view-transition-new(root) {
+        animation: 0.5s cubic-bezier(0.22, 1, 0.36, 1) both vt-fade-in;
+      }
+    }
+    @keyframes vt-fade-out {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.985); }
+    }
+    @keyframes vt-fade-in {
+      0% { opacity: 0; transform: scale(1.015); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .editorial-nav {
+      view-transition-name: editorial-nav;
+    }
+    #audioToggle {
+      view-transition-name: audio-toggle;
+    }
+  </style>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -47,7 +76,7 @@
     }
   </script>
 </head>
-<body class="bg-mist text-crimson font-syne antialiased select-none h-screen w-screen overflow-hidden relative">
+<body id="pageBody" class="bg-mist text-crimson font-syne antialiased select-none h-screen w-screen overflow-hidden relative transition-opacity duration-300">
 
   <!-- Background Audio Element (Initially Unmuted & Autoplay) -->
   <audio id="bgAudio" src="assets/thando-re-thando.mp3" autoplay loop preload="auto"></audio>
@@ -118,7 +147,7 @@
          ========================================================================= -->
     <section id="splitSection" class="h-screen w-screen snap-start shrink-0 flex flex-col md:flex-row relative pt-20 md:pt-24 bg-mist">
       
-      <!-- Left Section: गढ़वाल (Direct Redirection Link to nanda-devi.html) -->
+      <!-- Left Section: गढ़वाल (Smooth Redirection Link to nanda-devi.html) -->
       <a 
         href="nanda-devi.html" 
         id="garhwaliCard" 
