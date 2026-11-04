@@ -1,41 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nanda Devi // नंदा देवी | Garhwal Himalayas</title>
-  
+
   <!-- Curated Fonts including Devanagari Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@700;800;900&family=Rozha+One&family=Syne:wght@400;500;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Mukta:wght@700;800;900&family=Rozha+One&family=Syne:wght@400;500;700;800;900&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+
   <!-- Native Cross-Document View Transition -->
   <style>
     @media (prefers-reduced-motion: no-preference) {
       @view-transition {
         navigation: auto;
       }
+
       ::view-transition-old(root) {
         animation: 0.45s cubic-bezier(0.22, 1, 0.36, 1) both vt-fade-out;
       }
+
       ::view-transition-new(root) {
         animation: 0.5s cubic-bezier(0.22, 1, 0.36, 1) both vt-fade-in;
       }
     }
+
     @keyframes vt-fade-out {
-      0% { opacity: 1; transform: scale(1); }
-      100% { opacity: 0; transform: scale(0.985); }
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(0.985);
+      }
     }
+
     @keyframes vt-fade-in {
-      0% { opacity: 0; transform: scale(1.015); }
-      100% { opacity: 1; transform: scale(1); }
+      0% {
+        opacity: 0;
+        transform: scale(1.015);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
     }
+
     .editorial-nav {
       view-transition-name: editorial-nav;
     }
+
     #audioToggle {
       view-transition-name: audio-toggle;
+    }
+
+    .banner-culture-faces {
+      object-position: 50% 10% !important;
     }
   </style>
 
@@ -76,30 +103,37 @@
     }
   </script>
 </head>
+
 <body class="bg-mist text-crimson font-syne antialiased select-none h-screen w-screen overflow-hidden relative">
 
   <!-- Subtle Minimal Scroll Progress Indicator -->
-  <div id="scrollProgress" class="fixed top-0 left-0 h-[2px] bg-crimson z-50 pointer-events-none transition-all duration-100" style="width: 0%;" aria-hidden="true"></div>
+  <div id="scrollProgress"
+    class="fixed top-0 left-0 h-[2px] bg-crimson z-50 pointer-events-none transition-all duration-100"
+    style="width: 0%;" aria-hidden="true"></div>
 
   <!-- Background Audio Element (Plays Nanda Devi Folk Track Immediately) -->
   <audio id="bgAudio" src="assets/nanda-devi.mp3" autoplay loop preload="auto"></audio>
 
   <!-- Clean Editorial Navbar (Fixed Top, 3 Equal Links) -->
-  <header class="editorial-nav fixed top-0 left-0 w-full z-30 bg-mist/85 backdrop-blur-md transition-all duration-300" role="banner">
+  <header class="editorial-nav fixed top-0 left-0 w-full z-30 bg-mist/85 backdrop-blur-md transition-all duration-300"
+    role="banner">
     <nav class="w-full px-6 sm:px-10 md:px-16 lg:px-24 py-5" aria-label="Main Navigation">
       <ul class="flex items-center justify-between w-full list-none m-0 p-0 gap-4">
         <li class="flex-1 text-left">
-          <a href="index.html#about" class="nav-link font-mono text-xs sm:text-[13px] md:text-sm font-normal uppercase tracking-[0.14em] text-crimson hover:opacity-75 transition-opacity whitespace-nowrap">
+          <a href="index.html#about"
+            class="nav-link font-mono text-xs sm:text-[13px] md:text-sm font-normal uppercase tracking-[0.14em] text-crimson hover:opacity-75 transition-opacity whitespace-nowrap">
             Who is Yashaswi Gusain
           </a>
         </li>
         <li class="flex-1 text-center">
-          <a href="index.html#work" class="nav-link font-mono text-xs sm:text-[13px] md:text-sm font-normal uppercase tracking-[0.14em] text-crimson hover:opacity-75 transition-opacity whitespace-nowrap">
+          <a href="index.html#work"
+            class="nav-link font-mono text-xs sm:text-[13px] md:text-sm font-normal uppercase tracking-[0.14em] text-crimson hover:opacity-75 transition-opacity whitespace-nowrap">
             What he do
           </a>
         </li>
         <li class="flex-1 text-right">
-          <a href="index.html#vision" class="nav-link font-mono text-xs sm:text-[13px] md:text-sm font-normal uppercase tracking-[0.14em] text-crimson hover:opacity-75 transition-opacity whitespace-nowrap">
+          <a href="index.html#vision"
+            class="nav-link font-mono text-xs sm:text-[13px] md:text-sm font-normal uppercase tracking-[0.14em] text-crimson hover:opacity-75 transition-opacity whitespace-nowrap">
             What he want to do
           </a>
         </li>
@@ -109,23 +143,28 @@
 
   <!-- Nanda Devi Alpinism Stage with Full-Page Snapping (Page 1 & Page 2) -->
   <main class="h-screen w-screen overflow-y-scroll snap-y snap-mandatory scroll-smooth focus:outline-none" tabindex="0">
-    
+
     <!-- =========================================================================
          PAGE 1: Nanda Devi Headline & Summit Elevation
          ========================================================================= -->
-    <section id="nandaHero" class="h-screen w-screen snap-start shrink-0 flex flex-col items-center justify-center relative p-6 md:p-12">
-      
+    <section id="nandaHero"
+      class="h-screen w-screen snap-start shrink-0 flex flex-col items-center justify-center relative p-6 md:p-12">
+
       <!-- Return to Split Section Link -->
-      <a href="index.html#splitSection" id="backToSplit" class="absolute top-24 left-6 sm:left-10 md:left-16 font-mono text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase text-crimson/75 hover:text-crimson hover:opacity-100 flex items-center gap-2 border border-crimson/25 px-4 py-2 rounded-full bg-mist/90 backdrop-blur-md transition-all shadow-sm group" aria-label="Return to Garhwal and Kumaon regions">
+      <a href="index.html#splitSection" id="backToSplit"
+        class="absolute top-24 left-6 sm:left-10 md:left-16 font-mono text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase text-crimson/75 hover:text-crimson hover:opacity-100 flex items-center gap-2 border border-crimson/25 px-4 py-2 rounded-full bg-mist/90 backdrop-blur-md transition-all shadow-sm group"
+        aria-label="Return to Garhwal and Kumaon regions">
         <span class="group-hover:-translate-x-1 transition-transform">←</span>
         <span>BACK TO गढ़वाल / कुमाऊं</span>
       </a>
 
       <!-- Center Stage Container -->
-      <div class="editorial-stage nanda-stage flex flex-col items-center justify-center text-center w-full max-w-[1300px] gap-5 md:gap-8 transition-transform duration-500 ease-out animate-[fadeIn_0.9s_ease-out]">
-        
+      <div
+        class="editorial-stage nanda-stage flex flex-col items-center justify-center text-center w-full max-w-[1300px] gap-5 md:gap-8 transition-transform duration-500 ease-out animate-[fadeIn_0.9s_ease-out]">
+
         <!-- Top Metadata -->
-        <div class="flex items-center justify-center gap-4 md:gap-8 flex-wrap font-mono text-[11px] md:text-xs font-bold tracking-[0.18em] uppercase text-crimson/80">
+        <div
+          class="flex items-center justify-center gap-4 md:gap-8 flex-wrap font-mono text-[11px] md:text-xs font-bold tracking-[0.18em] uppercase text-crimson/80">
           <span class="inline-block">▲ ELEV 7,816M // GARHWAL HIMALAYAS</span>
           <span class="hidden sm:inline opacity-40">/</span>
           <span class="inline-block">HIGHEST PEAK ENTIRELY IN INDIA</span>
@@ -134,17 +173,21 @@
         </div>
 
         <!-- Central Headline with Crosshair Accents & Devanagari Accent -->
-        <div class="editorial-headline relative flex flex-col items-center justify-center px-6 md:px-10 transition-all duration-500 group cursor-default hover:-translate-y-0.5 hover:drop-shadow-[0_16px_36px_rgba(239,35,60,0.25)] before:content-['+'] before:absolute before:-top-3 md:before:-top-4 before:left-1 md:before:left-0 before:font-mono before:text-base md:before:text-xl before:text-crimson/45 before:transition-all group-hover:before:opacity-90 group-hover:before:scale-110 after:content-['+'] after:absolute after:-bottom-3 md:after:-bottom-4 after:right-1 md:after:right-0 after:font-mono after:text-base md:after:text-xl after:text-crimson/45 after:transition-all group-hover:after:opacity-90 group-hover:after:scale-110">
-          <span class="font-devanagari text-xl sm:text-2xl md:text-3xl font-bold tracking-widest text-crimson/60 block mb-2">
+        <div
+          class="editorial-headline relative flex flex-col items-center justify-center px-6 md:px-10 transition-all duration-500 group cursor-default hover:-translate-y-0.5 hover:drop-shadow-[0_16px_36px_rgba(239,35,60,0.25)] before:content-['+'] before:absolute before:-top-3 md:before:-top-4 before:left-1 md:before:left-0 before:font-mono before:text-base md:before:text-xl before:text-crimson/45 before:transition-all group-hover:before:opacity-90 group-hover:before:scale-110 after:content-['+'] after:absolute after:-bottom-3 md:after:-bottom-4 after:right-1 md:after:right-0 after:font-mono after:text-base md:after:text-xl after:text-crimson/45 after:transition-all group-hover:after:opacity-90 group-hover:after:scale-110">
+          <span
+            class="font-devanagari text-xl sm:text-2xl md:text-3xl font-bold tracking-widest text-crimson/60 block mb-2">
             नंदा देवी
           </span>
-          <h1 class="font-syne text-[clamp(3.2rem,9.5vw+1rem,10.5rem)] font-black leading-[0.88] tracking-[-0.04em] uppercase text-crimson whitespace-nowrap block">
+          <h1
+            class="font-syne text-[clamp(3.2rem,9.5vw+1rem,10.5rem)] font-black leading-[0.88] tracking-[-0.04em] uppercase text-crimson whitespace-nowrap block">
             NANDA DEVI
           </h1>
         </div>
 
         <!-- Bottom Metadata & Coordinates -->
-        <div class="flex items-center justify-center gap-4 md:gap-8 flex-wrap font-mono text-[11px] md:text-xs font-bold tracking-[0.18em] uppercase text-crimson/80">
+        <div
+          class="flex items-center justify-center gap-4 md:gap-8 flex-wrap font-mono text-[11px] md:text-xs font-bold tracking-[0.18em] uppercase text-crimson/80">
           <span class="tracking-[0.18em]">30.3753° N LATITUDE &nbsp;·&nbsp; 79.9708° E LONGITUDE</span>
           <span class="hidden sm:inline opacity-40">/</span>
           <span class="opacity-70">[ BLISS-GIVING GODDESS · INNER SANCTUARY ]</span>
@@ -153,7 +196,9 @@
       </div>
 
       <!-- Scroll Down Indicator (Page 1 -> Page 2) -->
-      <a href="#nandaStory" id="scrollIndicator" class="absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-[10px] md:text-xs font-normal tracking-[0.2em] uppercase text-crimson/70 hover:text-crimson flex flex-col items-center gap-1.5 transition-colors cursor-pointer" aria-label="Scroll to Nanda Devi heritage section">
+      <a href="#nandaStory" id="scrollIndicator"
+        class="absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-[10px] md:text-xs font-normal tracking-[0.2em] uppercase text-crimson/70 hover:text-crimson flex flex-col items-center gap-1.5 transition-colors cursor-pointer"
+        aria-label="Scroll to Nanda Devi heritage section">
         <span>SCROLL TO EXPLORE HERITAGE</span>
         <span class="animate-bounce text-sm">↓</span>
       </a>
@@ -162,10 +207,12 @@
     <!-- =========================================================================
          PAGE 2: Edge-to-Edge Banner & Cultural Heritage of Nanda Devi
          ========================================================================= -->
-    <section id="nandaStory" class="h-screen w-screen snap-start shrink-0 flex flex-col justify-between relative bg-mist pt-20 md:pt-24 pb-6 sm:pb-8 overflow-y-auto md:overflow-hidden">
-      
+    <section id="nandaStory"
+      class="h-screen w-screen snap-start shrink-0 flex flex-col justify-between relative bg-mist pt-20 md:pt-24 pb-6 sm:pb-8 overflow-y-auto md:overflow-hidden">
+
       <!-- Top Strip: Region Coordinates & Sacred Status -->
-      <div class="w-full px-6 sm:px-10 md:px-16 lg:px-24 mb-2 sm:mb-3 flex items-center justify-between font-mono text-[10px] sm:text-xs tracking-[0.18em] uppercase text-crimson/80 shrink-0">
+      <div
+        class="w-full px-6 sm:px-10 md:px-16 lg:px-24 mb-2 sm:mb-3 flex items-center justify-between font-mono text-[10px] sm:text-xs tracking-[0.18em] uppercase text-crimson/80 shrink-0">
         <div class="flex items-center gap-2">
           <span class="font-bold">▲ REGION SACRED // 7,816M</span>
           <span class="opacity-40">/</span>
@@ -178,45 +225,50 @@
 
       <!-- Full-Width Banner Image (Runs Edge-to-Edge Left to Right) -->
       <div class="relative w-full border-y border-crimson/25 bg-mist overflow-hidden shrink-0 group">
-        <img 
-          src="assets/nanda-devi-banner.jpg" 
-          alt="Nanda Devi sacred twin summit halftoned artwork" 
-          loading="lazy"
-          class="w-full h-40 sm:h-52 md:h-60 lg:h-64 xl:h-72 object-cover object-center filter contrast-105 group-hover:scale-[1.01] transition-transform duration-700 ease-out"
-        >
+        <img src="assets/nanda-devi-banner.jpg" alt="Nanda Devi sacred twin summit halftoned artwork" loading="lazy"
+          class="w-full h-40 sm:h-52 md:h-60 lg:h-64 xl:h-72 object-cover object-center filter contrast-105 group-hover:scale-[1.01] transition-transform duration-700 ease-out">
         <!-- Technical Badges & Crosshairs on Banner -->
-        <div class="absolute top-3 left-6 sm:left-10 md:left-16 font-mono text-[9px] sm:text-[10px] font-bold tracking-[0.2em] uppercase text-mist bg-crimson px-2.5 py-1 rounded-sm shadow-sm">
+        <div
+          class="absolute top-3 left-6 sm:left-10 md:left-16 font-mono text-[9px] sm:text-[10px] font-bold tracking-[0.2em] uppercase text-mist bg-crimson px-2.5 py-1 rounded-sm shadow-sm">
           ▲ INNER SANCTUARY // 7,816M
         </div>
-        <div class="absolute bottom-3 right-6 sm:right-10 md:right-16 font-mono text-[9px] sm:text-[10px] tracking-widest text-mist bg-crimson/90 backdrop-blur-sm px-2.5 py-1 rounded-sm hidden sm:block">
+        <div
+          class="absolute bottom-3 right-6 sm:right-10 md:right-16 font-mono text-[9px] sm:text-[10px] tracking-widest text-mist bg-crimson/90 backdrop-blur-sm px-2.5 py-1 rounded-sm hidden sm:block">
           KULDEVI OF GARHWAL &amp; KUMAON
         </div>
       </div>
 
       <!-- Cultural Essence Section: What Nanda Devi Means for Uttarakhand -->
       <div class="w-full px-6 sm:px-10 md:px-16 lg:px-24 flex-1 flex flex-col justify-center py-4 sm:py-6">
-        
+
         <!-- Headline & Philosophical Summary -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-6 border-b border-crimson/20 pb-4 mb-4 sm:mb-6">
+        <div
+          class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-6 border-b border-crimson/20 pb-4 mb-4 sm:mb-6">
           <div>
-            <span class="font-devanagari text-base sm:text-lg md:text-xl font-bold tracking-widest text-crimson/65 block mb-1">
+            <span
+              class="font-devanagari text-base sm:text-lg md:text-xl font-bold tracking-widest text-crimson/65 block mb-1">
               हिमालय की लाडली पुत्री · दोनों मंडलों की कुलदेवी
             </span>
-            <h2 class="font-syne text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight text-crimson leading-tight">
+            <h2
+              class="font-syne text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight text-crimson leading-tight">
               WHAT NANDA DEVI MEANS TO UTTARAKHAND
             </h2>
           </div>
           <p class="font-mono text-xs sm:text-[13px] text-crimson/75 uppercase tracking-wider max-w-xl leading-relaxed">
-            To mountaineers, she is India's highest sacred peak. To every Pahadi soul, Nanda Devi is not cold rock or ice—she is our married daughter (<span class="font-devanagari font-bold">ध्याण</span>), our sovereign mother, and the spiritual spine that binds Garhwal and Kumaon into one bloodline.
+            To mountaineers, she is India's highest sacred peak. To every Pahadi soul, Nanda Devi is not cold rock or
+            ice—she is our married daughter (<span class="font-devanagari font-bold">ध्याण</span>), our sovereign
+            mother, and the spiritual spine that binds Garhwal and Kumaon into one bloodline.
           </p>
         </div>
 
         <!-- 3 Editorial Heritage Pillars -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-          
+
           <!-- Pillar 01: The Beloved Daughter (ध्याण) -->
-          <div class="flex flex-col gap-2 p-3 sm:p-4 border border-crimson/15 rounded-sm hover:border-crimson/40 hover:bg-crimson/[0.02] transition-colors">
-            <div class="flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-crimson/60">
+          <div
+            class="flex flex-col gap-2 p-3 sm:p-4 border border-crimson/15 rounded-sm hover:border-crimson/40 hover:bg-crimson/[0.02] transition-colors">
+            <div
+              class="flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-crimson/60">
               <span>▲ PILLAR 01</span>
               <span class="text-crimson font-devanagari">ध्याण (DHYAAN)</span>
             </div>
@@ -224,13 +276,17 @@
               The Living Daughter
             </h3>
             <p class="font-mono text-[11px] sm:text-xs text-crimson/80 leading-relaxed uppercase tracking-wider">
-              In Uttarakhand lore, Nanda is the tender daughter of King Himavat. Every monsoon, folk jagars celebrate her joyful return from Kailash to her maternal home (<span class="font-devanagari font-bold">मैत</span>), welcoming her with songs of bittersweet affection.
+              In Uttarakhand lore, Nanda is the tender daughter of King Himavat. Every monsoon, folk jagars celebrate
+              her joyful return from Kailash to her maternal home (<span class="font-devanagari font-bold">मैत</span>),
+              welcoming her with songs of bittersweet affection.
             </p>
           </div>
 
           <!-- Pillar 02: Sovereign Kuldevi -->
-          <div class="flex flex-col gap-2 p-3 sm:p-4 border border-crimson/15 rounded-sm hover:border-crimson/40 hover:bg-crimson/[0.02] transition-colors">
-            <div class="flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-crimson/60">
+          <div
+            class="flex flex-col gap-2 p-3 sm:p-4 border border-crimson/15 rounded-sm hover:border-crimson/40 hover:bg-crimson/[0.02] transition-colors">
+            <div
+              class="flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-crimson/60">
               <span>▲ PILLAR 02</span>
               <span class="text-crimson font-devanagari">कुलदेवी (KULDEVI)</span>
             </div>
@@ -238,13 +294,17 @@
               Protector of the Bloodline
             </h3>
             <p class="font-mono text-[11px] sm:text-xs text-crimson/80 leading-relaxed uppercase tracking-wider">
-              She bridges the thunderous gorges of Garhwal and the deodar ridges of Kumaon. Both regions bow to her crown as their supreme matriarch and patron guardian, invoking her grace before high harvests and mountain passages.
+              She bridges the thunderous gorges of Garhwal and the deodar ridges of Kumaon. Both regions bow to her
+              crown as their supreme matriarch and patron guardian, invoking her grace before high harvests and mountain
+              passages.
             </p>
           </div>
 
           <!-- Pillar 03: Raj Jat Yatra & Inviolable Sanctuary -->
-          <div class="flex flex-col gap-2 p-3 sm:p-4 border border-crimson/15 rounded-sm hover:border-crimson/40 hover:bg-crimson/[0.02] transition-colors">
-            <div class="flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-crimson/60">
+          <div
+            class="flex flex-col gap-2 p-3 sm:p-4 border border-crimson/15 rounded-sm hover:border-crimson/40 hover:bg-crimson/[0.02] transition-colors">
+            <div
+              class="flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-crimson/60">
               <span>▲ PILLAR 03</span>
               <span class="text-crimson font-devanagari">राज जात (RAJ JAT)</span>
             </div>
@@ -252,7 +312,9 @@
               The 280KM Sacred Odyssey
             </h3>
             <p class="font-mono text-[11px] sm:text-xs text-crimson/80 leading-relaxed uppercase tracking-wider">
-              Once every twelve years, pilgrims escort the goddess back to Lord Shiva across treacherous glacier cols, guided by the sacred four-horned ram (<span class="font-devanagari font-bold">चौसिंग्या खाडू</span>) into her inviolable inner sanctuary.
+              Once every twelve years, pilgrims escort the goddess back to Lord Shiva across treacherous glacier cols,
+              guided by the sacred four-horned ram (<span class="font-devanagari font-bold">चौसिंग्या खाडू</span>) into
+              her inviolable inner sanctuary.
             </p>
           </div>
 
@@ -261,12 +323,14 @@
       </div>
 
       <!-- Bottom Action Strip -->
-      <div class="w-full px-6 sm:px-10 md:px-16 lg:px-24 pt-3 flex items-center justify-between border-t border-crimson/20 font-mono text-[10px] sm:text-xs tracking-widest text-crimson uppercase shrink-0">
+      <div
+        class="w-full px-6 sm:px-10 md:px-16 lg:px-24 pt-3 flex items-center justify-between border-t border-crimson/20 font-mono text-[10px] sm:text-xs tracking-widest text-crimson uppercase shrink-0">
         <a href="#nandaHero" class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity">
           <span>↑</span>
           <span>TOP: SUMMIT</span>
         </a>
-        <a href="#rajJatStory" class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity group text-crimson">
+        <a href="#rajJatStory"
+          class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity group text-crimson">
           <span>EXPLORE RAJ JAT YATRA</span>
           <span class="group-hover:translate-y-0.5 transition-transform">↓</span>
         </a>
@@ -280,10 +344,12 @@
     <!-- =========================================================================
          PAGE 3: Edge-to-Edge Banner & The Sacred Raj Jat Yatra
          ========================================================================= -->
-    <section id="rajJatStory" class="h-screen w-screen snap-start shrink-0 flex flex-col justify-between relative bg-mist pt-20 md:pt-24 pb-6 sm:pb-8 overflow-y-auto md:overflow-hidden">
-      
+    <section id="rajJatStory"
+      class="h-screen w-screen snap-start shrink-0 flex flex-col justify-between relative bg-mist pt-20 md:pt-24 pb-6 sm:pb-8 overflow-y-auto md:overflow-hidden">
+
       <!-- Top Strip: Raj Jat Telemetry & Stage Metadata -->
-      <div class="w-full px-6 sm:px-10 md:px-16 lg:px-24 mb-2 sm:mb-3 flex items-center justify-between font-mono text-[10px] sm:text-xs tracking-[0.18em] uppercase text-crimson/80 shrink-0">
+      <div
+        class="w-full px-6 sm:px-10 md:px-16 lg:px-24 mb-2 sm:mb-3 flex items-center justify-between font-mono text-[10px] sm:text-xs tracking-[0.18em] uppercase text-crimson/80 shrink-0">
         <div class="flex items-center gap-2">
           <span class="font-bold">▲ SACRED EXPEDITION // 280 KM</span>
           <span class="opacity-40">/</span>
@@ -296,45 +362,51 @@
 
       <!-- Full-Width Banner Image (Runs Edge-to-Edge Left to Right) -->
       <div class="relative w-full border-y border-crimson/25 bg-mist overflow-hidden shrink-0 group">
-        <img 
-          src="assets/raj-jat-banner.jpg" 
-          alt="Nanda Devi Raj Jat Yatra royal palanquin and sacred procession artwork" 
-          loading="lazy"
-          class="w-full h-40 sm:h-52 md:h-60 lg:h-64 xl:h-72 object-cover object-center filter contrast-105 group-hover:scale-[1.01] transition-transform duration-700 ease-out"
-        >
+        <img src="assets/raj-jat-banner.jpg"
+          alt="Nanda Devi Raj Jat Yatra royal palanquin and sacred procession artwork" loading="lazy"
+          class="w-full h-40 sm:h-52 md:h-60 lg:h-64 xl:h-72 object-cover object-center filter contrast-105 group-hover:scale-[1.01] transition-transform duration-700 ease-out">
         <!-- Technical Badges & Crosshairs on Banner -->
-        <div class="absolute top-3 left-6 sm:left-10 md:left-16 font-mono text-[9px] sm:text-[10px] font-bold tracking-[0.2em] uppercase text-mist bg-crimson px-2.5 py-1 rounded-sm shadow-sm">
+        <div
+          class="absolute top-3 left-6 sm:left-10 md:left-16 font-mono text-[9px] sm:text-[10px] font-bold tracking-[0.2em] uppercase text-mist bg-crimson px-2.5 py-1 rounded-sm shadow-sm">
           ▲ THE ROYAL PROCESSION // 280 KM
         </div>
-        <div class="absolute bottom-3 right-6 sm:right-10 md:right-16 font-mono text-[9px] sm:text-[10px] tracking-widest text-mist bg-crimson/90 backdrop-blur-sm px-2.5 py-1 rounded-sm hidden sm:block">
+        <div
+          class="absolute bottom-3 right-6 sm:right-10 md:right-16 font-mono text-[9px] sm:text-[10px] tracking-widest text-mist bg-crimson/90 backdrop-blur-sm px-2.5 py-1 rounded-sm hidden sm:block">
           CHAUSINGHA KHADU &amp; RINGAL CHHATRI
         </div>
       </div>
 
       <!-- Cultural Essence Section: What is Nanda Devi Raj Jat Yatra -->
       <div class="w-full px-6 sm:px-10 md:px-16 lg:px-24 flex-1 flex flex-col justify-center py-4 sm:py-6">
-        
+
         <!-- Headline & Philosophical Summary -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-6 border-b border-crimson/20 pb-4 mb-4 sm:mb-6">
+        <div
+          class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-6 border-b border-crimson/20 pb-4 mb-4 sm:mb-6">
           <div>
-            <span class="font-devanagari text-base sm:text-lg md:text-xl font-bold tracking-widest text-crimson/65 block mb-1">
+            <span
+              class="font-devanagari text-base sm:text-lg md:text-xl font-bold tracking-widest text-crimson/65 block mb-1">
               श्री नंदा देवी राज जात · हिमालय का महाकुंभ
             </span>
-            <h2 class="font-syne text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight text-crimson leading-tight">
+            <h2
+              class="font-syne text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight text-crimson leading-tight">
               THE SACRED RAJ JAT YATRA
             </h2>
           </div>
           <p class="font-mono text-xs sm:text-[13px] text-crimson/75 uppercase tracking-wider max-w-xl leading-relaxed">
-            The world's highest and most demanding pilgrimage. Held strictly once every twelve years, pilgrims walk 280 kilometers barefoot across frozen moraines and lethal mountain passes to escort Goddess Nanda back to her husband Lord Shiva at Homkund.
+            The world's highest and most demanding pilgrimage. Held strictly once every twelve years, pilgrims walk 280
+            kilometers barefoot across frozen moraines and lethal mountain passes to escort Goddess Nanda back to her
+            husband Lord Shiva at Homkund.
           </p>
         </div>
 
         <!-- 3 Editorial Pillars explaining the Yatra -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-          
+
           <!-- Pillar 01: The Divine Farewell (Bidaai) -->
-          <div class="flex flex-col gap-2 p-3 sm:p-4 border border-crimson/15 rounded-sm hover:border-crimson/40 hover:bg-crimson/[0.02] transition-colors">
-            <div class="flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-crimson/60">
+          <div
+            class="flex flex-col gap-2 p-3 sm:p-4 border border-crimson/15 rounded-sm hover:border-crimson/40 hover:bg-crimson/[0.02] transition-colors">
+            <div
+              class="flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-crimson/60">
               <span>▲ STAGE 01</span>
               <span class="text-crimson font-devanagari">विदाई (THE BIDAAI)</span>
             </div>
@@ -342,13 +414,17 @@
               The Emotional Send-Off
             </h3>
             <p class="font-mono text-[11px] sm:text-xs text-crimson/80 leading-relaxed uppercase tracking-wider">
-              The Yatra commences from Nauti village in Chamoli. Rather than a festival of triumph, it is a poignant mountain farewell—villagers offering gifts of cloth, ringal crafts, and folk songs to send their beloved daughter home to Kailash.
+              The Yatra commences from Nauti village in Chamoli. Rather than a festival of triumph, it is a poignant
+              mountain farewell—villagers offering gifts of cloth, ringal crafts, and folk songs to send their beloved
+              daughter home to Kailash.
             </p>
           </div>
 
           <!-- Pillar 02: Chausingha Khadu (The 4-Horned Guide) -->
-          <div class="flex flex-col gap-2 p-3 sm:p-4 border border-crimson/15 rounded-sm hover:border-crimson/40 hover:bg-crimson/[0.02] transition-colors">
-            <div class="flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-crimson/60">
+          <div
+            class="flex flex-col gap-2 p-3 sm:p-4 border border-crimson/15 rounded-sm hover:border-crimson/40 hover:bg-crimson/[0.02] transition-colors">
+            <div
+              class="flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-crimson/60">
               <span>▲ STAGE 02</span>
               <span class="text-crimson font-devanagari">चौसिंग्या खाडू (THE GUIDE)</span>
             </div>
@@ -356,13 +432,17 @@
               The Divine Four-Horned Ram
             </h3>
             <p class="font-mono text-[11px] sm:text-xs text-crimson/80 leading-relaxed uppercase tracking-wider">
-              A four-horned ram born miraculously in the region leads the entire pilgrimage. Draped in silk and ornaments, it guides barefoot devotees across perilous crevasses, before departing alone into the Trishul glacier at Homkund.
+              A four-horned ram born miraculously in the region leads the entire pilgrimage. Draped in silk and
+              ornaments, it guides barefoot devotees across perilous crevasses, before departing alone into the Trishul
+              glacier at Homkund.
             </p>
           </div>
 
           <!-- Pillar 03: The High Alpine Pass (Homkund 17,500 FT) -->
-          <div class="flex flex-col gap-2 p-3 sm:p-4 border border-crimson/15 rounded-sm hover:border-crimson/40 hover:bg-crimson/[0.02] transition-colors">
-            <div class="flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-crimson/60">
+          <div
+            class="flex flex-col gap-2 p-3 sm:p-4 border border-crimson/15 rounded-sm hover:border-crimson/40 hover:bg-crimson/[0.02] transition-colors">
+            <div
+              class="flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-crimson/60">
               <span>▲ STAGE 03</span>
               <span class="text-crimson font-devanagari">होमकुण्ड (HOMKUND 17,500 FT)</span>
             </div>
@@ -370,7 +450,9 @@
               The Inviolable Sanctuary
             </h3>
             <p class="font-mono text-[11px] sm:text-xs text-crimson/80 leading-relaxed uppercase tracking-wider">
-              Crossing Bedni Bugyal, the mysterious bones of Roopkund, and the knife-edge Juragali ridge, the 22-day odyssey culminates at Homkund lake at the foot of Mount Trishul—the threshold between human earth and eternal divinity.
+              Crossing Bedni Bugyal, the mysterious bones of Roopkund, and the knife-edge Juragali ridge, the 22-day
+              odyssey culminates at Homkund lake at the foot of Mount Trishul—the threshold between human earth and
+              eternal divinity.
             </p>
           </div>
 
@@ -379,12 +461,14 @@
       </div>
 
       <!-- Bottom Action Strip -->
-      <div class="w-full px-6 sm:px-10 md:px-16 lg:px-24 pt-3 flex items-center justify-between border-t border-crimson/20 font-mono text-[10px] sm:text-xs tracking-widest text-crimson uppercase shrink-0">
+      <div
+        class="w-full px-6 sm:px-10 md:px-16 lg:px-24 pt-3 flex items-center justify-between border-t border-crimson/20 font-mono text-[10px] sm:text-xs tracking-widest text-crimson uppercase shrink-0">
         <a href="#nandaStory" class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity">
           <span>↑</span>
           <span>PREVIOUS: HERITAGE</span>
         </a>
-        <a href="#nandaFinale" class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity group text-crimson">
+        <a href="#nandaFinale"
+          class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity group text-crimson">
           <span>NEXT: गढ़वालियों कु गढ़वाल</span>
           <span class="group-hover:translate-y-0.5 transition-transform">↓</span>
         </a>
@@ -398,10 +482,12 @@
     <!-- =========================================================================
          PAGE 4: गढ़वालियों कु गढ़वाल (The Portal into the Garhwali Realm)
          ========================================================================= -->
-    <section id="nandaFinale" class="h-screen w-screen snap-start shrink-0 flex flex-col justify-between relative bg-mist pt-20 md:pt-22 pb-6 sm:pb-8 overflow-y-auto md:overflow-hidden">
-      
+    <section id="nandaFinale"
+      class="h-screen w-screen snap-start shrink-0 flex flex-col justify-between relative bg-mist pt-20 md:pt-22 pb-6 sm:pb-8 overflow-y-auto md:overflow-hidden">
+
       <!-- Top Strip: Telemetry & Region Marker -->
-      <div class="w-full px-6 sm:px-10 md:px-16 lg:px-24 mb-2 sm:mb-3 flex items-center justify-between font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase text-crimson/70 shrink-0">
+      <div
+        class="w-full px-6 sm:px-10 md:px-16 lg:px-24 mb-2 sm:mb-3 flex items-center justify-between font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase text-crimson/70 shrink-0">
         <div class="flex items-center gap-2">
           <span class="font-bold">▲ REGION 01 // WESTERN HIMALAYAS</span>
           <span class="opacity-40">/</span>
@@ -414,8 +500,10 @@
 
       <!-- Main Headline: गढ़वालियों कु गढ़वाल with Crosshairs -->
       <div class="w-full px-6 sm:px-10 md:px-16 lg:px-24 text-center my-1 sm:my-2 shrink-0">
-        <div class="editorial-headline relative inline-flex flex-col items-center justify-center px-6 md:px-12 py-1 group cursor-default before:content-['+'] before:absolute before:-top-2 before:left-0 before:font-mono before:text-base before:text-crimson/40 after:content-['+'] after:absolute after:-bottom-2 after:right-0 after:font-mono after:text-base after:text-crimson/40">
-          <h2 class="font-devanagari text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black text-crimson tracking-normal leading-tight">
+        <div
+          class="editorial-headline relative inline-flex flex-col items-center justify-center px-6 md:px-12 py-1 group cursor-default before:content-['+'] before:absolute before:-top-2 before:left-0 before:font-mono before:text-base before:text-crimson/40 after:content-['+'] after:absolute after:-bottom-2 after:right-0 after:font-mono after:text-base after:text-crimson/40">
+          <h2
+            class="font-devanagari text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black text-crimson tracking-normal leading-tight">
             गढ़वालियों कु गढ़वाल
           </h2>
           <span class="font-mono text-[11px] sm:text-xs font-bold tracking-[0.26em] uppercase text-crimson/60 mt-1">
@@ -424,31 +512,30 @@
         </div>
       </div>
 
-      <!-- Full-Width Banner Image (Runs Edge-to-Edge Left to Right, Framed for Faces) -->
+      <!-- Full-Width Banner Image (Runs Edge-to-Edge Left to Right, Framed for Upper Portion & Faces) -->
       <div class="relative w-full border-y border-crimson/25 bg-mist overflow-hidden shrink-0 group">
         <img 
-          src="assets/garhwal-culture-banner.jpg" 
+          src="assets/garhwal-culture-banner.jpg"
           alt="Garhwali women celebrating traditional Jhumelo folk dance in mountain attire" 
           loading="lazy"
-          class="w-full h-44 sm:h-56 md:h-64 lg:h-72 xl:h-80 object-cover object-[center_18%] filter contrast-105 group-hover:scale-[1.01] transition-transform duration-700 ease-out"
+          class="w-full h-48 sm:h-60 md:h-72 lg:h-80 xl:h-96 object-cover banner-culture-faces filter contrast-105 group-hover:scale-[1.01] transition-transform duration-700 ease-out"
+          style="object-position: 50% 10% !important;"
         >
       </div>
 
       <!-- Clean Editorial Narrative & Letter-Clean Explore Button -->
-      <div class="w-full px-6 sm:px-10 md:px-16 lg:px-24 flex-1 flex flex-col justify-center items-center text-center py-4 sm:py-6">
-        
+      <div
+        class="w-full px-6 sm:px-10 md:px-16 lg:px-24 flex-1 flex flex-col justify-center items-center text-center py-4 sm:py-6">
+
         <!-- Clean Single-Line Summary -->
         <p class="font-mono text-xs sm:text-sm text-crimson/75 uppercase tracking-[0.2em] mb-4 sm:mb-6">
           52 Forts · Glacial Rivers · Unbroken Mountain Bloodline
         </p>
 
         <!-- Letter-Clean Explore Button -->
-        <a 
-          href="garhwal.html" 
-          id="enterGarhwalPortal"
+        <a href="garhwal.html" id="enterGarhwalPortal"
           class="group inline-flex items-center gap-4 px-8 sm:px-12 py-3.5 sm:py-4 bg-crimson hover:bg-crimson-hover text-mist font-syne text-xs sm:text-sm font-bold tracking-[0.22em] uppercase rounded-full transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 no-underline cursor-pointer"
-          aria-label="Explore गढ़वालियों कु गढ़वाल"
-        >
+          aria-label="Explore गढ़वालियों कु गढ़वाल">
           <span>EXPLORE GARHWAL</span>
           <span class="opacity-40">/</span>
           <span class="font-devanagari font-black tracking-normal text-sm sm:text-base">गढ़वाल</span>
@@ -458,12 +545,14 @@
       </div>
 
       <!-- Bottom Action Strip -->
-      <div class="w-full px-6 sm:px-10 md:px-16 lg:px-24 pt-3 flex items-center justify-between border-t border-crimson/20 font-mono text-[10px] sm:text-xs tracking-widest text-crimson uppercase shrink-0">
+      <div
+        class="w-full px-6 sm:px-10 md:px-16 lg:px-24 pt-3 flex items-center justify-between border-t border-crimson/20 font-mono text-[10px] sm:text-xs tracking-widest text-crimson uppercase shrink-0">
         <a href="#nandaHero" class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity">
           <span>↑</span>
           <span>TOP: SUMMIT OVERVIEW</span>
         </a>
-        <a href="#rajJatStory" class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity hidden sm:flex">
+        <a href="#rajJatStory"
+          class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity hidden sm:flex">
           <span>↑ PREVIOUS: RAJ JAT YATRA</span>
         </a>
         <a href="index.html#splitSection" class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity">
@@ -476,7 +565,9 @@
   </main>
 
   <!-- Ambient Audio / Mute Controller (Bottom-Right) -->
-  <button id="audioToggle" class="fixed bottom-6 right-6 md:bottom-8 md:right-10 z-50 bg-mist/90 backdrop-blur-md px-3.5 py-2 rounded-full border border-crimson/25 flex items-center gap-2.5 font-mono text-[10px] md:text-xs tracking-[0.12em] text-crimson hover:bg-crimson hover:text-mist transition-all duration-300 shadow-sm cursor-pointer opacity-100 group" aria-label="Toggle mountain ambient audio" aria-pressed="false">
+  <button id="audioToggle"
+    class="fixed bottom-6 right-6 md:bottom-8 md:right-10 z-50 bg-mist/90 backdrop-blur-md px-3.5 py-2 rounded-full border border-crimson/25 flex items-center gap-2.5 font-mono text-[10px] md:text-xs tracking-[0.12em] text-crimson hover:bg-crimson hover:text-mist transition-all duration-300 shadow-sm cursor-pointer opacity-100 group"
+    aria-label="Toggle mountain ambient audio" aria-pressed="false">
     <span class="sound-bars flex items-end gap-[3px] h-3.5" aria-hidden="true">
       <span class="bar bar-1 w-[2px] h-[3px] bg-current rounded-full transition-all duration-300 animate-wave-1"></span>
       <span class="bar bar-2 w-[2px] h-[3px] bg-current rounded-full transition-all duration-300 animate-wave-2"></span>
@@ -490,5 +581,5 @@
   <script src="navbar.js" defer></script>
   <script src="audio.js" defer></script>
 </body>
-</html>
 
+</html>
