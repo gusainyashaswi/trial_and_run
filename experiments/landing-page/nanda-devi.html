@@ -78,6 +78,9 @@
 </head>
 <body class="bg-mist text-crimson font-syne antialiased select-none h-screen w-screen overflow-hidden relative">
 
+  <!-- Subtle Minimal Scroll Progress Indicator -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-[2px] bg-crimson z-50 pointer-events-none transition-all duration-100" style="width: 0%;" aria-hidden="true"></div>
+
   <!-- Background Audio Element (Plays Nanda Devi Folk Track Immediately) -->
   <audio id="bgAudio" src="assets/nanda-devi.mp3" autoplay loop preload="auto"></audio>
 
@@ -261,11 +264,131 @@
       <div class="w-full px-6 sm:px-10 md:px-16 lg:px-24 pt-3 flex items-center justify-between border-t border-crimson/20 font-mono text-[10px] sm:text-xs tracking-widest text-crimson uppercase shrink-0">
         <a href="#nandaHero" class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity">
           <span>↑</span>
+          <span>TOP: SUMMIT</span>
+        </a>
+        <a href="#rajJatStory" class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity group text-crimson">
+          <span>EXPLORE RAJ JAT YATRA</span>
+          <span class="group-hover:translate-y-0.5 transition-transform">↓</span>
+        </a>
+        <a href="index.html#splitSection" class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity">
+          <span>← RETURN TO REGIONS</span>
+        </a>
+      </div>
+
+    </section>
+
+    <!-- =========================================================================
+         PAGE 3: Edge-to-Edge Banner & The Sacred Raj Jat Yatra
+         ========================================================================= -->
+    <section id="rajJatStory" class="h-screen w-screen snap-start shrink-0 flex flex-col justify-between relative bg-mist pt-20 md:pt-24 pb-6 sm:pb-8 overflow-y-auto md:overflow-hidden">
+      
+      <!-- Top Strip: Raj Jat Telemetry & Stage Metadata -->
+      <div class="w-full px-6 sm:px-10 md:px-16 lg:px-24 mb-2 sm:mb-3 flex items-center justify-between font-mono text-[10px] sm:text-xs tracking-[0.18em] uppercase text-crimson/80 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="font-bold">▲ SACRED EXPEDITION // 280 KM</span>
+          <span class="opacity-40">/</span>
+          <span class="hidden sm:inline opacity-70">NAUTI TO HOMKUND (17,500 FT)</span>
+        </div>
+        <div class="font-bold tracking-widest hidden md:block opacity-65">
+          HIMALAYAN MAHA-KUMBH · ONCE EVERY 12 YEARS
+        </div>
+      </div>
+
+      <!-- Full-Width Banner Image (Runs Edge-to-Edge Left to Right) -->
+      <div class="relative w-full border-y border-crimson/25 bg-mist overflow-hidden shrink-0 group">
+        <img 
+          src="assets/raj-jat-banner.jpg" 
+          alt="Nanda Devi Raj Jat Yatra royal palanquin and sacred procession artwork" 
+          loading="lazy"
+          class="w-full h-40 sm:h-52 md:h-60 lg:h-64 xl:h-72 object-cover object-center filter contrast-105 group-hover:scale-[1.01] transition-transform duration-700 ease-out"
+        >
+        <!-- Technical Badges & Crosshairs on Banner -->
+        <div class="absolute top-3 left-6 sm:left-10 md:left-16 font-mono text-[9px] sm:text-[10px] font-bold tracking-[0.2em] uppercase text-mist bg-crimson px-2.5 py-1 rounded-sm shadow-sm">
+          ▲ THE ROYAL PROCESSION // 280 KM
+        </div>
+        <div class="absolute bottom-3 right-6 sm:right-10 md:right-16 font-mono text-[9px] sm:text-[10px] tracking-widest text-mist bg-crimson/90 backdrop-blur-sm px-2.5 py-1 rounded-sm hidden sm:block">
+          CHAUSINGHA KHADU &amp; RINGAL CHHATRI
+        </div>
+      </div>
+
+      <!-- Cultural Essence Section: What is Nanda Devi Raj Jat Yatra -->
+      <div class="w-full px-6 sm:px-10 md:px-16 lg:px-24 flex-1 flex flex-col justify-center py-4 sm:py-6">
+        
+        <!-- Headline & Philosophical Summary -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-6 border-b border-crimson/20 pb-4 mb-4 sm:mb-6">
+          <div>
+            <span class="font-devanagari text-base sm:text-lg md:text-xl font-bold tracking-widest text-crimson/65 block mb-1">
+              श्री नंदा देवी राज जात · हिमालय का महाकुंभ
+            </span>
+            <h2 class="font-syne text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight text-crimson leading-tight">
+              THE SACRED RAJ JAT YATRA
+            </h2>
+          </div>
+          <p class="font-mono text-xs sm:text-[13px] text-crimson/75 uppercase tracking-wider max-w-xl leading-relaxed">
+            The world's highest and most demanding pilgrimage. Held strictly once every twelve years, pilgrims walk 280 kilometers barefoot across frozen moraines and lethal mountain passes to escort Goddess Nanda back to her husband Lord Shiva at Homkund.
+          </p>
+        </div>
+
+        <!-- 3 Editorial Pillars explaining the Yatra -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+          
+          <!-- Pillar 01: The Divine Farewell (Bidaai) -->
+          <div class="flex flex-col gap-2 p-3 sm:p-4 border border-crimson/15 rounded-sm hover:border-crimson/40 hover:bg-crimson/[0.02] transition-colors">
+            <div class="flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-crimson/60">
+              <span>▲ STAGE 01</span>
+              <span class="text-crimson font-devanagari">विदाई (THE BIDAAI)</span>
+            </div>
+            <h3 class="font-syne text-base sm:text-lg font-black uppercase text-crimson">
+              The Emotional Send-Off
+            </h3>
+            <p class="font-mono text-[11px] sm:text-xs text-crimson/80 leading-relaxed uppercase tracking-wider">
+              The Yatra commences from Nauti village in Chamoli. Rather than a festival of triumph, it is a poignant mountain farewell—villagers offering gifts of cloth, ringal crafts, and folk songs to send their beloved daughter home to Kailash.
+            </p>
+          </div>
+
+          <!-- Pillar 02: Chausingha Khadu (The 4-Horned Guide) -->
+          <div class="flex flex-col gap-2 p-3 sm:p-4 border border-crimson/15 rounded-sm hover:border-crimson/40 hover:bg-crimson/[0.02] transition-colors">
+            <div class="flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-crimson/60">
+              <span>▲ STAGE 02</span>
+              <span class="text-crimson font-devanagari">चौसिंग्या खाडू (THE GUIDE)</span>
+            </div>
+            <h3 class="font-syne text-base sm:text-lg font-black uppercase text-crimson">
+              The Divine Four-Horned Ram
+            </h3>
+            <p class="font-mono text-[11px] sm:text-xs text-crimson/80 leading-relaxed uppercase tracking-wider">
+              A four-horned ram born miraculously in the region leads the entire pilgrimage. Draped in silk and ornaments, it guides barefoot devotees across perilous crevasses, before departing alone into the Trishul glacier at Homkund.
+            </p>
+          </div>
+
+          <!-- Pillar 03: The High Alpine Pass (Homkund 17,500 FT) -->
+          <div class="flex flex-col gap-2 p-3 sm:p-4 border border-crimson/15 rounded-sm hover:border-crimson/40 hover:bg-crimson/[0.02] transition-colors">
+            <div class="flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-crimson/60">
+              <span>▲ STAGE 03</span>
+              <span class="text-crimson font-devanagari">होमकुण्ड (HOMKUND 17,500 FT)</span>
+            </div>
+            <h3 class="font-syne text-base sm:text-lg font-black uppercase text-crimson">
+              The Inviolable Sanctuary
+            </h3>
+            <p class="font-mono text-[11px] sm:text-xs text-crimson/80 leading-relaxed uppercase tracking-wider">
+              Crossing Bedni Bugyal, the mysterious bones of Roopkund, and the knife-edge Juragali ridge, the 22-day odyssey culminates at Homkund lake at the foot of Mount Trishul—the threshold between human earth and eternal divinity.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Bottom Action Strip -->
+      <div class="w-full px-6 sm:px-10 md:px-16 lg:px-24 pt-3 flex items-center justify-between border-t border-crimson/20 font-mono text-[10px] sm:text-xs tracking-widest text-crimson uppercase shrink-0">
+        <a href="#nandaHero" class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity">
+          <span>↑</span>
           <span>TOP: NANDA DEVI SUMMIT</span>
         </a>
-        <span class="hidden md:inline opacity-50">[ SANCTUARY CLOSED TO EXPEDITIONS SINCE 1982 · INVIOLABLE DIVINITY ]</span>
+        <a href="#nandaStory" class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity hidden sm:flex">
+          <span>↑ PREVIOUS: UTTARAKHAND HERITAGE</span>
+        </a>
         <a href="index.html#splitSection" class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity">
-          <span>← BACK TO गढ़वाल / कुमाऊं</span>
+          <span>← RETURN TO गढ़वाल / कुमाऊं</span>
         </a>
       </div>
 

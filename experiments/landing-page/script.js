@@ -13,41 +13,69 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   }
 
-  // 2. Full-Page Scroll Navigation (Strictly between Page 1 and Page 2)
-  const scrollIndicator = document.getElementById('scrollIndicator');
-  const heroSection = document.getElementById('heroSection') || document.getElementById('nandaHero');
-  const secondSection = document.getElementById('splitSection') || document.getElementById('nandaStory');
+  // 2. Full-Page Scroll Navigation (Dynamic across all snap-start sections)
+  const snapSections = Array.from(document.querySelectorAll('main > section.snap-start'));
+  const splitSection = document.getElementById('splitSection');
 
   // Handle returning to Split Section if URL has hash #splitSection
-  if (window.location.hash === '#splitSection' && document.getElementById('splitSection')) {
+  if (window.location.hash === '#splitSection' && splitSection) {
     requestAnimationFrame(() => {
-      document.getElementById('splitSection').scrollIntoView({ behavior: 'instant' });
+      splitSection.scrollIntoView({ behavior: 'instant' });
     });
   }
 
-  // Scroll Down Indicator (Page 1 -> Page 2)
-  if (scrollIndicator && secondSection) {
-    scrollIndicator.addEventListener('click', (e) => {
-      e.preventDefault();
-      secondSection.scrollIntoView({ behavior: 'smooth' });
-    });
-  }
-
-  // Smooth scroll back to top for Page 2 top links
-  const toTopLinks = document.querySelectorAll('a[href="#heroSection"], a[href="#nandaHero"]');
-  toTopLinks.forEach(link => {
+  // Smooth scroll for all internal anchor links (#heroSection, #nandaHero, #nandaStory, #rajJatStory, etc.)
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener('click', (e) => {
-      e.preventDefault();
-      heroSection?.scrollIntoView({ behavior: 'smooth' });
+      const targetId = link.getAttribute('href');
+      if (targetId && targetId !== '#') {
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          e.preventDefault();
+          targetElement.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
     });
   });
 
-  // Keyboard navigation strictly between Page 1 and Page 2
+  // Track scroll progress if progress bar element is present
+  const mainScroller = document.querySelector('main');
+  const progressBar = document.getElementById('scrollProgress');
+  if (mainScroller && progressBar) {
+    mainScroller.addEventListener('scroll', () => {
+      const maxScroll = mainScroller.scrollHeight - mainScroller.clientHeight;
+      if (maxScroll > 0) {
+        const pct = (mainScroller.scrollTop / maxScroll) * 100;
+        progressBar.style.width = `${pct}%`;
+      }
+    }, { passive: true });
+  }
+
+  // Helper to determine the currently visible snapped section
+  function getCurrentSectionIndex() {
+    const vh = window.innerHeight;
+    const idx = snapSections.findIndex(sec => {
+      const rect = sec.getBoundingClientRect();
+      return rect.top >= -vh / 2 && rect.top < vh / 2;
+    });
+    return idx === -1 ? 0 : idx;
+  }
+
+  // Keyboard navigation strictly across snapped sections
   window.addEventListener('keydown', (e) => {
+    if (snapSections.length === 0) return;
+    const currentIndex = getCurrentSectionIndex();
+
     if (e.key === 'ArrowDown' || e.key === 'PageDown') {
-      secondSection?.scrollIntoView({ behavior: 'smooth' });
+      if (currentIndex < snapSections.length - 1) {
+        e.preventDefault();
+        snapSections[currentIndex + 1].scrollIntoView({ behavior: 'smooth' });
+      }
     } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-      heroSection?.scrollIntoView({ behavior: 'smooth' });
+      if (currentIndex > 0) {
+        e.preventDefault();
+        snapSections[currentIndex - 1].scrollIntoView({ behavior: 'smooth' });
+      }
     }
   });
 });
