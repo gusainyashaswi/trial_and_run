@@ -17,11 +17,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const snapSections = Array.from(document.querySelectorAll('main > section.snap-start'));
   const splitSection = document.getElementById('splitSection');
 
-  // Handle returning to Split Section if URL has hash #splitSection
-  if (window.location.hash === '#splitSection' && splitSection) {
-    requestAnimationFrame(() => {
-      splitSection.scrollIntoView({ behavior: 'instant' });
-    });
+  // Handle initial URL hash navigation for any snapped section or element
+  if (window.location.hash) {
+    try {
+      const targetElement = document.querySelector(window.location.hash);
+      if (targetElement) {
+        requestAnimationFrame(() => {
+          targetElement.scrollIntoView({ behavior: 'instant' });
+        });
+      }
+    } catch (_) {}
   }
 
   // Smooth scroll for all internal anchor links (#heroSection, #nandaHero, #nandaStory, #rajJatStory, etc.)
