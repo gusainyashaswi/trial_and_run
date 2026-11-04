@@ -61,8 +61,16 @@
       view-transition-name: audio-toggle;
     }
 
+    /* 
+     * Culture Banner Focal Position (Page 4)
+     * Change the second percentage (Y) to adjust higher or lower:
+     *   0%   = Top edge (mostly sky)
+     *   10%  = High
+     *   22%  = Balanced (faces, naths & dresses clearly visible)
+     *   35%+ = Lower (shows more torso/waist)
+     */
     .banner-culture-faces {
-      object-position: 50% 10% !important;
+      object-position: 50% 22% !important;
     }
   </style>
 
@@ -512,14 +520,13 @@
         </div>
       </div>
 
-      <!-- Full-Width Banner Image (Runs Edge-to-Edge Left to Right, Framed for Upper Portion & Faces) -->
+      <!-- Full-Width Banner Image (Runs Edge-to-Edge Left to Right, Managed by .banner-culture-faces) -->
       <div class="relative w-full border-y border-crimson/25 bg-mist overflow-hidden shrink-0 group">
         <img 
           src="assets/garhwal-culture-banner.jpg"
           alt="Garhwali women celebrating traditional Jhumelo folk dance in mountain attire" 
           loading="lazy"
-          class="w-full h-48 sm:h-60 md:h-72 lg:h-80 xl:h-96 object-cover banner-culture-faces filter contrast-105 group-hover:scale-[1.01] transition-transform duration-700 ease-out"
-          style="object-position: 50% 10% !important;"
+          class="w-full h-44 sm:h-56 md:h-64 lg:h-72 xl:h-80 object-cover banner-culture-faces filter contrast-105 group-hover:scale-[1.01] transition-transform duration-700 ease-out"
         >
       </div>
 
