@@ -143,11 +143,11 @@
           class="editorial-headline relative flex flex-col items-center justify-center px-6 md:px-10 transition-all duration-500 group cursor-default hover:-translate-y-0.5 hover:drop-shadow-[0_16px_36px_rgba(239,35,60,0.25)] before:content-['+'] before:absolute before:-top-3 md:before:-top-4 before:left-1 md:before:left-0 before:font-mono before:text-base md:before:text-xl before:text-crimson/45 before:transition-all group-hover:before:opacity-90 group-hover:before:scale-110 after:content-['+'] after:absolute after:-bottom-3 md:after:-bottom-4 after:right-1 md:after:right-0 after:font-mono after:text-base md:after:text-xl after:text-crimson/45 after:transition-all group-hover:after:opacity-90 group-hover:after:scale-110">
           <span
             class="font-devanagari text-xl sm:text-2xl md:text-3xl font-bold tracking-widest text-crimson/60 block mb-2">
-            मेरु गढ़वाल
+            मेरु
           </span>
           <h1
             class="font-syne text-[clamp(3.2rem,9.5vw+1rem,10.5rem)] font-black leading-[0.88] tracking-[-0.04em] uppercase text-crimson whitespace-nowrap block">
-            MERU GARHWAL
+            GARHWAL
           </h1>
         </div>
 
@@ -172,179 +172,211 @@
     </section>
 
     <!-- =========================================================================
-         PAGE 2: The 7 Mountain Districts of Garhwal (सात जनपद)
+         PAGE 2: Edge-to-Edge Banner & The Seven Mountain Districts of Garhwal
          ========================================================================= -->
-    <section id="garhwalDistricts" class="h-screen w-screen snap-start shrink-0 flex flex-col justify-between relative bg-mist px-6 md:px-12 pt-20 md:pt-24 pb-6 overflow-hidden">
+    <section id="garhwalDistricts"
+      class="h-screen w-screen snap-start shrink-0 flex flex-col justify-between relative bg-mist pt-20 md:pt-24 pb-6 sm:pb-8 overflow-y-auto md:overflow-hidden">
       
-      <!-- Top Strip: Telemetry -->
-      <div class="w-full max-w-[1300px] mx-auto mb-1 flex items-center justify-between font-mono text-[10px] sm:text-xs tracking-[0.18em] uppercase text-crimson/80 shrink-0">
+      <!-- Top Strip: Telemetry & Stage Metadata -->
+      <div
+        class="w-full px-6 sm:px-10 md:px-16 lg:px-24 mb-2 sm:mb-3 flex items-center justify-between font-mono text-[10px] sm:text-xs tracking-[0.18em] uppercase text-crimson/80 shrink-0">
         <div class="flex items-center gap-2">
-          <span class="font-bold">▲ THE 7 DISTRICTS // REGIONAL TELEMETRY</span>
+          <span class="font-bold">▲ THE 7 REALMS // REGIONAL OVERVIEW</span>
           <span class="opacity-40">/</span>
           <span class="hidden sm:inline opacity-70">VALLEYS, GLACIERS &amp; HIGH PASSES</span>
         </div>
         <div class="font-bold tracking-widest hidden md:block opacity-65">
-          DEHRADUN TO 7,816M SUMMITS
+          DEHRADUN TO 7,816M SUMMITS · 52 FORTS
         </div>
       </div>
 
-      <!-- Section Title -->
-      <div class="w-full max-w-[1300px] mx-auto text-center mb-2 shrink-0">
-        <h2 class="font-devanagari text-2xl sm:text-3xl md:text-4xl font-black text-crimson tracking-normal">
-          गढ़वाल के सात जनपद · The Seven Realms
-        </h2>
-        <span class="font-mono text-[10px] sm:text-xs text-crimson/60 uppercase tracking-[0.2em]">
-          Interactive Regional Overview
-        </span>
+      <!-- Full-Width Banner Image (Runs Edge-to-Edge Left to Right) -->
+      <div class="relative w-full border-y border-crimson/25 bg-mist overflow-hidden shrink-0 group">
+        <img src="assets/garhwal-districts-banner.jpg"
+          alt="Garhwal Himalayan settlements, mountain terraces and ancestral townships" loading="lazy"
+          class="w-full h-32 sm:h-40 md:h-44 lg:h-48 object-cover object-center filter contrast-105 group-hover:scale-[1.01] transition-transform duration-700 ease-out">
+        <!-- Technical Badges & Crosshairs on Banner -->
+        <div
+          class="absolute top-3 left-6 sm:left-10 md:left-16 font-mono text-[9px] sm:text-[10px] font-bold tracking-[0.2em] uppercase text-mist bg-crimson px-2.5 py-1 rounded-sm shadow-sm">
+          ▲ THE ANCESTRAL REALMS // 7 DISTRICTS
+        </div>
+        <div
+          class="absolute bottom-3 right-6 sm:right-10 md:right-16 font-mono text-[9px] sm:text-[10px] tracking-widest text-mist bg-crimson/90 backdrop-blur-sm px-2.5 py-1 rounded-sm hidden sm:block">
+          52 FORTS · SACRED BASINS · HIGH PASSES
+        </div>
       </div>
 
-      <!-- 7 Districts Grid (Sleek, Compact, High-Density Layout) -->
-      <div class="w-full max-w-[1300px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 my-auto shrink-0">
-        
-        <!-- District 01: Chamoli -->
-        <article class="p-3 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group h-[135px]">
-          <div>
-            <div class="flex items-center justify-between font-mono text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
-              <span>01 / जनपद</span>
-              <span class="text-crimson font-devanagari">चमोली</span>
-            </div>
-            <h3 class="font-syne text-sm sm:text-base font-black uppercase text-crimson group-hover:translate-x-1 transition-transform">
-              Chamoli
-            </h3>
-            <p class="font-mono text-[10px] sm:text-[11px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
-              Apex mountain territory. Home of Nanda Devi (7,816m), Kamet, Badrinath, Valley of Flowers, and Nauti village (origin of Raj Jat).
-            </p>
-          </div>
-          <div class="font-mono text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 flex justify-between">
-            <span>ELEV: UP TO 7,816M</span>
-            <span class="font-bold text-crimson">ALAKNANDA</span>
-          </div>
-        </article>
+      <!-- Cultural Essence Section: The Seven Districts -->
+      <div class="w-full px-6 sm:px-10 md:px-16 lg:px-24 flex-1 flex flex-col justify-center py-2 sm:py-3">
 
-        <!-- District 02: Uttarkashi -->
-        <article class="p-3 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group h-[135px]">
+        <!-- Headline & Philosophical/Regional Summary (Exact Sacred Raj Jat setup) -->
+        <div
+          class="flex flex-col lg:flex-row lg:items-end justify-between gap-2 sm:gap-4 border-b border-crimson/20 pb-2 mb-2 sm:mb-3">
           <div>
-            <div class="flex items-center justify-between font-mono text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
-              <span>02 / जनपद</span>
-              <span class="text-crimson font-devanagari">उत्तरकाशी</span>
-            </div>
-            <h3 class="font-syne text-sm sm:text-base font-black uppercase text-crimson group-hover:translate-x-1 transition-transform">
-              Uttarkashi
-            </h3>
-            <p class="font-mono text-[10px] sm:text-[11px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
-              Glacial cradle of India. Origins of holy Ganga at Gangotri and Yamuna at Yamunotri. High border cols, Shivling peak, and Nelang Valley.
-            </p>
+            <span
+              class="font-devanagari text-base sm:text-lg md:text-xl font-bold tracking-widest text-crimson/65 block mb-0.5">
+              गढ़वाल के सात जनपद · The Seven Realms
+            </span>
+            <h2
+              class="font-syne text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight text-crimson leading-tight">
+              THE 7 DISTRICTS OF GARHWAL
+            </h2>
           </div>
-          <div class="font-mono text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 flex justify-between">
-            <span>GLACIERS: GOMUKH</span>
-            <span class="font-bold text-crimson">BHAGIRATHI</span>
-          </div>
-        </article>
+          <p class="font-mono text-xs sm:text-[13px] text-crimson/75 uppercase tracking-wider max-w-xl leading-relaxed">
+            From the Shivalik foothills to 7,816-meter alpine summits. Seven ancestral territories forged by glacial rivers, mountain passes, and impregnable hill fortresses.
+          </p>
+        </div>
 
-        <!-- District 03: Rudraprayag -->
-        <article class="p-3 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group h-[135px]">
-          <div>
-            <div class="flex items-center justify-between font-mono text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
-              <span>03 / जनपद</span>
-              <span class="text-crimson font-devanagari">रुद्रप्रयाग</span>
+        <!-- 7 District Boxes (Clean, Essential Details Only) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5">
+          
+          <!-- District 01: Chamoli -->
+          <article class="p-2 sm:p-2.5 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[9px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
+                <span>01 / जनपद</span>
+                <span class="text-crimson font-devanagari">चमोली</span>
+              </div>
+              <h3 class="font-syne text-xs sm:text-sm font-black uppercase text-crimson group-hover:translate-x-0.5 transition-transform">
+                Chamoli
+              </h3>
+              <p class="font-mono text-[10px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
+                Nanda Devi (7,816m) · Kamet · Badrinath Dham · Valley of Flowers · Nauti.
+              </p>
             </div>
-            <h3 class="font-syne text-sm sm:text-base font-black uppercase text-crimson group-hover:translate-x-1 transition-transform">
-              Rudraprayag
-            </h3>
-            <p class="font-mono text-[10px] sm:text-[11px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
-              Abode of Lord Shiva. Sacred Kedarnath temple (3,584m), Mandakini river canyon, Tungnath (world's highest Shiva shrine), and Madhyamaheshwar.
-            </p>
-          </div>
-          <div class="font-mono text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 flex justify-between">
-            <span>SHRINE: KEDARNATH</span>
-            <span class="font-bold text-crimson">MANDAKINI</span>
-          </div>
-        </article>
+            <div class="font-mono text-[8px] sm:text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 mt-1 flex justify-between">
+              <span>ELEV: 7,816M</span>
+              <span class="font-bold text-crimson">ALAKNANDA</span>
+            </div>
+          </article>
 
-        <!-- District 04: Pauri Garhwal -->
-        <article class="p-3 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group h-[135px]">
-          <div>
-            <div class="flex items-center justify-between font-mono text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
-              <span>04 / जनपद</span>
-              <span class="text-crimson font-devanagari">पौड़ी गढ़वाल</span>
+          <!-- District 02: Uttarkashi -->
+          <article class="p-2 sm:p-2.5 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[9px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
+                <span>02 / जनपद</span>
+                <span class="text-crimson font-devanagari">उत्तरकाशी</span>
+              </div>
+              <h3 class="font-syne text-xs sm:text-sm font-black uppercase text-crimson group-hover:translate-x-0.5 transition-transform">
+                Uttarkashi
+              </h3>
+              <p class="font-mono text-[10px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
+                Gangotri &amp; Yamunotri Glaciers · Gomukh · Shivling Peak · Nelang Valley.
+              </p>
             </div>
-            <h3 class="font-syne text-sm sm:text-base font-black uppercase text-crimson group-hover:translate-x-1 transition-transform">
-              Pauri Garhwal
-            </h3>
-            <p class="font-mono text-[10px] sm:text-[11px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
-              Historical royal capital. Srinagar was seat of the Panwar dynasty. Lansdowne, home of the Garhwal Rifles, and deep cultural poetry.
-            </p>
-          </div>
-          <div class="font-mono text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 flex justify-between">
-            <span>SEAT: SRINAGAR</span>
-            <span class="font-bold text-crimson">ALAKNANDA</span>
-          </div>
-        </article>
+            <div class="font-mono text-[8px] sm:text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 mt-1 flex justify-between">
+              <span>GLACIAL CRADLE</span>
+              <span class="font-bold text-crimson">BHAGIRATHI</span>
+            </div>
+          </article>
 
-        <!-- District 05: Tehri Garhwal -->
-        <article class="p-3 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group h-[135px]">
-          <div>
-            <div class="flex items-center justify-between font-mono text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
-              <span>05 / जनपद</span>
-              <span class="text-crimson font-devanagari">टिहरी गढ़वाल</span>
+          <!-- District 03: Rudraprayag -->
+          <article class="p-2 sm:p-2.5 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[9px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
+                <span>03 / जनपद</span>
+                <span class="text-crimson font-devanagari">रुद्रप्रयाग</span>
+              </div>
+              <h3 class="font-syne text-xs sm:text-sm font-black uppercase text-crimson group-hover:translate-x-0.5 transition-transform">
+                Rudraprayag
+              </h3>
+              <p class="font-mono text-[10px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
+                Kedarnath Dham (3,584m) · Tungnath · Madhyamaheshwar · River Canyon.
+              </p>
             </div>
-            <h3 class="font-syne text-sm sm:text-base font-black uppercase text-crimson group-hover:translate-x-1 transition-transform">
-              Tehri Garhwal
-            </h3>
-            <p class="font-mono text-[10px] sm:text-[11px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
-              Kingdom of ancient forts. Birthplace of Chandpurgarh unification, old Tehri capital, emerald Tehri reservoir, and high ridge trails.
-            </p>
-          </div>
-          <div class="font-mono text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 flex justify-between">
-            <span>FORT: CHANDPUR</span>
-            <span class="font-bold text-crimson">BHILANGNA</span>
-          </div>
-        </article>
+            <div class="font-mono text-[8px] sm:text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 mt-1 flex justify-between">
+              <span>SHIVA ABODE</span>
+              <span class="font-bold text-crimson">MANDAKINI</span>
+            </div>
+          </article>
 
-        <!-- District 06: Dehradun -->
-        <article class="p-3 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group h-[135px]">
-          <div>
-            <div class="flex items-center justify-between font-mono text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
-              <span>06 / जनपद</span>
-              <span class="text-crimson font-devanagari">देहरादून</span>
+          <!-- District 04: Pauri Garhwal -->
+          <article class="p-2 sm:p-2.5 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[9px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
+                <span>04 / जनपद</span>
+                <span class="text-crimson font-devanagari">पौड़ी गढ़वाल</span>
+              </div>
+              <h3 class="font-syne text-xs sm:text-sm font-black uppercase text-crimson group-hover:translate-x-0.5 transition-transform">
+                Pauri Garhwal
+              </h3>
+              <p class="font-mono text-[10px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
+                Srinagar Royal Capital · Lansdowne · Garhwal Rifles Regimental Center.
+              </p>
             </div>
-            <h3 class="font-syne text-sm sm:text-base font-black uppercase text-crimson group-hover:translate-x-1 transition-transform">
-              Dehradun
-            </h3>
-            <p class="font-mono text-[10px] sm:text-[11px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
-              Foothill capital &amp; alpine gateway. The Doon valley, Mussoorie ridge, Chakrata's alpine Jaunsari highlands, and gateway to high trails.
-            </p>
-          </div>
-          <div class="font-mono text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 flex justify-between">
-            <span>VALLEY: DOON</span>
-            <span class="font-bold text-crimson">TONS &amp; ASAN</span>
-          </div>
-        </article>
+            <div class="font-mono text-[8px] sm:text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 mt-1 flex justify-between">
+              <span>PANWAR DYNASTY</span>
+              <span class="font-bold text-crimson">ALAKNANDA</span>
+            </div>
+          </article>
 
-        <!-- District 07: Haridwar -->
-        <article class="p-3 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group sm:col-span-2 lg:col-span-2 h-[135px]">
-          <div>
-            <div class="flex items-center justify-between font-mono text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
-              <span>07 / जनपद</span>
-              <span class="text-crimson font-devanagari">हरिद्वार</span>
+          <!-- District 05: Tehri Garhwal -->
+          <article class="p-2 sm:p-2.5 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[9px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
+                <span>05 / जनपद</span>
+                <span class="text-crimson font-devanagari">टिहरी गढ़वाल</span>
+              </div>
+              <h3 class="font-syne text-xs sm:text-sm font-black uppercase text-crimson group-hover:translate-x-0.5 transition-transform">
+                Tehri Garhwal
+              </h3>
+              <p class="font-mono text-[10px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
+                Chandpurgarh 52 Forts Unification · Old Tehri Heritage · Emerald Lake.
+              </p>
             </div>
-            <h3 class="font-syne text-sm sm:text-base font-black uppercase text-crimson group-hover:translate-x-1 transition-transform">
-              Haridwar (Gangadwara)
-            </h3>
-            <p class="font-mono text-[10px] sm:text-[11px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
-              The gateway of the gods. Where Ganga emerges from the Shivalik foothills into the fertile plains, sanctifying millions of pilgrims at Har Ki Pauri.
-            </p>
-          </div>
-          <div class="font-mono text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 flex justify-between">
-            <span>SANCTUARY: GANGADWARA</span>
-            <span class="font-bold text-crimson">MAA GANGA</span>
-          </div>
-        </article>
+            <div class="font-mono text-[8px] sm:text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 mt-1 flex justify-between">
+              <span>FORT UNIFIER</span>
+              <span class="font-bold text-crimson">BHILANGNA</span>
+            </div>
+          </article>
+
+          <!-- District 06: Dehradun -->
+          <article class="p-2 sm:p-2.5 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[9px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
+                <span>06 / जनपद</span>
+                <span class="text-crimson font-devanagari">देहरादून</span>
+              </div>
+              <h3 class="font-syne text-xs sm:text-sm font-black uppercase text-crimson group-hover:translate-x-0.5 transition-transform">
+                Dehradun
+              </h3>
+              <p class="font-mono text-[10px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
+                Alpine Gateway · Doon Valley · Mussoorie Ridge · Jaunsar Bawar Highlands.
+              </p>
+            </div>
+            <div class="font-mono text-[8px] sm:text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 mt-1 flex justify-between">
+              <span>FOOTHILL CAPITAL</span>
+              <span class="font-bold text-crimson">TONS &amp; ASAN</span>
+            </div>
+          </article>
+
+          <!-- District 07: Haridwar -->
+          <article class="p-2 sm:p-2.5 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group sm:col-span-2 lg:col-span-2">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[9px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
+                <span>07 / जनपद</span>
+                <span class="text-crimson font-devanagari">हरिद्वार</span>
+              </div>
+              <h3 class="font-syne text-xs sm:text-sm font-black uppercase text-crimson group-hover:translate-x-0.5 transition-transform">
+                Haridwar (Gangadwara)
+              </h3>
+              <p class="font-mono text-[10px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
+                Gateway of the Gods · Har Ki Pauri · Holy Ganga descends into plains.
+              </p>
+            </div>
+            <div class="font-mono text-[8px] sm:text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 mt-1 flex justify-between">
+              <span>GANGA GATEWAY</span>
+              <span class="font-bold text-crimson">MAA GANGA</span>
+            </div>
+          </article>
+
+        </div>
 
       </div>
 
       <!-- Bottom Action Strip -->
-      <div class="w-full max-w-[1300px] mx-auto pt-2 pr-28 sm:pr-32 flex items-center justify-between border-t border-crimson/20 font-mono text-[10px] sm:text-xs tracking-widest text-crimson uppercase shrink-0">
+      <div
+        class="w-full px-6 sm:px-10 md:px-16 lg:px-24 pt-2.5 pr-28 sm:pr-32 flex items-center justify-between border-t border-crimson/20 font-mono text-[10px] sm:text-xs tracking-widest text-crimson uppercase shrink-0">
         <a href="#meruHero" class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity">
           <span>↑</span>
           <span>TOP: MERU GARHWAL</span>
