@@ -113,64 +113,59 @@
     <!-- =========================================================================
          PAGE 1: Clean Heading — Meru Garhwal (मेरु गढ़वाल)
          ========================================================================= -->
-    <section id="meruHero" class="h-screen w-screen snap-start shrink-0 flex flex-col justify-between relative px-6 md:px-12 pt-20 sm:pt-24 md:pt-28 pb-6 bg-mist">
+    <section id="meruHero"
+      class="h-screen w-screen snap-start shrink-0 flex flex-col items-center justify-center relative p-6 md:p-12 bg-mist">
       
-      <!-- Top Navigation & Return Strip -->
-      <div class="w-full max-w-[1300px] mx-auto flex items-center justify-between mb-2 shrink-0">
-        <a href="nanda-devi.html#nandaFinale" class="font-mono text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase text-crimson/75 hover:text-crimson hover:opacity-100 flex items-center gap-2 border border-crimson/25 px-4 py-2 rounded-full bg-mist/90 backdrop-blur-md transition-all shadow-sm group" aria-label="Return to Nanda Devi final section">
-          <span class="group-hover:-translate-x-1 transition-transform">←</span>
-          <span>BACK TO NANDA DEVI</span>
-        </a>
-
-        <div class="font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase text-crimson/60 hidden sm:block">
-          ▲ 52 FORTS · 7 DISTRICTS · PANCH PRAYAG
-        </div>
-      </div>
+      <!-- Return to Nanda Devi Link -->
+      <a href="nanda-devi.html#nandaFinale" id="backToNanda"
+        class="absolute top-24 left-6 sm:left-10 md:left-16 font-mono text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase text-crimson/75 hover:text-crimson hover:opacity-100 flex items-center gap-2 border border-crimson/25 px-4 py-2 rounded-full bg-mist/90 backdrop-blur-md transition-all shadow-sm group"
+        aria-label="Return to Nanda Devi final section">
+        <span class="group-hover:-translate-x-1 transition-transform">←</span>
+        <span>BACK TO NANDA DEVI</span>
+      </a>
 
       <!-- Center Editorial Stage Container -->
-      <div class="editorial-stage garhwal-stage flex flex-col items-center justify-center text-center w-full max-w-[1300px] mx-auto my-auto gap-4 sm:gap-6 transition-transform duration-500 ease-out animate-[fadeIn_0.9s_ease-out]">
+      <div
+        class="editorial-stage garhwal-stage flex flex-col items-center justify-center text-center w-full max-w-[1300px] gap-5 md:gap-8 transition-transform duration-500 ease-out animate-[fadeIn_0.9s_ease-out]">
         
-        <!-- Top Telemetry -->
-        <div class="flex items-center justify-center gap-3 md:gap-8 flex-wrap font-mono text-[11px] md:text-xs font-bold tracking-[0.18em] uppercase text-crimson/80">
-          <span>▲ REGION 01 // WESTERN HIMALAYAS</span>
-          <span class="opacity-40">/</span>
-          <span>ALAKNANDA &amp; BHAGIRATHI BASINS</span>
-          <span class="opacity-40 hidden sm:inline">/</span>
-          <span class="hidden sm:inline">CHANDPURGARH ROOTS</span>
+        <!-- Top Metadata -->
+        <div
+          class="flex items-center justify-center gap-4 md:gap-8 flex-wrap font-mono text-[11px] md:text-xs font-bold tracking-[0.18em] uppercase text-crimson/80">
+          <span class="inline-block">▲ REGION 01 // WESTERN HIMALAYAS</span>
+          <span class="hidden sm:inline opacity-40">/</span>
+          <span class="inline-block">LAND OF 52 FORTS &amp; SACRED GLACIERS</span>
+          <span class="hidden sm:inline opacity-40">/</span>
+          <span class="inline-block">ALAKNANDA &amp; BHAGIRATHI BASINS</span>
         </div>
 
         <!-- Central Headline with Crosshair Accents & Devanagari Accent -->
-        <div class="editorial-headline relative inline-flex flex-col items-center justify-center px-8 sm:px-14 md:px-20 py-2 sm:py-3 transition-all duration-500 group cursor-default before:content-['+'] before:absolute before:-top-3 md:before:-top-4 before:left-2 md:before:left-4 before:font-mono before:text-base md:before:text-xl before:text-crimson/45 after:content-['+'] after:absolute after:-bottom-3 md:after:-bottom-4 after:right-2 md:after:right-4 after:font-mono after:text-base md:after:text-xl after:text-crimson/45">
-          <span class="font-devanagari text-2xl sm:text-4xl md:text-5xl font-black tracking-wide text-crimson/80 block mb-1 sm:mb-2">
+        <div
+          class="editorial-headline relative flex flex-col items-center justify-center px-6 md:px-10 transition-all duration-500 group cursor-default hover:-translate-y-0.5 hover:drop-shadow-[0_16px_36px_rgba(239,35,60,0.25)] before:content-['+'] before:absolute before:-top-3 md:before:-top-4 before:left-1 md:before:left-0 before:font-mono before:text-base md:before:text-xl before:text-crimson/45 before:transition-all group-hover:before:opacity-90 group-hover:before:scale-110 after:content-['+'] after:absolute after:-bottom-3 md:after:-bottom-4 after:right-1 md:after:right-0 after:font-mono after:text-base md:after:text-xl after:text-crimson/45 after:transition-all group-hover:after:opacity-90 group-hover:after:scale-110">
+          <span
+            class="font-devanagari text-xl sm:text-2xl md:text-3xl font-bold tracking-widest text-crimson/60 block mb-2">
             मेरु गढ़वाल
           </span>
-          <h1 class="font-syne text-[clamp(2.4rem,5.6vw,5.4rem)] font-black leading-[0.95] tracking-tight uppercase text-crimson whitespace-nowrap block drop-shadow-sm">
+          <h1
+            class="font-syne text-[clamp(3.2rem,9.5vw+1rem,10.5rem)] font-black leading-[0.88] tracking-[-0.04em] uppercase text-crimson whitespace-nowrap block">
             MERU GARHWAL
           </h1>
         </div>
 
-        <!-- Poetic Garhwali Invocation -->
-        <div class="max-w-2xl mx-auto space-y-1.5 px-4">
-          <p class="font-devanagari text-base sm:text-lg md:text-xl font-bold text-crimson/90 tracking-wide">
-            "हौंसिला की धार, भड़ों की ललकार, भागीरथी की धार — यों च मेरु गढ़वाल"
-          </p>
-          <p class="font-mono text-xs sm:text-[13px] text-crimson/75 uppercase tracking-widest leading-relaxed">
-            The sharp edge of courage, the warcry of mountain warriors, the roaring glacial torrent of Bhagirathi — this is My Garhwal.
-          </p>
-        </div>
-
-        <!-- Key Pillars Summary Badges -->
-        <div class="flex items-center justify-center gap-2 sm:gap-4 flex-wrap font-mono text-[10px] sm:text-xs font-bold tracking-widest uppercase text-crimson/70 pt-1">
-          <span class="border border-crimson/25 px-3 py-1.5 rounded-full bg-mist/60">[ 52 HISTORIC FORTS ]</span>
-          <span class="border border-crimson/25 px-3 py-1.5 rounded-full bg-mist/60">[ 5 SACRED CONFLUENCES ]</span>
-          <span class="border border-crimson/25 px-3 py-1.5 rounded-full bg-mist/60">[ CHAR DHAM CRADLE ]</span>
+        <!-- Bottom Metadata -->
+        <div
+          class="flex items-center justify-center gap-4 md:gap-8 flex-wrap font-mono text-[11px] md:text-xs font-bold tracking-[0.18em] uppercase text-crimson/80">
+          <span class="tracking-[0.18em]">52 HISTORIC FORTS &nbsp;·&nbsp; 7 DISTRICTS &nbsp;·&nbsp; PANCH PRAYAG</span>
+          <span class="hidden sm:inline opacity-40">/</span>
+          <span class="opacity-70">[ CHANDPURGARH ROOTS · THE ANCESTRAL REALM ]</span>
         </div>
 
       </div>
 
       <!-- Scroll Down Indicator (Page 1 -> Page 2) -->
-      <a href="#garhwalDistricts" id="scrollIndicator" class="w-full max-w-[1300px] mx-auto pt-2 flex flex-col items-center gap-1 font-mono text-[10px] md:text-xs font-normal tracking-[0.2em] uppercase text-crimson/70 hover:text-crimson transition-colors cursor-pointer shrink-0" aria-label="Scroll to Garhwal regions section">
-        <span>EXPLORE 7 DISTRICTS OF GARHWAL</span>
+      <a href="#garhwalDistricts" id="scrollIndicator"
+        class="absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-[10px] md:text-xs font-normal tracking-[0.2em] uppercase text-crimson/70 hover:text-crimson flex flex-col items-center gap-1.5 transition-colors cursor-pointer"
+        aria-label="Scroll to Garhwal regions section">
+        <span>SCROLL TO EXPLORE GARHWAL</span>
         <span class="animate-bounce text-sm">↓</span>
       </a>
 
