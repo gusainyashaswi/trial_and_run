@@ -1,39 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Meru Garhwal // मेरु गढ़वाल | Garhwal Himalayas</title>
-  
+
   <!-- Curated Fonts including Devanagari Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@700;800;900&family=Rozha+One&family=Syne:wght@400;500;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Mukta:wght@700;800;900&family=Rozha+One&family=Syne:wght@400;500;700;800;900&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+
   <!-- Native Cross-Document View Transition -->
   <style>
     @media (prefers-reduced-motion: no-preference) {
       @view-transition {
         navigation: auto;
       }
+
       ::view-transition-old(root) {
         animation: 0.45s cubic-bezier(0.22, 1, 0.36, 1) both vt-fade-out;
       }
+
       ::view-transition-new(root) {
         animation: 0.5s cubic-bezier(0.22, 1, 0.36, 1) both vt-fade-in;
       }
     }
+
     @keyframes vt-fade-out {
-      0% { opacity: 1; transform: scale(1); }
-      100% { opacity: 0; transform: scale(0.985); }
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(0.985);
+      }
     }
+
     @keyframes vt-fade-in {
-      0% { opacity: 0; transform: scale(1.015); }
-      100% { opacity: 1; transform: scale(1); }
+      0% {
+        opacity: 0;
+        transform: scale(1.015);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
     }
+
     .editorial-nav {
       view-transition-name: editorial-nav;
     }
+
     #audioToggle {
       view-transition-name: audio-toggle;
     }
@@ -76,30 +99,37 @@
     }
   </script>
 </head>
+
 <body class="bg-mist text-crimson font-syne antialiased select-none h-screen w-screen overflow-hidden relative">
 
   <!-- Subtle Minimal Scroll Progress Indicator -->
-  <div id="scrollProgress" class="fixed top-0 left-0 h-[2px] bg-crimson z-50 pointer-events-none transition-all duration-100" style="width: 0%;" aria-hidden="true"></div>
+  <div id="scrollProgress"
+    class="fixed top-0 left-0 h-[2px] bg-crimson z-50 pointer-events-none transition-all duration-100"
+    style="width: 0%;" aria-hidden="true"></div>
 
   <!-- Background Audio Element (Garhwal Folk Anthem: Thando Re Thando) -->
   <audio id="bgAudio" src="assets/thando-re-thando.mp3" autoplay loop preload="auto"></audio>
 
   <!-- Clean Editorial Navbar (Fixed Top, 3 Equal Links) -->
-  <header class="editorial-nav fixed top-0 left-0 w-full z-30 bg-mist/85 backdrop-blur-md transition-all duration-300" role="banner">
+  <header class="editorial-nav fixed top-0 left-0 w-full z-30 bg-mist/85 backdrop-blur-md transition-all duration-300"
+    role="banner">
     <nav class="w-full px-6 sm:px-10 md:px-16 lg:px-24 py-4 sm:py-5" aria-label="Main Navigation">
       <ul class="flex items-center justify-between w-full list-none m-0 p-0 gap-4">
         <li class="flex-1 text-left">
-          <a href="index.html#about" class="nav-link font-mono text-xs sm:text-[13px] md:text-sm font-normal uppercase tracking-[0.14em] text-crimson hover:opacity-75 transition-opacity whitespace-nowrap">
+          <a href="index.html#about"
+            class="nav-link font-mono text-xs sm:text-[13px] md:text-sm font-normal uppercase tracking-[0.14em] text-crimson hover:opacity-75 transition-opacity whitespace-nowrap">
             Who is Yashaswi Gusain
           </a>
         </li>
         <li class="flex-1 text-center">
-          <a href="index.html#work" class="nav-link font-mono text-xs sm:text-[13px] md:text-sm font-normal uppercase tracking-[0.14em] text-crimson hover:opacity-75 transition-opacity whitespace-nowrap">
+          <a href="index.html#work"
+            class="nav-link font-mono text-xs sm:text-[13px] md:text-sm font-normal uppercase tracking-[0.14em] text-crimson hover:opacity-75 transition-opacity whitespace-nowrap">
             What he do
           </a>
         </li>
         <li class="flex-1 text-right">
-          <a href="index.html#vision" class="nav-link font-mono text-xs sm:text-[13px] md:text-sm font-normal uppercase tracking-[0.14em] text-crimson hover:opacity-75 transition-opacity whitespace-nowrap">
+          <a href="index.html#vision"
+            class="nav-link font-mono text-xs sm:text-[13px] md:text-sm font-normal uppercase tracking-[0.14em] text-crimson hover:opacity-75 transition-opacity whitespace-nowrap">
             What he want to do
           </a>
         </li>
@@ -109,13 +139,13 @@
 
   <!-- Full-Page Snapping Main Container -->
   <main class="h-screen w-screen overflow-y-scroll snap-y snap-mandatory scroll-smooth focus:outline-none" tabindex="0">
-    
+
     <!-- =========================================================================
          PAGE 1: Clean Heading — Meru Garhwal (मेरु गढ़वाल)
          ========================================================================= -->
     <section id="meruHero"
       class="h-screen w-screen snap-start shrink-0 flex flex-col items-center justify-center relative p-6 md:p-12 bg-mist">
-      
+
       <!-- Return to Nanda Devi Link -->
       <a href="nanda-devi.html#nandaFinale" id="backToNanda"
         class="absolute top-24 left-6 sm:left-10 md:left-16 font-mono text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase text-crimson/75 hover:text-crimson hover:opacity-100 flex items-center gap-2 border border-crimson/25 px-4 py-2 rounded-full bg-mist/90 backdrop-blur-md transition-all shadow-sm group"
@@ -127,7 +157,7 @@
       <!-- Center Editorial Stage Container -->
       <div
         class="editorial-stage garhwal-stage flex flex-col items-center justify-center text-center w-full max-w-[1300px] gap-5 md:gap-8 transition-transform duration-500 ease-out animate-[fadeIn_0.9s_ease-out]">
-        
+
         <!-- Top Metadata -->
         <div
           class="flex items-center justify-center gap-4 md:gap-8 flex-wrap font-mono text-[11px] md:text-xs font-bold tracking-[0.18em] uppercase text-crimson/80">
@@ -143,11 +173,11 @@
           class="editorial-headline relative flex flex-col items-center justify-center px-6 md:px-10 transition-all duration-500 group cursor-default hover:-translate-y-0.5 hover:drop-shadow-[0_16px_36px_rgba(239,35,60,0.25)] before:content-['+'] before:absolute before:-top-3 md:before:-top-4 before:left-1 md:before:left-0 before:font-mono before:text-base md:before:text-xl before:text-crimson/45 before:transition-all group-hover:before:opacity-90 group-hover:before:scale-110 after:content-['+'] after:absolute after:-bottom-3 md:after:-bottom-4 after:right-1 md:after:right-0 after:font-mono after:text-base md:after:text-xl after:text-crimson/45 after:transition-all group-hover:after:opacity-90 group-hover:after:scale-110">
           <span
             class="font-devanagari text-xl sm:text-2xl md:text-3xl font-bold tracking-widest text-crimson/60 block mb-2">
-            मेरु
+            मेरु गढ़वाल
           </span>
           <h1
             class="font-syne text-[clamp(3.2rem,9.5vw+1rem,10.5rem)] font-black leading-[0.88] tracking-[-0.04em] uppercase text-crimson whitespace-nowrap block">
-            GARHWAL
+            MERU GARHWAL
           </h1>
         </div>
 
@@ -176,7 +206,7 @@
          ========================================================================= -->
     <section id="garhwalDistricts"
       class="h-screen w-screen snap-start shrink-0 flex flex-col justify-between relative bg-mist pt-20 md:pt-24 pb-6 sm:pb-8 overflow-y-auto md:overflow-hidden">
-      
+
       <!-- Top Strip: Telemetry & Stage Metadata -->
       <div
         class="w-full px-6 sm:px-10 md:px-16 lg:px-24 mb-2 sm:mb-3 flex items-center justify-between font-mono text-[10px] sm:text-xs tracking-[0.18em] uppercase text-crimson/80 shrink-0">
@@ -194,7 +224,7 @@
       <div class="relative w-full border-y border-crimson/25 bg-mist overflow-hidden shrink-0 group">
         <img src="assets/garhwal-districts-banner.jpg"
           alt="Garhwal Himalayan settlements, mountain terraces and ancestral townships" loading="lazy"
-          class="w-full h-32 sm:h-40 md:h-44 lg:h-48 object-cover object-center filter contrast-105 group-hover:scale-[1.01] transition-transform duration-700 ease-out">
+          class="w-full h-32 sm:h-40 md:h-52 lg:h-60 xl:h-72 object-cover object-center filter contrast-105 group-hover:scale-[1.01] transition-transform duration-700 ease-out">
         <!-- Technical Badges & Crosshairs on Banner -->
         <div
           class="absolute top-3 left-6 sm:left-10 md:left-16 font-mono text-[9px] sm:text-[10px] font-bold tracking-[0.2em] uppercase text-mist bg-crimson px-2.5 py-1 rounded-sm shadow-sm">
@@ -209,164 +239,168 @@
       <!-- Cultural Essence Section: The Seven Districts -->
       <div class="w-full px-6 sm:px-10 md:px-16 lg:px-24 flex-1 flex flex-col justify-center py-2 sm:py-3">
 
-        <!-- Headline & Philosophical/Regional Summary (Exact Sacred Raj Jat setup) -->
-        <div
-          class="flex flex-col lg:flex-row lg:items-end justify-between gap-2 sm:gap-4 border-b border-crimson/20 pb-2 mb-2 sm:mb-3">
+        <!-- Minimalist Split Header (Focus fully on the Districts) -->
+        <div class="flex items-end justify-between border-b border-crimson/20 pb-2 mb-3">
           <div>
-            <span
-              class="font-devanagari text-base sm:text-lg md:text-xl font-bold tracking-widest text-crimson/65 block mb-0.5">
-              गढ़वाल के सात जनपद · The Seven Realms
+            <span class="font-devanagari text-xs sm:text-sm font-bold tracking-widest text-crimson/60 block mb-0.5">
+              गढ़वाल के सात जनपद
             </span>
-            <h2
-              class="font-syne text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight text-crimson leading-tight">
-              THE 7 DISTRICTS OF GARHWAL
+            <h2 class="font-syne text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight text-crimson">
+              THE SEVEN REALMS
             </h2>
           </div>
-          <p class="font-mono text-xs sm:text-[13px] text-crimson/75 uppercase tracking-wider max-w-xl leading-relaxed">
-            From the Shivalik foothills to 7,816-meter alpine summits. Seven ancestral territories forged by glacial rivers, mountain passes, and impregnable hill fortresses.
-          </p>
+          <div class="font-mono text-[10px] sm:text-xs font-bold tracking-[0.2em] text-crimson/60 uppercase hidden sm:block">
+            ▲ 7 DISTRICTS // 52 HISTORIC FORTS
+          </div>
         </div>
 
-        <!-- 7 District Boxes (Clean, Essential Details Only) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5">
-          
+        <!-- 7 District Boxes (High Visual Attraction, Bold Names, Minimal Text) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+
           <!-- District 01: Chamoli -->
-          <article class="p-2 sm:p-2.5 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group">
+          <article
+            class="p-3 sm:p-3.5 border border-crimson/30 bg-mist/90 hover:bg-crimson text-crimson hover:text-mist transition-all duration-300 rounded-sm flex flex-col justify-between group cursor-pointer shadow-sm">
             <div>
-              <div class="flex items-center justify-between font-mono text-[9px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
-                <span>01 / जनपद</span>
-                <span class="text-crimson font-devanagari">चमोली</span>
+              <div
+                class="flex items-center justify-between font-mono text-[9px] sm:text-[10px] font-bold tracking-widest uppercase opacity-60 mb-1">
+                <span>01 // जनपद</span>
+                <span class="font-devanagari font-black text-xs sm:text-sm">चमोली</span>
               </div>
-              <h3 class="font-syne text-xs sm:text-sm font-black uppercase text-crimson group-hover:translate-x-0.5 transition-transform">
+              <h3
+                class="font-syne text-lg sm:text-xl lg:text-2xl font-black uppercase tracking-tight leading-none group-hover:translate-x-1 transition-transform">
                 Chamoli
               </h3>
-              <p class="font-mono text-[10px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
-                Nanda Devi (7,816m) · Kamet · Badrinath Dham · Valley of Flowers · Nauti.
-              </p>
             </div>
-            <div class="font-mono text-[8px] sm:text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 mt-1 flex justify-between">
-              <span>ELEV: 7,816M</span>
-              <span class="font-bold text-crimson">ALAKNANDA</span>
+            <div
+              class="pt-2 border-t border-current/20 mt-2.5 flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-wide uppercase">
+              <span>Nanda Devi &amp; Badrinath</span>
+              <span class="opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">→</span>
             </div>
           </article>
 
           <!-- District 02: Uttarkashi -->
-          <article class="p-2 sm:p-2.5 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group">
+          <article
+            class="p-3 sm:p-3.5 border border-crimson/30 bg-mist/90 hover:bg-crimson text-crimson hover:text-mist transition-all duration-300 rounded-sm flex flex-col justify-between group cursor-pointer shadow-sm">
             <div>
-              <div class="flex items-center justify-between font-mono text-[9px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
-                <span>02 / जनपद</span>
-                <span class="text-crimson font-devanagari">उत्तरकाशी</span>
+              <div
+                class="flex items-center justify-between font-mono text-[9px] sm:text-[10px] font-bold tracking-widest uppercase opacity-60 mb-1">
+                <span>02 // जनपद</span>
+                <span class="font-devanagari font-black text-xs sm:text-sm">उत्तरकाशी</span>
               </div>
-              <h3 class="font-syne text-xs sm:text-sm font-black uppercase text-crimson group-hover:translate-x-0.5 transition-transform">
+              <h3
+                class="font-syne text-lg sm:text-xl lg:text-2xl font-black uppercase tracking-tight leading-none group-hover:translate-x-1 transition-transform">
                 Uttarkashi
               </h3>
-              <p class="font-mono text-[10px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
-                Gangotri &amp; Yamunotri Glaciers · Gomukh · Shivling Peak · Nelang Valley.
-              </p>
             </div>
-            <div class="font-mono text-[8px] sm:text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 mt-1 flex justify-between">
-              <span>GLACIAL CRADLE</span>
-              <span class="font-bold text-crimson">BHAGIRATHI</span>
+            <div
+              class="pt-2 border-t border-current/20 mt-2.5 flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-wide uppercase">
+              <span>Source of Ganga &amp; Yamuna</span>
+              <span class="opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">→</span>
             </div>
           </article>
 
           <!-- District 03: Rudraprayag -->
-          <article class="p-2 sm:p-2.5 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group">
+          <article
+            class="p-3 sm:p-3.5 border border-crimson/30 bg-mist/90 hover:bg-crimson text-crimson hover:text-mist transition-all duration-300 rounded-sm flex flex-col justify-between group cursor-pointer shadow-sm">
             <div>
-              <div class="flex items-center justify-between font-mono text-[9px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
-                <span>03 / जनपद</span>
-                <span class="text-crimson font-devanagari">रुद्रप्रयाग</span>
+              <div
+                class="flex items-center justify-between font-mono text-[9px] sm:text-[10px] font-bold tracking-widest uppercase opacity-60 mb-1">
+                <span>03 // जनपद</span>
+                <span class="font-devanagari font-black text-xs sm:text-sm">रुद्रप्रयाग</span>
               </div>
-              <h3 class="font-syne text-xs sm:text-sm font-black uppercase text-crimson group-hover:translate-x-0.5 transition-transform">
+              <h3
+                class="font-syne text-lg sm:text-xl lg:text-2xl font-black uppercase tracking-tight leading-none group-hover:translate-x-1 transition-transform">
                 Rudraprayag
               </h3>
-              <p class="font-mono text-[10px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
-                Kedarnath Dham (3,584m) · Tungnath · Madhyamaheshwar · River Canyon.
-              </p>
             </div>
-            <div class="font-mono text-[8px] sm:text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 mt-1 flex justify-between">
-              <span>SHIVA ABODE</span>
-              <span class="font-bold text-crimson">MANDAKINI</span>
+            <div
+              class="pt-2 border-t border-current/20 mt-2.5 flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-wide uppercase">
+              <span>Kedarnath &amp; Mandakini</span>
+              <span class="opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">→</span>
             </div>
           </article>
 
           <!-- District 04: Pauri Garhwal -->
-          <article class="p-2 sm:p-2.5 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group">
+          <article
+            class="p-3 sm:p-3.5 border border-crimson/30 bg-mist/90 hover:bg-crimson text-crimson hover:text-mist transition-all duration-300 rounded-sm flex flex-col justify-between group cursor-pointer shadow-sm">
             <div>
-              <div class="flex items-center justify-between font-mono text-[9px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
-                <span>04 / जनपद</span>
-                <span class="text-crimson font-devanagari">पौड़ी गढ़वाल</span>
+              <div
+                class="flex items-center justify-between font-mono text-[9px] sm:text-[10px] font-bold tracking-widest uppercase opacity-60 mb-1">
+                <span>04 // जनपद</span>
+                <span class="font-devanagari font-black text-xs sm:text-sm">पौड़ी गढ़वाल</span>
               </div>
-              <h3 class="font-syne text-xs sm:text-sm font-black uppercase text-crimson group-hover:translate-x-0.5 transition-transform">
+              <h3
+                class="font-syne text-lg sm:text-xl lg:text-2xl font-black uppercase tracking-tight leading-none group-hover:translate-x-1 transition-transform">
                 Pauri Garhwal
               </h3>
-              <p class="font-mono text-[10px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
-                Srinagar Royal Capital · Lansdowne · Garhwal Rifles Regimental Center.
-              </p>
             </div>
-            <div class="font-mono text-[8px] sm:text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 mt-1 flex justify-between">
-              <span>PANWAR DYNASTY</span>
-              <span class="font-bold text-crimson">ALAKNANDA</span>
+            <div
+              class="pt-2 border-t border-current/20 mt-2.5 flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-wide uppercase">
+              <span>Royal Seat &amp; Garhwal Rifles</span>
+              <span class="opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">→</span>
             </div>
           </article>
 
           <!-- District 05: Tehri Garhwal -->
-          <article class="p-2 sm:p-2.5 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group">
+          <article
+            class="p-3 sm:p-3.5 border border-crimson/30 bg-mist/90 hover:bg-crimson text-crimson hover:text-mist transition-all duration-300 rounded-sm flex flex-col justify-between group cursor-pointer shadow-sm">
             <div>
-              <div class="flex items-center justify-between font-mono text-[9px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
-                <span>05 / जनपद</span>
-                <span class="text-crimson font-devanagari">टिहरी गढ़वाल</span>
+              <div
+                class="flex items-center justify-between font-mono text-[9px] sm:text-[10px] font-bold tracking-widest uppercase opacity-60 mb-1">
+                <span>05 // जनपद</span>
+                <span class="font-devanagari font-black text-xs sm:text-sm">टिहरी गढ़वाल</span>
               </div>
-              <h3 class="font-syne text-xs sm:text-sm font-black uppercase text-crimson group-hover:translate-x-0.5 transition-transform">
+              <h3
+                class="font-syne text-lg sm:text-xl lg:text-2xl font-black uppercase tracking-tight leading-none group-hover:translate-x-1 transition-transform">
                 Tehri Garhwal
               </h3>
-              <p class="font-mono text-[10px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
-                Chandpurgarh 52 Forts Unification · Old Tehri Heritage · Emerald Lake.
-              </p>
             </div>
-            <div class="font-mono text-[8px] sm:text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 mt-1 flex justify-between">
-              <span>FORT UNIFIER</span>
-              <span class="font-bold text-crimson">BHILANGNA</span>
+            <div
+              class="pt-2 border-t border-current/20 mt-2.5 flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-wide uppercase">
+              <span>52 Forts &amp; Tehri Riyasat</span>
+              <span class="opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">→</span>
             </div>
           </article>
 
           <!-- District 06: Dehradun -->
-          <article class="p-2 sm:p-2.5 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group">
+          <article
+            class="p-3 sm:p-3.5 border border-crimson/30 bg-mist/90 hover:bg-crimson text-crimson hover:text-mist transition-all duration-300 rounded-sm flex flex-col justify-between group cursor-pointer shadow-sm">
             <div>
-              <div class="flex items-center justify-between font-mono text-[9px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
-                <span>06 / जनपद</span>
-                <span class="text-crimson font-devanagari">देहरादून</span>
+              <div
+                class="flex items-center justify-between font-mono text-[9px] sm:text-[10px] font-bold tracking-widest uppercase opacity-60 mb-1">
+                <span>06 // जनपद</span>
+                <span class="font-devanagari font-black text-xs sm:text-sm">देहरादून</span>
               </div>
-              <h3 class="font-syne text-xs sm:text-sm font-black uppercase text-crimson group-hover:translate-x-0.5 transition-transform">
+              <h3
+                class="font-syne text-lg sm:text-xl lg:text-2xl font-black uppercase tracking-tight leading-none group-hover:translate-x-1 transition-transform">
                 Dehradun
               </h3>
-              <p class="font-mono text-[10px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
-                Alpine Gateway · Doon Valley · Mussoorie Ridge · Jaunsar Bawar Highlands.
-              </p>
             </div>
-            <div class="font-mono text-[8px] sm:text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 mt-1 flex justify-between">
-              <span>FOOTHILL CAPITAL</span>
-              <span class="font-bold text-crimson">TONS &amp; ASAN</span>
+            <div
+              class="pt-2 border-t border-current/20 mt-2.5 flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-wide uppercase">
+              <span>Doon Valley &amp; Jaunsar Highlands</span>
+              <span class="opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">→</span>
             </div>
           </article>
 
           <!-- District 07: Haridwar -->
-          <article class="p-2 sm:p-2.5 border border-crimson/25 bg-mist/70 hover:border-crimson hover:bg-crimson/[0.04] transition-all rounded-sm flex flex-col justify-between group sm:col-span-2 lg:col-span-2">
+          <article
+            class="p-3 sm:p-3.5 border border-crimson/30 bg-mist/90 hover:bg-crimson text-crimson hover:text-mist transition-all duration-300 rounded-sm flex flex-col justify-between group cursor-pointer shadow-sm sm:col-span-2 lg:col-span-2">
             <div>
-              <div class="flex items-center justify-between font-mono text-[9px] font-bold tracking-widest uppercase text-crimson/60 mb-0.5">
-                <span>07 / जनपद</span>
-                <span class="text-crimson font-devanagari">हरिद्वार</span>
+              <div
+                class="flex items-center justify-between font-mono text-[9px] sm:text-[10px] font-bold tracking-widest uppercase opacity-60 mb-1">
+                <span>07 // जनपद</span>
+                <span class="font-devanagari font-black text-xs sm:text-sm">हरिद्वार</span>
               </div>
-              <h3 class="font-syne text-xs sm:text-sm font-black uppercase text-crimson group-hover:translate-x-0.5 transition-transform">
+              <h3
+                class="font-syne text-lg sm:text-xl lg:text-2xl font-black uppercase tracking-tight leading-none group-hover:translate-x-1 transition-transform">
                 Haridwar (Gangadwara)
               </h3>
-              <p class="font-mono text-[10px] text-crimson/80 uppercase mt-0.5 leading-snug line-clamp-2">
-                Gateway of the Gods · Har Ki Pauri · Holy Ganga descends into plains.
-              </p>
             </div>
-            <div class="font-mono text-[8px] sm:text-[9px] text-crimson/60 tracking-wider pt-1 border-t border-crimson/15 mt-1 flex justify-between">
-              <span>GANGA GATEWAY</span>
-              <span class="font-bold text-crimson">MAA GANGA</span>
+            <div
+              class="pt-2 border-t border-current/20 mt-2.5 flex items-center justify-between font-mono text-[10px] sm:text-[11px] font-bold tracking-wide uppercase">
+              <span>Gateway of the Gods · Har Ki Pauri</span>
+              <span class="opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">→</span>
             </div>
           </article>
 
@@ -381,7 +415,8 @@
           <span>↑</span>
           <span>TOP: MERU GARHWAL</span>
         </a>
-        <a href="#panchPrayag" class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity text-crimson group">
+        <a href="#panchPrayag"
+          class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity text-crimson group">
           <span>DISCOVER PANCH PRAYAG &amp; 52 FORTS</span>
           <span class="group-hover:translate-y-0.5 transition-transform">↓</span>
         </a>
@@ -395,10 +430,12 @@
     <!-- =========================================================================
          PAGE 3: Panch Prayag & The 52 Forts (पंच प्रयाग और बावन गढ़)
          ========================================================================= -->
-    <section id="panchPrayag" class="h-screen w-screen snap-start shrink-0 flex flex-col justify-between relative bg-mist px-6 md:px-12 pt-20 md:pt-24 pb-6 overflow-hidden">
-      
+    <section id="panchPrayag"
+      class="h-screen w-screen snap-start shrink-0 flex flex-col justify-between relative bg-mist px-6 md:px-12 pt-20 md:pt-24 pb-6 overflow-hidden">
+
       <!-- Top Strip: Telemetry -->
-      <div class="w-full max-w-[1300px] mx-auto mb-1 flex items-center justify-between font-mono text-[10px] sm:text-xs tracking-[0.18em] uppercase text-crimson/80 shrink-0">
+      <div
+        class="w-full max-w-[1300px] mx-auto mb-1 flex items-center justify-between font-mono text-[10px] sm:text-xs tracking-[0.18em] uppercase text-crimson/80 shrink-0">
         <div class="flex items-center gap-2">
           <span class="font-bold">▲ SACRED CONFLUENCES &amp; FORTS</span>
           <span class="opacity-40">/</span>
@@ -420,15 +457,20 @@
       </div>
 
       <!-- 5 Prayags Strip -->
-      <div class="w-full max-w-[1300px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3 my-auto shrink-0">
-        
+      <div
+        class="w-full max-w-[1300px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3 my-auto shrink-0">
+
         <!-- Prayag 1: Devprayag -->
-        <div class="p-3 border border-crimson/25 bg-mist/60 hover:border-crimson hover:bg-crimson/[0.03] transition-all rounded-sm flex flex-col justify-between group h-[135px]">
+        <div
+          class="p-3 border border-crimson/25 bg-mist/60 hover:border-crimson hover:bg-crimson/[0.03] transition-all rounded-sm flex flex-col justify-between group h-[135px]">
           <div>
             <span class="font-mono text-[9px] font-bold text-crimson/60 uppercase">01 / अंतिम संगम</span>
-            <h3 class="font-syne text-sm font-black uppercase text-crimson mt-0.5 group-hover:translate-x-1 transition-transform">Devprayag</h3>
+            <h3
+              class="font-syne text-sm font-black uppercase text-crimson mt-0.5 group-hover:translate-x-1 transition-transform">
+              Devprayag</h3>
             <p class="font-mono text-[10px] text-crimson/80 uppercase mt-0.5 leading-relaxed line-clamp-2">
-              Bhagirathi meets Alaknanda. Here the river takes the holy name <strong class="text-crimson">GANGA</strong>.
+              Bhagirathi meets Alaknanda. Here the river takes the holy name <strong
+                class="text-crimson">GANGA</strong>.
             </p>
           </div>
           <div class="font-mono text-[9px] text-crimson/60 pt-1 border-t border-crimson/15">
@@ -437,10 +479,13 @@
         </div>
 
         <!-- Prayag 2: Rudraprayag -->
-        <div class="p-3 border border-crimson/25 bg-mist/60 hover:border-crimson hover:bg-crimson/[0.03] transition-all rounded-sm flex flex-col justify-between group h-[135px]">
+        <div
+          class="p-3 border border-crimson/25 bg-mist/60 hover:border-crimson hover:bg-crimson/[0.03] transition-all rounded-sm flex flex-col justify-between group h-[135px]">
           <div>
             <span class="font-mono text-[9px] font-bold text-crimson/60 uppercase">02 / रुद्र संगम</span>
-            <h3 class="font-syne text-sm font-black uppercase text-crimson mt-0.5 group-hover:translate-x-1 transition-transform">Rudraprayag</h3>
+            <h3
+              class="font-syne text-sm font-black uppercase text-crimson mt-0.5 group-hover:translate-x-1 transition-transform">
+              Rudraprayag</h3>
             <p class="font-mono text-[10px] text-crimson/80 uppercase mt-0.5 leading-relaxed line-clamp-2">
               Mandakini from Kedarnath meets Alaknanda in a thunderous canyon gorge.
             </p>
@@ -451,10 +496,13 @@
         </div>
 
         <!-- Prayag 3: Karnaprayag -->
-        <div class="p-3 border border-crimson/25 bg-mist/60 hover:border-crimson hover:bg-crimson/[0.03] transition-all rounded-sm flex flex-col justify-between group h-[135px]">
+        <div
+          class="p-3 border border-crimson/25 bg-mist/60 hover:border-crimson hover:bg-crimson/[0.03] transition-all rounded-sm flex flex-col justify-between group h-[135px]">
           <div>
             <span class="font-mono text-[9px] font-bold text-crimson/60 uppercase">03 / कर्ण संगम</span>
-            <h3 class="font-syne text-sm font-black uppercase text-crimson mt-0.5 group-hover:translate-x-1 transition-transform">Karnaprayag</h3>
+            <h3
+              class="font-syne text-sm font-black uppercase text-crimson mt-0.5 group-hover:translate-x-1 transition-transform">
+              Karnaprayag</h3>
             <p class="font-mono text-[10px] text-crimson/80 uppercase mt-0.5 leading-relaxed line-clamp-2">
               Pindar river from Pindari glacier unites with Alaknanda. Site of warrior Karna's meditation.
             </p>
@@ -465,10 +513,13 @@
         </div>
 
         <!-- Prayag 4: Nandaprayag -->
-        <div class="p-3 border border-crimson/25 bg-mist/60 hover:border-crimson hover:bg-crimson/[0.03] transition-all rounded-sm flex flex-col justify-between group h-[135px]">
+        <div
+          class="p-3 border border-crimson/25 bg-mist/60 hover:border-crimson hover:bg-crimson/[0.03] transition-all rounded-sm flex flex-col justify-between group h-[135px]">
           <div>
             <span class="font-mono text-[9px] font-bold text-crimson/60 uppercase">04 / नंदा संगम</span>
-            <h3 class="font-syne text-sm font-black uppercase text-crimson mt-0.5 group-hover:translate-x-1 transition-transform">Nandaprayag</h3>
+            <h3
+              class="font-syne text-sm font-black uppercase text-crimson mt-0.5 group-hover:translate-x-1 transition-transform">
+              Nandaprayag</h3>
             <p class="font-mono text-[10px] text-crimson/80 uppercase mt-0.5 leading-relaxed line-clamp-2">
               Nandakini rushing from Nanda Ghunti meets Alaknanda. Ancient seat of King Nanda.
             </p>
@@ -479,10 +530,13 @@
         </div>
 
         <!-- Prayag 5: Vishnuprayag -->
-        <div class="p-3 border border-crimson/25 bg-mist/60 hover:border-crimson hover:bg-crimson/[0.03] transition-all rounded-sm flex flex-col justify-between group h-[135px]">
+        <div
+          class="p-3 border border-crimson/25 bg-mist/60 hover:border-crimson hover:bg-crimson/[0.03] transition-all rounded-sm flex flex-col justify-between group h-[135px]">
           <div>
             <span class="font-mono text-[9px] font-bold text-crimson/60 uppercase">05 / विष्णु संगम</span>
-            <h3 class="font-syne text-sm font-black uppercase text-crimson mt-0.5 group-hover:translate-x-1 transition-transform">Vishnuprayag</h3>
+            <h3
+              class="font-syne text-sm font-black uppercase text-crimson mt-0.5 group-hover:translate-x-1 transition-transform">
+              Vishnuprayag</h3>
             <p class="font-mono text-[10px] text-crimson/80 uppercase mt-0.5 leading-relaxed line-clamp-2">
               Dhauliganga descending from Niti pass meets Alaknanda near Joshimath at 1,372m.
             </p>
@@ -505,22 +559,26 @@
               United by King Ajay Pal in 1515 AD
             </h4>
             <p class="font-mono text-[10px] sm:text-[11px] text-crimson/80 uppercase mt-0.5 max-w-3xl leading-relaxed">
-              52 independent fortress republics on sheer cliff summits consolidated under Chandpurgarh into one sovereign Garhwal kingdom that repelled foreign conquests for half a millennium.
+              52 independent fortress republics on sheer cliff summits consolidated under Chandpurgarh into one
+              sovereign Garhwal kingdom that repelled foreign conquests for half a millennium.
             </p>
           </div>
-          <a href="index.html#splitSection" class="font-mono text-xs font-bold tracking-widest uppercase bg-crimson text-mist px-5 py-2.5 rounded-full hover:bg-crimson-hover transition-colors shadow-sm whitespace-nowrap shrink-0">
+          <a href="index.html#splitSection"
+            class="font-mono text-xs font-bold tracking-widest uppercase bg-crimson text-mist px-5 py-2.5 rounded-full hover:bg-crimson-hover transition-colors shadow-sm whitespace-nowrap shrink-0">
             EXPLORE KUMAON →
           </a>
         </div>
       </div>
 
       <!-- Bottom Action Strip -->
-      <div class="w-full max-w-[1300px] mx-auto pt-2 pr-28 sm:pr-32 flex items-center justify-between border-t border-crimson/20 font-mono text-[10px] sm:text-xs tracking-widest text-crimson uppercase shrink-0">
+      <div
+        class="w-full max-w-[1300px] mx-auto pt-2 pr-28 sm:pr-32 flex items-center justify-between border-t border-crimson/20 font-mono text-[10px] sm:text-xs tracking-widest text-crimson uppercase shrink-0">
         <a href="#meruHero" class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity">
           <span>↑</span>
           <span>TOP: MERU GARHWAL</span>
         </a>
-        <a href="#garhwalDistricts" class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity hidden sm:flex">
+        <a href="#garhwalDistricts"
+          class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity hidden sm:flex">
           <span>↑ PREVIOUS: 7 DISTRICTS</span>
         </a>
         <a href="nanda-devi.html" class="font-bold flex items-center gap-2 hover:opacity-75 transition-opacity">
@@ -533,7 +591,9 @@
   </main>
 
   <!-- Ambient Audio / Mute Controller (Bottom-Right) -->
-  <button id="audioToggle" class="fixed bottom-6 right-6 md:bottom-8 md:right-10 z-50 bg-mist/90 backdrop-blur-md px-3.5 py-2 rounded-full border border-crimson/25 flex items-center gap-2.5 font-mono text-[10px] md:text-xs tracking-[0.12em] text-crimson hover:bg-crimson hover:text-mist transition-all duration-300 shadow-sm cursor-pointer opacity-100 group" aria-label="Toggle mountain ambient audio" aria-pressed="false">
+  <button id="audioToggle"
+    class="fixed bottom-6 right-6 md:bottom-8 md:right-10 z-50 bg-mist/90 backdrop-blur-md px-3.5 py-2 rounded-full border border-crimson/25 flex items-center gap-2.5 font-mono text-[10px] md:text-xs tracking-[0.12em] text-crimson hover:bg-crimson hover:text-mist transition-all duration-300 shadow-sm cursor-pointer opacity-100 group"
+    aria-label="Toggle mountain ambient audio" aria-pressed="false">
     <span class="sound-bars flex items-end gap-[3px] h-3.5" aria-hidden="true">
       <span class="bar bar-1 w-[2px] h-[3px] bg-current rounded-full transition-all duration-300 animate-wave-1"></span>
       <span class="bar bar-2 w-[2px] h-[3px] bg-current rounded-full transition-all duration-300 animate-wave-2"></span>
@@ -547,4 +607,5 @@
   <script src="navbar.js" defer></script>
   <script src="audio.js" defer></script>
 </body>
+
 </html>
