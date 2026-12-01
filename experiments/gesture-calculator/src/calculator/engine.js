@@ -61,14 +61,14 @@ function equals() {
 function backspace() {
   if (error) return;
 
-  if (resetEntry) {
+  if (resetEntry && operation !== undefined) {
     entry = "0";
-    resetEntry = false;
-    return;
+  } else {
+    const nextEntry = entry.slice(0, -1);
+    entry = nextEntry === "" || nextEntry === "-" ? "0" : nextEntry;
   }
 
-  const nextEntry = entry.slice(0, -1);
-  entry = nextEntry === "" || nextEntry === "-" ? "0" : nextEntry;
+  resetEntry = false;
 }
 
 function clear() {

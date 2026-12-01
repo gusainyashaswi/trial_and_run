@@ -70,6 +70,45 @@ test("backspace removes the last digit and leaves zero when empty", () => {
   });
 });
 
+test("backspace changes 12 to 1", () => {
+  calculator.enterDigit(1);
+  calculator.enterDigit(2);
+  calculator.backspace();
+
+  assert.equal(calculator.getState().result, 1);
+});
+
+test("backspace changes 1 to 0", () => {
+  calculator.enterDigit(1);
+  calculator.backspace();
+
+  assert.equal(calculator.getState().result, 0);
+});
+
+test("backspace leaves zero ready for a new digit", () => {
+  calculator.backspace();
+  calculator.enterDigit(5);
+
+  assert.deepEqual(calculator.getState(), {
+    expression: "5",
+    result: 5,
+    error: null,
+  });
+});
+
+test("backspace starts the next operand and trims an equals result", () => {
+  calculator.enterDigit(1);
+  calculator.enterDigit(2);
+  calculator.setOperation("+");
+  calculator.backspace();
+  calculator.enterDigit(5);
+  assert.equal(calculator.getState().expression, "12 + 5");
+
+  calculator.equals();
+  calculator.backspace();
+  assert.equal(calculator.getState().result, 1);
+});
+
 test("backspace does nothing while an error is shown", () => {
   calculator.enterDigit(8);
   calculator.setOperation("/");
