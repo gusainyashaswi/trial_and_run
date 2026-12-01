@@ -62,3 +62,32 @@ test("reset returns the stabilizer to idle", () => {
   assert.equal(stabilizer.update(1, 899), null);
   assert.deepEqual(stabilizer.update(1, 900), { type: "accept", count: 1 });
 });
+
+test("accepts when a count remains unchanged exactly at stableMs", () => {
+  const stabilizer = createStabilizer();
+
+  stabilizer.update(2, 0);
+  assert.deepEqual(stabilizer.update(2, 800), { type: "accept", count: 2 });
+});
+
+test("reset cancels pending and cooldown state", () => {
+  const stabilizer = createStabilizer();
+
+  stabilizer.update(3, 0);
+  stabilizer.reset();
+  assert.equal(stabilizer.update(3, 800), null);
+
+  stabilizer.update(3, 1_600);
+  stabilizer.update(3, 1_601);
+  stabilizer.reset();
+  assert.equal(stabilizer.update(4, 2_000), null);
+  assert.deepEqual(stabilizer.update(4, 2_800), { type: "accept", count: 4 });
+});
+
+test("rapid alternation never satisfies the stable duration", () => {
+  const stabilizer = createStabilizer();
+
+  for (let timestamp = 0; timestamp < 2_400; timestamp += 200) {
+    assert.equal(stabilizer.update(timestamp % 400 === 0 ? 1 : 2, timestamp), null);
+  }
+});

@@ -3,6 +3,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { detectCommand, createCommandHold } = require("../src/gestures/commands.js");
+const { createPose, setPoint } = require("./helpers/landmarks.js");
 
 test("recognizes a fist as clear", () => {
   assert.equal(detectCommand(createFist(), "Right"), "clear");
@@ -44,6 +45,28 @@ test("a null frame resets the command hold", () => {
   assert.equal(hold.update(null, 500), null);
   assert.equal(hold.update("equals", 600), null);
   assert.deepEqual(hold.update("equals", 1_600), { type: "run", command: "equals" });
+});
+
+test("recognizes a thumbs-down with folded fingers as backspace", () => {
+  assert.equal(detectCommand(createPose("thumbsDown"), "Right"), "backspace");
+});
+
+test("does not treat a thumb below the wrist as equals", () => {
+  assert.notEqual(detectCommand(createPose("thumbsDown"), "Right"), "equals");
+});
+
+test("rejects an OK sign just outside the pinch ratio", () => {
+  const landmarks = createPose("okSign");
+  setPoint(landmarks, 8, 0.57, 0.30);
+
+  assert.equal(detectCommand(landmarks, "Right"), null);
+});
+
+test("runs a command at exactly holdMs", () => {
+  const hold = createCommandHold();
+
+  hold.update("equals", 0);
+  assert.deepEqual(hold.update("equals", 1_000), { type: "run", command: "equals" });
 });
 
 function createFist() {

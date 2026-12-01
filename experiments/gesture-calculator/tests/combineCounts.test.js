@@ -47,3 +47,14 @@ test("rejects more than two hands", () => {
     /cannot contain more than 2 entries/,
   );
 });
+
+test("documents count normalization for negative and fractional values", () => {
+  assert.deepEqual(combineCounts([{ handedness: "Left", count: -2 }]), {
+    total: 0,
+    perHand: [{ handedness: "Left", count: -2 }],
+  });
+  assert.deepEqual(combineCounts([{ handedness: "Left", count: 1.5 }]), {
+    total: 1.5,
+    perHand: [{ handedness: "Left", count: 1.5 }],
+  });
+});

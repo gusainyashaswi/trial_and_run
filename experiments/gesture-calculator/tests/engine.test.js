@@ -53,6 +53,65 @@ test("uses the previous result when an operation follows equals", () => {
   });
 });
 
+test("evaluates long operation chains from left to right", () => {
+  calculator.enterDigit(2);
+  calculator.setOperation("+");
+  calculator.enterDigit(3);
+  calculator.setOperation("*");
+  calculator.enterDigit(4);
+  calculator.setOperation("-");
+  calculator.enterDigit(5);
+  calculator.equals();
+
+  assert.equal(calculator.getState().result, 15);
+});
+
+test("repeated equals does not repeat the previous operation", () => {
+  calculator.enterDigit(7);
+  calculator.setOperation("+");
+  calculator.enterDigit(2);
+  calculator.equals();
+  calculator.equals();
+
+  assert.equal(calculator.getState().result, 9);
+});
+
+test("starts a new operation after equals", () => {
+  calculator.enterDigit(9);
+  calculator.setOperation("-");
+  calculator.enterDigit(4);
+  calculator.equals();
+  calculator.setOperation("+");
+  calculator.enterDigit(6);
+  calculator.equals();
+
+  assert.equal(calculator.getState().result, 11);
+});
+
+test("allows zero divided by a non-zero number", () => {
+  calculator.enterDigit(0);
+  calculator.setOperation("/");
+  calculator.enterDigit(5);
+  calculator.equals();
+
+  assert.deepEqual(calculator.getState(), {
+    expression: "0",
+    result: 0,
+    error: null,
+  });
+});
+
+test("clear restores normal entry after an error", () => {
+  calculator.enterDigit(4);
+  calculator.setOperation("/");
+  calculator.enterDigit(0);
+  calculator.equals();
+  calculator.clear();
+  calculator.enterDigit(6);
+
+  assert.equal(calculator.getState().result, 6);
+});
+
 test("backspace removes the last digit and leaves zero when empty", () => {
   calculator.enterDigit(1);
   calculator.enterDigit(2);
