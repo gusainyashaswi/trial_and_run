@@ -58,6 +58,19 @@ function equals() {
   resetEntry = true;
 }
 
+function backspace() {
+  if (error) return;
+
+  if (resetEntry) {
+    entry = "0";
+    resetEntry = false;
+    return;
+  }
+
+  const nextEntry = entry.slice(0, -1);
+  entry = nextEntry === "" || nextEntry === "-" ? "0" : nextEntry;
+}
+
 function clear() {
   leftOperand = undefined;
   operation = undefined;
@@ -99,4 +112,4 @@ function compute(left, operator, right) {
   }
 }
 
-module.exports = { enterDigit, setOperation, equals, clear, getState };
+module.exports = { enterDigit, setOperation, equals, backspace, clear, getState };

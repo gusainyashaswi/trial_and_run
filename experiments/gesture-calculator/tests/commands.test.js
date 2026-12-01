@@ -12,6 +12,10 @@ test("recognizes a thumbs-up as equals", () => {
   assert.equal(detectCommand(createThumbsUp(), "Right"), "equals");
 });
 
+test("recognizes a thumbs-down as backspace", () => {
+  assert.equal(detectCommand(createThumbsDown(), "Right"), "backspace");
+});
+
 test("does not treat an open palm as a command", () => {
   assert.equal(detectCommand(createOpenPalm(), "Right"), null);
 });
@@ -44,6 +48,13 @@ function createFist() {
 function createThumbsUp() {
   const landmarks = createBaseHand();
   setThumb(landmarks, { x: 0.55, y: 0.50 }, { x: 0.55, y: 0.20 });
+  setFoldedFingers(landmarks);
+  return landmarks;
+}
+
+function createThumbsDown() {
+  const landmarks = createBaseHand();
+  setThumb(landmarks, { x: 0.55, y: 0.80 }, { x: 0.55, y: 0.98 });
   setFoldedFingers(landmarks);
   return landmarks;
 }

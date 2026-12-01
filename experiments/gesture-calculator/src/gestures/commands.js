@@ -12,8 +12,10 @@ const INDEX_MCP_INDEX = 5;
 const WRIST_INDEX = 0;
 const THUMB_EXTENSION_RATIO = 1.1;
 const THUMB_UP_Y_OFFSET = 0;
+const THUMBS_DOWN_MIN_DROP = 0.05;
 const COMMAND_CLEAR = "clear";
 const COMMAND_EQUALS = "equals";
+const COMMAND_BACKSPACE = "backspace";
 const FINGER_NAMES = ["index", "middle", "ring", "pinky"];
 
 function detectCommand(landmarks, handedness) {
@@ -22,6 +24,11 @@ function detectCommand(landmarks, handedness) {
 
   if (allFourFingersFolded && !thumbExtended) {
     return COMMAND_CLEAR;
+  }
+
+  const thumbTipIsBelowWrist = landmarks[THUMB_TIP_INDEX].y > landmarks[WRIST_INDEX].y + THUMBS_DOWN_MIN_DROP;
+  if (allFourFingersFolded && thumbExtended && thumbTipIsBelowWrist) {
+    return COMMAND_BACKSPACE;
   }
 
   const thumbTipIsAboveWrist = landmarks[THUMB_TIP_INDEX].y < landmarks[WRIST_INDEX].y - THUMB_UP_Y_OFFSET;
@@ -81,8 +88,8 @@ function distance2DFrom(first, second) {
 }
 
 function validateCommand(command, timestampMs) {
-  if (command !== null && command !== COMMAND_CLEAR && command !== COMMAND_EQUALS) {
-    throw new TypeError('command must be "clear", "equals", or null');
+  if (command !== null && command !== COMMAND_CLEAR && command !== COMMAND_EQUALS && command !== COMMAND_BACKSPACE) {
+    throw new TypeError('command must be "clear", "equals", "backspace", or null');
   }
 
   if (!Number.isFinite(timestampMs)) {

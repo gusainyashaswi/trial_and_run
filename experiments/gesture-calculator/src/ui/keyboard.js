@@ -9,6 +9,8 @@ export function bindKeyboard(engine, onChange, target = window) {
 
     if (/^[0-9]$/.test(key)) {
       engine.enterDigit(Number(key));
+    } else if (key === "Backspace") {
+      engine.backspace();
     } else if (OPERATION_KEYS.has(key)) {
       engine.setOperation(key);
     } else if (key === "Enter" || key === "=") {

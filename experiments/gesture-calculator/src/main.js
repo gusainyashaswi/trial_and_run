@@ -76,6 +76,8 @@ document.querySelector(".operation-row").addEventListener("click", (event) => {
     engine.setOperation(button.dataset.operation);
   } else if (button.dataset.action === "equals") {
     engine.equals();
+  } else if (button.dataset.action === "backspace") {
+    engine.backspace();
   } else if (button.dataset.action === "clear") {
     engine.clear();
   }
@@ -137,6 +139,8 @@ function updateGestureInput(combinedCounts, firstHand, timestampMs) {
         engine.clear();
       } else if (commandResult.command === "equals") {
         engine.equals();
+      } else if (commandResult.command === "backspace") {
+        engine.backspace();
       }
       render();
     }

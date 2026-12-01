@@ -53,6 +53,37 @@ test("uses the previous result when an operation follows equals", () => {
   });
 });
 
+test("backspace removes the last digit and leaves zero when empty", () => {
+  calculator.enterDigit(1);
+  calculator.enterDigit(2);
+  calculator.enterDigit(3);
+  calculator.backspace();
+
+  assert.equal(calculator.getState().result, 12);
+
+  calculator.backspace();
+  calculator.backspace();
+  assert.deepEqual(calculator.getState(), {
+    expression: "0",
+    result: 0,
+    error: null,
+  });
+});
+
+test("backspace does nothing while an error is shown", () => {
+  calculator.enterDigit(8);
+  calculator.setOperation("/");
+  calculator.enterDigit(0);
+  calculator.equals();
+  calculator.backspace();
+
+  assert.deepEqual(calculator.getState(), {
+    expression: "8 / 0",
+    result: null,
+    error: "Cannot divide by zero",
+  });
+});
+
 test("sets an error on division by zero and only clear removes it", () => {
   calculator.enterDigit(8);
   calculator.setOperation("/");
