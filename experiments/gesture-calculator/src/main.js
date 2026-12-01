@@ -8,6 +8,7 @@ import { createGestureStatusView } from "./ui/gestureStatusView.js";
 import { createInputStabilityView } from "./ui/inputStabilityView.js";
 import { createCommandStatusView } from "./ui/commandStatusView.js";
 import { createLiveAnnouncer } from "./ui/liveAnnouncer.js";
+import { createDebugOverlay } from "./ui/debugOverlay.js";
 
 const engine = window.gestureCalculatorEngine;
 const { countFingers } = window.gestureFingerCounter ?? {};
@@ -17,6 +18,7 @@ const { detectCommand, createCommandHold, CLEAR_HOLD_MS } = window.gestureComman
 const STABLE_MS = 800;
 const COOLDOWN_MS = 600;
 const ZERO_HOLD_MS = 800;
+const DEBUG = false;
 
 if (!engine || !countFingers || !combineCounts || !createStabilizer || !detectCommand || !createCommandHold || !CLEAR_HOLD_MS) {
   throw new Error("Required calculator modules failed to load");
@@ -29,6 +31,7 @@ const gestureStatusView = createGestureStatusView();
 const inputStabilityView = createInputStabilityView();
 const commandStatusView = createCommandStatusView();
 const liveAnnouncer = createLiveAnnouncer();
+const debugOverlay = DEBUG ? createDebugOverlay() : null;
 const stabilizer = createStabilizer();
 const commandHold = createCommandHold({ holdMs: CLEAR_HOLD_MS });
 const zeroCommandHold = createCommandHold({ holdMs: ZERO_HOLD_MS });
@@ -117,7 +120,21 @@ function startGestureStatusLoop() {
 
     const combinedCounts = combineCounts(hands);
     gestureStatusView.render(combinedCounts);
-    updateGestureInput(combinedCounts, detectedHands[0], performance.now());
+    const timestampMs = performance.now();
+    const command = updateGestureInput(combinedCounts, detectedHands[0], timestampMs, DEBUG);
+
+    if (DEBUG) {
+      debugOverlay.render({
+        hands,
+        total: combinedCounts.total,
+        stabilizer: {
+          state: inputState.state,
+          progress: getStabilizerProgress(timestampMs),
+        },
+        command,
+      });
+    }
+
     gestureStatusFrame = requestAnimationFrame(renderGestureStatus);
   };
 
@@ -137,7 +154,7 @@ function stopGestureStatusLoop() {
   resetGestureInput();
 }
 
-function updateGestureInput(combinedCounts, firstHand, timestampMs) {
+function updateGestureInput(combinedCounts, firstHand, timestampMs, includeDebugCommand) {
   const command = firstHand ? detectCommand(firstHand.landmarks, firstHand.handedness) : null;
   const isZeroCommand = command === "zero";
 
@@ -154,7 +171,7 @@ function updateGestureInput(combinedCounts, firstHand, timestampMs) {
       liveAnnouncer.announce("Entered 0");
     }
 
-    return;
+    return includeDebugCommand ? command : null;
   }
 
   zeroCommandHold.update(null, timestampMs);
@@ -180,7 +197,7 @@ function updateGestureInput(combinedCounts, firstHand, timestampMs) {
       }[commandResult.command]);
     }
 
-    return;
+    return includeDebugCommand ? command : null;
   }
 
   if (combinedCounts.perHand.length === 0) {
@@ -219,6 +236,7 @@ function updateGestureInput(combinedCounts, firstHand, timestampMs) {
   }
 
   renderInputStability(timestampMs);
+  return includeDebugCommand ? command : null;
 }
 
 function startHandTracking() {
@@ -255,13 +273,17 @@ function resetGestureInput() {
 }
 
 function renderInputStability(timestampMs = 0) {
-  const progressFraction = inputState.state === "pending"
-    ? (timestampMs - inputState.pendingStartedAt) / STABLE_MS
-    : 0;
+  const progressFraction = getStabilizerProgress(timestampMs);
 
   inputStabilityView.render({
     state: inputState.state,
     progressFraction,
     lastAccepted: inputState.lastAccepted,
   });
+}
+
+function getStabilizerProgress(timestampMs) {
+  return inputState.state === "pending"
+    ? (timestampMs - inputState.pendingStartedAt) / STABLE_MS
+    : 0;
 }
