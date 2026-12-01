@@ -1,5 +1,7 @@
 import { createCalculatorView } from "./ui/calculatorView.js";
 import { bindKeyboard } from "./ui/keyboard.js";
+import { startCamera, stopCamera, subscribeToCameraState } from "./camera/camera.js";
+import { createCameraView } from "./ui/cameraView.js";
 
 const engine = window.gestureCalculatorEngine;
 
@@ -8,7 +10,12 @@ if (!engine) {
 }
 
 const view = createCalculatorView();
+const cameraView = createCameraView();
 const render = () => view.render(engine.getState());
+
+subscribeToCameraState((state) => cameraView.render(state));
+cameraView.bindStart(() => startCamera(cameraView.videoEl));
+window.addEventListener("pagehide", stopCamera);
 
 document.querySelector(".operation-row").addEventListener("click", (event) => {
   const button = event.target.closest("button");

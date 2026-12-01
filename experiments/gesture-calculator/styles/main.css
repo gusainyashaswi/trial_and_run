@@ -65,10 +65,11 @@ h2 { font-size: 1rem; letter-spacing: -0.025em; }
 .panel-heading { gap: 1rem; }
 .camera-state { color: #f0c971; border-color: #635028; }
 
-.camera-placeholder {
+.camera-stage { margin-top: 1.25rem; }
+
+.camera-placeholder, .camera-video {
   display: grid;
   min-height: 20rem;
-  margin-top: 1.25rem;
   place-content: center;
   gap: 1rem;
   overflow: hidden;
@@ -78,6 +79,9 @@ h2 { font-size: 1rem; letter-spacing: -0.025em; }
   text-align: center;
 }
 
+.camera-video { width: 100%; object-fit: cover; background: #090d13; }
+.camera-video[hidden], .camera-placeholder[hidden] { display: none; }
+
 .camera-placeholder p { color: #abb9cb; font-size: .9rem; }
 .hand-mark { display: flex; align-items: end; justify-content: center; gap: .22rem; height: 6rem; }
 .hand-mark span { display: block; width: .72rem; border-radius: 999px; background: linear-gradient(#b7dbff, #5794e5); box-shadow: 0 0 1.2rem rgba(112, 174, 249, .45); }
@@ -86,6 +90,11 @@ h2 { font-size: 1rem; letter-spacing: -0.025em; }
 .hand-mark span:nth-child(3) { height: 6rem; }
 .hand-mark span:nth-child(4) { height: 5.25rem; }
 .hand-mark span:nth-child(5) { height: 3.9rem; }
+.camera-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem .1rem 0; }
+.camera-message { margin: 0; color: #aab9cc; font-size: .82rem; }
+.camera-actions { display: flex; gap: .5rem; flex-shrink: 0; }
+.camera-actions button { padding: .55rem .8rem; border: 1px solid #4a6d97; border-radius: .55rem; background: #233e60; color: #eaf4ff; font-weight: 700; cursor: pointer; }
+.camera-actions button:disabled { cursor: wait; opacity: .65; }
 
 .status-dot { width: .65rem; height: .65rem; border-radius: 50%; background: #e9b74d; box-shadow: 0 0 0 .3rem rgba(233, 183, 77, .12); }
 .detected-number { display: flex; flex-direction: column; justify-content: end; min-height: 8.6rem; padding: 1.25rem; margin: 1.25rem 0; border-radius: .85rem; background: #162337; }
@@ -111,5 +120,6 @@ h2 { font-size: 1rem; letter-spacing: -0.025em; }
   .mode-badge { margin-left: auto; }
   .workspace { grid-template-columns: 1fr; }
   .camera-placeholder { min-height: 16rem; }
+  .camera-controls { align-items: flex-start; flex-direction: column; }
   .operation-row .clear { margin-left: 0; }
 }

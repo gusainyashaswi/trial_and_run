@@ -37,11 +37,21 @@
             <span class="camera-state">Awaiting camera</span>
           </div>
 
-          <div class="camera-placeholder" role="img" aria-label="Camera preview placeholder">
-            <div class="hand-mark">
-              <span></span><span></span><span></span><span></span><span></span>
+          <div class="camera-stage">
+            <video class="camera-video" autoplay muted playsinline hidden></video>
+            <div class="camera-placeholder" role="img" aria-label="Camera preview placeholder">
+              <div class="hand-mark">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <p>Camera preview will appear here</p>
             </div>
-            <p>Camera preview will appear here</p>
+            <div class="camera-controls">
+              <p class="camera-message" role="status" aria-live="polite">Camera is ready to start.</p>
+              <div class="camera-actions">
+                <button type="button" class="camera-start" data-camera-action="start">Start camera</button>
+                <button type="button" class="camera-retry" data-camera-action="retry" hidden>Retry</button>
+              </div>
+            </div>
           </div>
         </article>
 
