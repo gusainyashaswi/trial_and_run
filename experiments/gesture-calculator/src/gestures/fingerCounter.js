@@ -14,8 +14,8 @@ const PINKY_PIP_INDEX = 18;
 const PINKY_TIP_INDEX = 20;
 
 const REQUIRED_LANDMARK_COUNT = 21;
-const FINGER_DISTANCE_THRESHOLD = 0.025;
-const THUMB_HORIZONTAL_DISTANCE_THRESHOLD = 0.015;
+const FINGER_EXTENSION_RATIO = 1.15;
+const THUMB_EXTENSION_RATIO = 1.2;
 const RIGHT_THUMB_DIRECTION = -1;
 const LEFT_THUMB_DIRECTION = 1;
 
@@ -33,7 +33,7 @@ function countFingers(landmarks, handedness) {
   const raisedFingers = FINGER_TIP_AND_PIP_INDICES.reduce((count, [tipIndex, pipIndex]) => {
     const tipDistance = distanceFrom(wrist, landmarks[tipIndex]);
     const pipDistance = distanceFrom(wrist, landmarks[pipIndex]);
-    return count + Number(tipDistance - pipDistance > FINGER_DISTANCE_THRESHOLD);
+    return count + Number(tipDistance >= FINGER_EXTENSION_RATIO * pipDistance);
   }, 0);
 
   return raisedFingers + Number(isThumbRaised(landmarks, handedness));
@@ -45,7 +45,7 @@ function isThumbRaised(landmarks, handedness) {
   const tipDistance = direction * (landmarks[THUMB_TIP_INDEX].x - indexMcpX);
   const ipDistance = direction * (landmarks[THUMB_IP_INDEX].x - indexMcpX);
 
-  return tipDistance - ipDistance > THUMB_HORIZONTAL_DISTANCE_THRESHOLD;
+  return tipDistance >= THUMB_EXTENSION_RATIO * ipDistance;
 }
 
 function distanceFrom(first, second) {
