@@ -34,7 +34,7 @@
               <p class="eyebrow">Camera</p>
               <h2>Hand view</h2>
             </div>
-            <span class="camera-state">Awaiting camera</span>
+            <span class="camera-state" role="status" aria-live="polite">Awaiting camera</span>
           </div>
 
           <div class="camera-stage">
@@ -54,9 +54,9 @@
                 <p class="tracking-message" role="status" aria-live="polite">Hand tracking starts when the camera is active.</p>
               </div>
               <div class="camera-actions">
-                <button type="button" class="camera-start" data-camera-action="start">Start camera</button>
-                <button type="button" class="camera-retry" data-camera-action="retry" hidden>Retry</button>
-                <button type="button" class="camera-stop" data-camera-action="stop" hidden>Stop camera</button>
+                <button type="button" class="camera-start" data-camera-action="start" aria-label="Start camera">Start camera</button>
+                <button type="button" class="camera-retry" data-camera-action="retry" aria-label="Retry camera or hand tracking" hidden>Retry</button>
+                <button type="button" class="camera-stop" data-camera-action="stop" aria-label="Stop camera" hidden>Stop camera</button>
               </div>
             </div>
           </div>
@@ -71,7 +71,7 @@
             <span class="status-dot" aria-hidden="true"></span>
           </div>
 
-          <div class="detected-number">
+          <div class="detected-number" role="group" aria-label="Detected number: waiting for hands">
             <span>Detected number</span>
             <strong>—</strong>
           </div>
@@ -110,6 +110,7 @@
 
       <p class="privacy-note">Camera processing will stay in your browser.</p>
     </main>
+    <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
     <script>
       window.module = { exports: {} };

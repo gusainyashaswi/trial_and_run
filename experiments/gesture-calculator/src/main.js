@@ -1,12 +1,13 @@
 import { createCalculatorView } from "./ui/calculatorView.js";
 import { bindKeyboard } from "./ui/keyboard.js";
-import { startCamera, stopCamera, subscribeToCameraState } from "./camera/camera.js";
+import { getCameraState, startCamera, stopCamera, subscribeToCameraState } from "./camera/camera.js";
 import { createCameraView } from "./ui/cameraView.js";
 import { getLatestHands, startTracking, stopTracking } from "./tracking/handTracker.js";
 import { createTrackingView } from "./ui/trackingView.js";
 import { createGestureStatusView } from "./ui/gestureStatusView.js";
 import { createInputStabilityView } from "./ui/inputStabilityView.js";
 import { createCommandStatusView } from "./ui/commandStatusView.js";
+import { createLiveAnnouncer } from "./ui/liveAnnouncer.js";
 
 const engine = window.gestureCalculatorEngine;
 const { countFingers } = window.gestureFingerCounter ?? {};
@@ -26,9 +27,20 @@ const trackingView = createTrackingView();
 const gestureStatusView = createGestureStatusView();
 const inputStabilityView = createInputStabilityView();
 const commandStatusView = createCommandStatusView();
+const liveAnnouncer = createLiveAnnouncer();
 const stabilizer = createStabilizer();
 const commandHold = createCommandHold();
-const render = () => view.render(engine.getState());
+let lastEngineError = null;
+const render = () => {
+  const state = engine.getState();
+  view.render(state);
+
+  if (state.error && state.error !== lastEngineError) {
+    liveAnnouncer.announce(`Error: ${state.error}`);
+  }
+
+  lastEngineError = state.error;
+};
 let trackingAttempt = 0;
 let gestureStatusFrame = null;
 const inputState = {
@@ -48,23 +60,19 @@ subscribeToCameraState((state) => {
     stopGestureStatusLoop();
     stopTracking();
     trackingView.setIdle();
+    if (state === "denied" || state === "unavailable") {
+      liveAnnouncer.announce(`Camera error: ${state === "denied" ? "access denied" : "camera unavailable"}`);
+    }
     return;
   }
 
-  const attempt = ++trackingAttempt;
   startGestureStatusLoop();
-  trackingView.setLoading();
-  startTracking(cameraView.videoEl, cameraView.canvasEl)
-    .then(() => {
-      if (attempt === trackingAttempt) trackingView.setReady();
-    })
-    .catch(() => {
-      if (attempt === trackingAttempt) trackingView.setFailure();
-    });
+  startHandTracking();
 });
 cameraView.bindControls({
   start: () => startCamera(cameraView.videoEl),
   stop: stopCamera,
+  retry: () => (getCameraState() === "active" ? startHandTracking() : startCamera(cameraView.videoEl)),
 });
 window.addEventListener("pagehide", stopCamera);
 
@@ -143,6 +151,11 @@ function updateGestureInput(combinedCounts, firstHand, timestampMs) {
         engine.backspace();
       }
       render();
+      liveAnnouncer.announce({
+        clear: "Cleared",
+        equals: "Calculated",
+        backspace: "Deleted last digit",
+      }[commandResult.command]);
     }
 
     return;
@@ -170,6 +183,7 @@ function updateGestureInput(combinedCounts, firstHand, timestampMs) {
         engine.enterDigit(result.count);
         inputState.lastAccepted = result.count;
         render();
+        liveAnnouncer.announce(`Entered ${result.count}`);
       }
     }
   } else if (inputState.state === "accepted") {
@@ -183,6 +197,23 @@ function updateGestureInput(combinedCounts, firstHand, timestampMs) {
   }
 
   renderInputStability(timestampMs);
+}
+
+function startHandTracking() {
+  const attempt = ++trackingAttempt;
+  cameraView.clearTrackingFailure();
+  trackingView.setLoading();
+  startTracking(cameraView.videoEl, cameraView.canvasEl)
+    .then(() => {
+      if (attempt === trackingAttempt) trackingView.setReady();
+    })
+    .catch(() => {
+      if (attempt === trackingAttempt) {
+        trackingView.setFailure();
+        cameraView.showTrackingFailure();
+        liveAnnouncer.announce("Hand tracking error: model failed to load");
+      }
+    });
 }
 
 function setPendingState(count, timestampMs) {
