@@ -5,12 +5,16 @@ import { createCameraView } from "./ui/cameraView.js";
 import { getLatestHands, startTracking, stopTracking } from "./tracking/handTracker.js";
 import { createTrackingView } from "./ui/trackingView.js";
 import { createGestureStatusView } from "./ui/gestureStatusView.js";
+import { createInputStabilityView } from "./ui/inputStabilityView.js";
 
 const engine = window.gestureCalculatorEngine;
 const { countFingers } = window.gestureFingerCounter ?? {};
 const { combineCounts } = window.gestureCountCombiner ?? {};
+const { createStabilizer } = window.gestureStabilizer ?? {};
+const STABLE_MS = 800;
+const COOLDOWN_MS = 600;
 
-if (!engine || !countFingers || !combineCounts) {
+if (!engine || !countFingers || !combineCounts || !createStabilizer) {
   throw new Error("Required calculator modules failed to load");
 }
 
@@ -18,9 +22,19 @@ const view = createCalculatorView();
 const cameraView = createCameraView();
 const trackingView = createTrackingView();
 const gestureStatusView = createGestureStatusView();
+const inputStabilityView = createInputStabilityView();
+const stabilizer = createStabilizer();
 const render = () => view.render(engine.getState());
 let trackingAttempt = 0;
 let gestureStatusFrame = null;
+const inputState = {
+  state: "idle",
+  pendingCount: null,
+  pendingStartedAt: null,
+  acceptedCount: null,
+  acceptedAt: null,
+  lastAccepted: null,
+};
 
 subscribeToCameraState((state) => {
   cameraView.render(state);
@@ -85,7 +99,9 @@ function startGestureStatusLoop() {
         count: countFingers(landmarks, handedness),
       }));
 
-    gestureStatusView.render(combineCounts(hands));
+    const combinedCounts = combineCounts(hands);
+    gestureStatusView.render(combinedCounts);
+    updateGestureInput(combinedCounts, performance.now());
     gestureStatusFrame = requestAnimationFrame(renderGestureStatus);
   };
 
@@ -99,4 +115,71 @@ function stopGestureStatusLoop() {
   }
 
   gestureStatusView.render(combineCounts([]));
+  resetGestureInput();
+}
+
+function updateGestureInput(combinedCounts, timestampMs) {
+  if (combinedCounts.perHand.length === 0) {
+    resetGestureInput();
+    return;
+  }
+
+  const { total } = combinedCounts;
+  const result = stabilizer.update(total, timestampMs);
+
+  if (inputState.state === "idle") {
+    setPendingState(total, timestampMs);
+  } else if (inputState.state === "pending") {
+    if (total !== inputState.pendingCount) {
+      setPendingState(total, timestampMs);
+    } else if (result?.type === "accept") {
+      inputState.state = "accepted";
+      inputState.acceptedCount = result.count;
+      inputState.acceptedAt = timestampMs;
+
+      if (result.count >= 0 && result.count <= 9) {
+        engine.enterDigit(result.count);
+        inputState.lastAccepted = result.count;
+        render();
+      }
+    }
+  } else if (inputState.state === "accepted") {
+    inputState.state = "cooldown";
+  } else if (inputState.state === "cooldown") {
+    const cooldownElapsed = timestampMs - inputState.acceptedAt >= COOLDOWN_MS;
+    const hasNewCount = total !== inputState.acceptedCount || total === 0;
+    if (cooldownElapsed && hasNewCount) {
+      setPendingState(total, timestampMs);
+    }
+  }
+
+  renderInputStability(timestampMs);
+}
+
+function setPendingState(count, timestampMs) {
+  inputState.state = "pending";
+  inputState.pendingCount = count;
+  inputState.pendingStartedAt = timestampMs;
+}
+
+function resetGestureInput() {
+  stabilizer.reset();
+  inputState.state = "idle";
+  inputState.pendingCount = null;
+  inputState.pendingStartedAt = null;
+  inputState.acceptedCount = null;
+  inputState.acceptedAt = null;
+  renderInputStability();
+}
+
+function renderInputStability(timestampMs = 0) {
+  const progressFraction = inputState.state === "pending"
+    ? (timestampMs - inputState.pendingStartedAt) / STABLE_MS
+    : 0;
+
+  inputStabilityView.render({
+    state: inputState.state,
+    progressFraction,
+    lastAccepted: inputState.lastAccepted,
+  });
 }

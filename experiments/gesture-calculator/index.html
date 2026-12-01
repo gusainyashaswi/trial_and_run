@@ -134,6 +134,14 @@
       window.gestureCountCombiner = window.module.exports;
       delete window.module;
     </script>
+    <script>
+      window.module = { exports: {} };
+    </script>
+    <script src="src/gestures/stabilizer.js"></script>
+    <script>
+      window.gestureStabilizer = window.module.exports;
+      delete window.module;
+    </script>
     <script type="module" src="src/main.js"></script>
   </body>
 </html>

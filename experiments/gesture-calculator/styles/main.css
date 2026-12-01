@@ -108,6 +108,10 @@ h2 { font-size: 1rem; letter-spacing: -0.025em; }
 .status-list div { padding: .85rem 0; border-top: 1px solid #2c3849; gap: 1rem; }
 .status-list dt { color: #aab6c8; font-size: .82rem; }
 .status-list dd { margin: 0; color: #e3eaf4; font-size: .85rem; font-weight: 650; text-align: right; }
+.status-list dd[data-state] { display: inline-grid; justify-items: end; gap: .35rem; }
+.status-list dd[data-state="accepted"] { color: #9ce7bc; text-shadow: 0 0 .8rem rgba(93, 225, 148, .55); }
+.stability-progress { display: block; width: 5rem; height: .3rem; overflow: hidden; border-radius: 999px; background: #334153; }
+.stability-progress > span { display: block; height: 100%; border-radius: inherit; background: #83b6ff; transition: width 80ms linear; }
 .status-note { margin-top: 1.25rem; color: #91a1b6; font-size: .82rem; }
 
 .operations { margin-top: 1rem; }
