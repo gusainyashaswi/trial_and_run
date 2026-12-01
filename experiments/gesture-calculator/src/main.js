@@ -6,15 +6,17 @@ import { getLatestHands, startTracking, stopTracking } from "./tracking/handTrac
 import { createTrackingView } from "./ui/trackingView.js";
 import { createGestureStatusView } from "./ui/gestureStatusView.js";
 import { createInputStabilityView } from "./ui/inputStabilityView.js";
+import { createCommandStatusView } from "./ui/commandStatusView.js";
 
 const engine = window.gestureCalculatorEngine;
 const { countFingers } = window.gestureFingerCounter ?? {};
 const { combineCounts } = window.gestureCountCombiner ?? {};
 const { createStabilizer } = window.gestureStabilizer ?? {};
+const { detectCommand, createCommandHold } = window.gestureCommands ?? {};
 const STABLE_MS = 800;
 const COOLDOWN_MS = 600;
 
-if (!engine || !countFingers || !combineCounts || !createStabilizer) {
+if (!engine || !countFingers || !combineCounts || !createStabilizer || !detectCommand || !createCommandHold) {
   throw new Error("Required calculator modules failed to load");
 }
 
@@ -23,7 +25,9 @@ const cameraView = createCameraView();
 const trackingView = createTrackingView();
 const gestureStatusView = createGestureStatusView();
 const inputStabilityView = createInputStabilityView();
+const commandStatusView = createCommandStatusView();
 const stabilizer = createStabilizer();
+const commandHold = createCommandHold();
 const render = () => view.render(engine.getState());
 let trackingAttempt = 0;
 let gestureStatusFrame = null;
@@ -88,20 +92,20 @@ function startGestureStatusLoop() {
   const renderGestureStatus = () => {
     const latestHands = getLatestHands();
     const handednesses = latestHands.handedness ?? latestHands.handednesses ?? [];
-    const hands = latestHands.landmarks
+    const detectedHands = latestHands.landmarks
       .map((landmarks, index) => ({
         landmarks,
         handedness: handednesses[index]?.[0]?.categoryName,
       }))
-      .filter(({ handedness }) => handedness === "Left" || handedness === "Right")
-      .map(({ landmarks, handedness }) => ({
+      .filter(({ handedness }) => handedness === "Left" || handedness === "Right");
+    const hands = detectedHands.map(({ landmarks, handedness }) => ({
         handedness,
         count: countFingers(landmarks, handedness),
       }));
 
     const combinedCounts = combineCounts(hands);
     gestureStatusView.render(combinedCounts);
-    updateGestureInput(combinedCounts, performance.now());
+    updateGestureInput(combinedCounts, detectedHands[0], performance.now());
     gestureStatusFrame = requestAnimationFrame(renderGestureStatus);
   };
 
@@ -115,10 +119,31 @@ function stopGestureStatusLoop() {
   }
 
   gestureStatusView.render(combineCounts([]));
+  commandHold.reset();
+  commandStatusView.render(null);
   resetGestureInput();
 }
 
-function updateGestureInput(combinedCounts, timestampMs) {
+function updateGestureInput(combinedCounts, firstHand, timestampMs) {
+  const command = firstHand ? detectCommand(firstHand.landmarks, firstHand.handedness) : null;
+  const commandResult = commandHold.update(command, timestampMs);
+  commandStatusView.render(command);
+
+  if (command !== null) {
+    resetGestureInput();
+
+    if (commandResult?.type === "run") {
+      if (commandResult.command === "clear") {
+        engine.clear();
+      } else if (commandResult.command === "equals") {
+        engine.equals();
+      }
+      render();
+    }
+
+    return;
+  }
+
   if (combinedCounts.perHand.length === 0) {
     resetGestureInput();
     return;

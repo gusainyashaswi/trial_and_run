@@ -24,17 +24,39 @@ const FINGER_TIP_AND_PIP_INDICES = [
   [PINKY_TIP_INDEX, PINKY_PIP_INDEX],
 ];
 
+const FINGER_NAME_TO_INDICES = {
+  index: [INDEX_TIP_INDEX, INDEX_PIP_INDEX],
+  middle: [MIDDLE_TIP_INDEX, MIDDLE_PIP_INDEX],
+  ring: [RING_TIP_INDEX, RING_PIP_INDEX],
+  pinky: [PINKY_TIP_INDEX, PINKY_PIP_INDEX],
+};
+
 function countFingers(landmarks, handedness) {
   validateInputs(landmarks, handedness);
 
   const wrist = landmarks[WRIST_INDEX];
   const raisedFingers = FINGER_TIP_AND_PIP_INDICES.reduce((count, [tipIndex, pipIndex]) => {
-    const tipDistance = distanceFrom(wrist, landmarks[tipIndex]);
-    const pipDistance = distanceFrom(wrist, landmarks[pipIndex]);
-    return count + Number(tipDistance >= FINGER_EXTENSION_RATIO * pipDistance);
+    return count + Number(isFingerPairExtended(landmarks, wrist, tipIndex, pipIndex));
   }, 0);
 
   return raisedFingers + Number(isThumbRaised(landmarks, handedness));
+}
+
+function isFingerExtended(landmarks, fingerName) {
+  validateLandmarks(landmarks);
+  const fingerIndices = FINGER_NAME_TO_INDICES[fingerName];
+
+  if (!fingerIndices) {
+    throw new TypeError('fingerName must be "index", "middle", "ring", or "pinky"');
+  }
+
+  return isFingerPairExtended(landmarks, landmarks[WRIST_INDEX], ...fingerIndices);
+}
+
+function isFingerPairExtended(landmarks, wrist, tipIndex, pipIndex) {
+  const tipDistance = distanceFrom(wrist, landmarks[tipIndex]);
+  const pipDistance = distanceFrom(wrist, landmarks[pipIndex]);
+  return tipDistance >= FINGER_EXTENSION_RATIO * pipDistance;
 }
 
 function isThumbRaised(landmarks, handedness) {
@@ -54,13 +76,17 @@ function distance2DFrom(first, second) {
 }
 
 function validateInputs(landmarks, handedness) {
-  if (!Array.isArray(landmarks) || landmarks.length !== REQUIRED_LANDMARK_COUNT) {
-    throw new TypeError(`landmarks must contain exactly ${REQUIRED_LANDMARK_COUNT} entries`);
-  }
+  validateLandmarks(landmarks);
 
   if (handedness !== "Left" && handedness !== "Right") {
     throw new TypeError('handedness must be "Left" or "Right"');
   }
 }
 
-module.exports = { countFingers };
+function validateLandmarks(landmarks) {
+  if (!Array.isArray(landmarks) || landmarks.length !== REQUIRED_LANDMARK_COUNT) {
+    throw new TypeError(`landmarks must contain exactly ${REQUIRED_LANDMARK_COUNT} entries`);
+  }
+}
+
+module.exports = { countFingers, isFingerExtended };

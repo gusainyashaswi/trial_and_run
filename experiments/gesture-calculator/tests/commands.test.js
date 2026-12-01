@@ -1,0 +1,83 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { detectCommand, createCommandHold } = require("../src/gestures/commands.js");
+
+test("recognizes a fist as clear", () => {
+  assert.equal(detectCommand(createFist(), "Right"), "clear");
+});
+
+test("recognizes a thumbs-up as equals", () => {
+  assert.equal(detectCommand(createThumbsUp(), "Right"), "equals");
+});
+
+test("does not treat an open palm as a command", () => {
+  assert.equal(detectCommand(createOpenPalm(), "Right"), null);
+});
+
+test("runs a held command once", () => {
+  const hold = createCommandHold();
+
+  assert.equal(hold.update("clear", 0), null);
+  assert.equal(hold.update("clear", 999), null);
+  assert.deepEqual(hold.update("clear", 1_000), { type: "run", command: "clear" });
+  assert.equal(hold.update("clear", 2_000), null);
+});
+
+test("a null frame resets the command hold", () => {
+  const hold = createCommandHold();
+
+  hold.update("equals", 0);
+  assert.equal(hold.update(null, 500), null);
+  assert.equal(hold.update("equals", 600), null);
+  assert.deepEqual(hold.update("equals", 1_600), { type: "run", command: "equals" });
+});
+
+function createFist() {
+  const landmarks = createBaseHand();
+  setThumb(landmarks, { x: 0.52, y: 0.67 }, { x: 0.53, y: 0.66 });
+  setFoldedFingers(landmarks);
+  return landmarks;
+}
+
+function createThumbsUp() {
+  const landmarks = createBaseHand();
+  setThumb(landmarks, { x: 0.55, y: 0.50 }, { x: 0.55, y: 0.20 });
+  setFoldedFingers(landmarks);
+  return landmarks;
+}
+
+function createOpenPalm() {
+  const landmarks = createBaseHand();
+  setThumb(landmarks, { x: 0.30, y: 0.62 }, { x: 0.22, y: 0.58 });
+  setExtendedFinger(landmarks, 6, 8, { x: 0.56, y: 0.52 }, { x: 0.58, y: 0.20 });
+  setExtendedFinger(landmarks, 10, 12, { x: 0.50, y: 0.47 }, { x: 0.50, y: 0.13 });
+  setExtendedFinger(landmarks, 14, 16, { x: 0.44, y: 0.50 }, { x: 0.42, y: 0.18 });
+  setExtendedFinger(landmarks, 18, 20, { x: 0.38, y: 0.57 }, { x: 0.34, y: 0.30 });
+  return landmarks;
+}
+
+function createBaseHand() {
+  const landmarks = Array.from({ length: 21 }, () => ({ x: 0.50, y: 0.65, z: 0.00 }));
+  landmarks[0] = { x: 0.50, y: 0.90, z: 0.00 };
+  landmarks[5] = { x: 0.55, y: 0.66, z: 0.00 };
+  return landmarks;
+}
+
+function setThumb(landmarks, ip, tip) {
+  landmarks[3] = { ...ip, z: 0.00 };
+  landmarks[4] = { ...tip, z: 0.00 };
+}
+
+function setFoldedFingers(landmarks) {
+  setExtendedFinger(landmarks, 6, 8, { x: 0.56, y: 0.55 }, { x: 0.54, y: 0.60 });
+  setExtendedFinger(landmarks, 10, 12, { x: 0.50, y: 0.52 }, { x: 0.50, y: 0.60 });
+  setExtendedFinger(landmarks, 14, 16, { x: 0.45, y: 0.55 }, { x: 0.45, y: 0.61 });
+  setExtendedFinger(landmarks, 18, 20, { x: 0.40, y: 0.62 }, { x: 0.40, y: 0.66 });
+}
+
+function setExtendedFinger(landmarks, pipIndex, tipIndex, pip, tip) {
+  landmarks[pipIndex] = { ...pip, z: 0.00 };
+  landmarks[tipIndex] = { ...tip, z: 0.00 };
+}
