@@ -23,7 +23,7 @@
 
       <section class="calculator-display" aria-label="Calculator display">
         <p class="display-label">Current expression</p>
-        <output class="expression" aria-live="polite">—</output>
+        <output class="expression" aria-live="polite">0</output>
         <output class="result" aria-live="polite">0</output>
       </section>
 
@@ -81,18 +81,26 @@
       <section class="operations" aria-label="Calculator operations">
         <p class="eyebrow">Operations</p>
         <div class="operation-row">
-          <button type="button" aria-label="Add">+</button>
-          <button type="button" aria-label="Subtract">−</button>
-          <button type="button" aria-label="Multiply">×</button>
-          <button type="button" aria-label="Divide">÷</button>
-          <button class="equals" type="button" aria-label="Equals">=</button>
-          <button class="clear" type="button" aria-label="Clear">C</button>
+          <button type="button" data-operation="+" aria-label="Add">+</button>
+          <button type="button" data-operation="-" aria-label="Subtract">−</button>
+          <button type="button" data-operation="*" aria-label="Multiply">×</button>
+          <button type="button" data-operation="/" aria-label="Divide">÷</button>
+          <button class="equals" type="button" data-action="equals" aria-label="Equals">=</button>
+          <button class="clear" type="button" data-action="clear" aria-label="Clear">C</button>
         </div>
       </section>
 
       <p class="privacy-note">Camera processing will stay in your browser.</p>
     </main>
 
-    <script type="module" src="modules/app.js"></script>
+    <script>
+      window.module = { exports: {} };
+    </script>
+    <script src="src/calculator/engine.js"></script>
+    <script>
+      window.gestureCalculatorEngine = window.module.exports;
+      delete window.module;
+    </script>
+    <script type="module" src="src/main.js"></script>
   </body>
 </html>
