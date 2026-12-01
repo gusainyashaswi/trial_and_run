@@ -13,13 +13,12 @@ const engine = window.gestureCalculatorEngine;
 const { countFingers } = window.gestureFingerCounter ?? {};
 const { combineCounts } = window.gestureCountCombiner ?? {};
 const { createStabilizer } = window.gestureStabilizer ?? {};
-const { detectCommand, createCommandHold } = window.gestureCommands ?? {};
-const { createFistTap } = window.gestureFistTap ?? {};
+const { detectCommand, createCommandHold, CLEAR_HOLD_MS } = window.gestureCommands ?? {};
 const STABLE_MS = 800;
 const COOLDOWN_MS = 600;
-const FIST_HINT_MS = 500;
+const ZERO_HOLD_MS = 800;
 
-if (!engine || !countFingers || !combineCounts || !createStabilizer || !detectCommand || !createCommandHold || !createFistTap) {
+if (!engine || !countFingers || !combineCounts || !createStabilizer || !detectCommand || !createCommandHold || !CLEAR_HOLD_MS) {
   throw new Error("Required calculator modules failed to load");
 }
 
@@ -31,8 +30,8 @@ const inputStabilityView = createInputStabilityView();
 const commandStatusView = createCommandStatusView();
 const liveAnnouncer = createLiveAnnouncer();
 const stabilizer = createStabilizer();
-const commandHold = createCommandHold();
-const fistTap = createFistTap();
+const commandHold = createCommandHold({ holdMs: CLEAR_HOLD_MS });
+const zeroCommandHold = createCommandHold({ holdMs: ZERO_HOLD_MS });
 let lastEngineError = null;
 const render = () => {
   const state = engine.getState();
@@ -46,7 +45,6 @@ const render = () => {
 };
 let trackingAttempt = 0;
 let gestureStatusFrame = null;
-let fistHeldAt = null;
 const inputState = {
   state: "idle",
   pendingCount: null,
@@ -134,45 +132,34 @@ function stopGestureStatusLoop() {
 
   gestureStatusView.render(combineCounts([]));
   commandHold.reset();
-  fistTap.reset();
-  fistHeldAt = null;
+  zeroCommandHold.reset();
   commandStatusView.render(null);
   resetGestureInput();
 }
 
 function updateGestureInput(combinedCounts, firstHand, timestampMs) {
   const command = firstHand ? detectCommand(firstHand.landmarks, firstHand.handedness) : null;
-  const isFist = command === "fist";
-  const fistResult = fistTap.update(isFist, timestampMs);
+  const isZeroCommand = command === "zero";
 
-  if (isFist) {
+  if (isZeroCommand) {
     commandHold.update(null, timestampMs);
-    if (fistHeldAt === null) fistHeldAt = timestampMs;
-    commandStatusView.render(
-      "fist",
-      timestampMs - fistHeldAt >= FIST_HINT_MS ? "Hold for clear" : "Release for 0",
-    );
+    const zeroResult = zeroCommandHold.update("zero", timestampMs);
+    commandStatusView.render("zero", "Hold OK for 0");
     resetGestureInput();
 
-    if (fistResult?.type === "clear") {
-      engine.clear();
+    if (zeroResult?.type === "run") {
+      engine.enterDigit(0);
+      inputState.lastAccepted = 0;
       render();
-      liveAnnouncer.announce("Cleared");
+      liveAnnouncer.announce("Entered 0");
     }
 
     return;
   }
 
-  fistHeldAt = null;
-  if (fistResult?.type === "zero") {
-    engine.enterDigit(0);
-    inputState.lastAccepted = 0;
-    render();
-    liveAnnouncer.announce("Entered 0");
-  }
-
+  zeroCommandHold.update(null, timestampMs);
   const commandResult = commandHold.update(command, timestampMs);
-  commandStatusView.render(command);
+  commandStatusView.render(command, command === "clear" ? "Hold for clear" : undefined);
 
   if (command !== null) {
     resetGestureInput();

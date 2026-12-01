@@ -4,8 +4,12 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { detectCommand, createCommandHold } = require("../src/gestures/commands.js");
 
-test("recognizes a fist as fist", () => {
-  assert.equal(detectCommand(createFist(), "Right"), "fist");
+test("recognizes a fist as clear", () => {
+  assert.equal(detectCommand(createFist(), "Right"), "clear");
+});
+
+test("recognizes an OK sign as zero", () => {
+  assert.equal(detectCommand(createOkSign(), "Right"), "zero");
 });
 
 test("recognizes a thumbs-up as equals", () => {
@@ -18,6 +22,10 @@ test("recognizes a thumbs-down as backspace", () => {
 
 test("does not treat an open palm as a command", () => {
   assert.equal(detectCommand(createOpenPalm(), "Right"), null);
+});
+
+test("does not treat a single raised index finger as a command", () => {
+  assert.equal(detectCommand(createSingleIndex(), "Right"), null);
 });
 
 test("runs a held command once", () => {
@@ -66,6 +74,24 @@ function createOpenPalm() {
   setExtendedFinger(landmarks, 10, 12, { x: 0.50, y: 0.47 }, { x: 0.50, y: 0.13 });
   setExtendedFinger(landmarks, 14, 16, { x: 0.44, y: 0.50 }, { x: 0.42, y: 0.18 });
   setExtendedFinger(landmarks, 18, 20, { x: 0.38, y: 0.57 }, { x: 0.34, y: 0.30 });
+  return landmarks;
+}
+
+function createOkSign() {
+  const landmarks = createBaseHand();
+  setThumb(landmarks, { x: 0.52, y: 0.36 }, { x: 0.50, y: 0.30 });
+  setExtendedFinger(landmarks, 10, 12, { x: 0.50, y: 0.47 }, { x: 0.50, y: 0.13 });
+  setExtendedFinger(landmarks, 14, 16, { x: 0.44, y: 0.50 }, { x: 0.42, y: 0.18 });
+  setExtendedFinger(landmarks, 18, 20, { x: 0.38, y: 0.57 }, { x: 0.34, y: 0.30 });
+  landmarks[8] = { x: 0.53, y: 0.32, z: 0.00 };
+  return landmarks;
+}
+
+function createSingleIndex() {
+  const landmarks = createBaseHand();
+  setThumb(landmarks, { x: 0.52, y: 0.67 }, { x: 0.53, y: 0.66 });
+  setFoldedFingers(landmarks);
+  setExtendedFinger(landmarks, 6, 8, { x: 0.56, y: 0.52 }, { x: 0.58, y: 0.20 });
   return landmarks;
 }
 
