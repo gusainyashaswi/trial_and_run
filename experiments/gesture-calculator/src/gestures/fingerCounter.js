@@ -14,10 +14,8 @@ const PINKY_PIP_INDEX = 18;
 const PINKY_TIP_INDEX = 20;
 
 const REQUIRED_LANDMARK_COUNT = 21;
-const FINGER_EXTENSION_RATIO = 1.15;
-const THUMB_EXTENSION_RATIO = 1.2;
-const RIGHT_THUMB_DIRECTION = -1;
-const LEFT_THUMB_DIRECTION = 1;
+const FINGER_EXTENSION_RATIO = 1.1;
+const THUMB_EXTENSION_RATIO = 1.1;
 
 const FINGER_TIP_AND_PIP_INDICES = [
   [INDEX_TIP_INDEX, INDEX_PIP_INDEX],
@@ -40,16 +38,19 @@ function countFingers(landmarks, handedness) {
 }
 
 function isThumbRaised(landmarks, handedness) {
-  const direction = handedness === "Left" ? LEFT_THUMB_DIRECTION : RIGHT_THUMB_DIRECTION;
-  const indexMcpX = landmarks[INDEX_MCP_INDEX].x;
-  const tipDistance = direction * (landmarks[THUMB_TIP_INDEX].x - indexMcpX);
-  const ipDistance = direction * (landmarks[THUMB_IP_INDEX].x - indexMcpX);
+  const indexMcp = landmarks[INDEX_MCP_INDEX];
+  const tipDistance = distance2DFrom(indexMcp, landmarks[THUMB_TIP_INDEX]);
+  const ipDistance = distance2DFrom(indexMcp, landmarks[THUMB_IP_INDEX]);
 
   return tipDistance >= THUMB_EXTENSION_RATIO * ipDistance;
 }
 
 function distanceFrom(first, second) {
   return Math.hypot(second.x - first.x, second.y - first.y, second.z - first.z);
+}
+
+function distance2DFrom(first, second) {
+  return Math.hypot(second.x - first.x, second.y - first.y);
 }
 
 function validateInputs(landmarks, handedness) {
