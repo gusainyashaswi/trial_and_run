@@ -13,8 +13,9 @@ export function createCameraView(root = document) {
   const message = root.querySelector(".camera-message");
   const startButton = root.querySelector(".camera-start");
   const retryButton = root.querySelector(".camera-retry");
+  const stopButton = root.querySelector(".camera-stop");
 
-  if (!videoEl || !placeholder || !stateLabel || !message || !startButton || !retryButton) {
+  if (!videoEl || !placeholder || !stateLabel || !message || !startButton || !retryButton || !stopButton) {
     throw new Error("Camera view elements are required");
   }
 
@@ -31,11 +32,13 @@ export function createCameraView(root = document) {
       startButton.hidden = state !== "idle";
       retryButton.hidden = state === "idle" || isActive;
       retryButton.disabled = isRequesting;
+      stopButton.hidden = !isActive;
     },
-    bindStart(handler) {
-      const requestCamera = () => handler();
+    bindControls({ start, stop }) {
+      const requestCamera = () => start();
       startButton.addEventListener("click", requestCamera);
       retryButton.addEventListener("click", requestCamera);
+      stopButton.addEventListener("click", stop);
     },
   };
 }

@@ -14,7 +14,10 @@ const cameraView = createCameraView();
 const render = () => view.render(engine.getState());
 
 subscribeToCameraState((state) => cameraView.render(state));
-cameraView.bindStart(() => startCamera(cameraView.videoEl));
+cameraView.bindControls({
+  start: () => startCamera(cameraView.videoEl),
+  stop: stopCamera,
+});
 window.addEventListener("pagehide", stopCamera);
 
 document.querySelector(".operation-row").addEventListener("click", (event) => {
