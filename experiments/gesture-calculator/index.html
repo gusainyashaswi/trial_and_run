@@ -38,15 +38,21 @@
           </div>
 
           <div class="camera-stage">
-            <video class="camera-video" autoplay muted playsinline hidden></video>
-            <div class="camera-placeholder" role="img" aria-label="Camera preview placeholder">
-              <div class="hand-mark">
-                <span></span><span></span><span></span><span></span><span></span>
+            <div class="camera-visual">
+              <video class="camera-video" autoplay muted playsinline hidden></video>
+              <canvas class="hand-canvas" aria-hidden="true" hidden></canvas>
+              <div class="camera-placeholder" role="img" aria-label="Camera preview placeholder">
+                <div class="hand-mark">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <p>Camera preview will appear here</p>
               </div>
-              <p>Camera preview will appear here</p>
             </div>
             <div class="camera-controls">
-              <p class="camera-message" role="status" aria-live="polite">Camera is ready to start.</p>
+              <div>
+                <p class="camera-message" role="status" aria-live="polite">Camera is ready to start.</p>
+                <p class="tracking-message" role="status" aria-live="polite">Hand tracking starts when the camera is active.</p>
+              </div>
               <div class="camera-actions">
                 <button type="button" class="camera-start" data-camera-action="start">Start camera</button>
                 <button type="button" class="camera-retry" data-camera-action="retry" hidden>Retry</button>

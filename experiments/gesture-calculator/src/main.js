@@ -2,6 +2,8 @@ import { createCalculatorView } from "./ui/calculatorView.js";
 import { bindKeyboard } from "./ui/keyboard.js";
 import { startCamera, stopCamera, subscribeToCameraState } from "./camera/camera.js";
 import { createCameraView } from "./ui/cameraView.js";
+import { startTracking, stopTracking } from "./tracking/handTracker.js";
+import { createTrackingView } from "./ui/trackingView.js";
 
 const engine = window.gestureCalculatorEngine;
 
@@ -11,9 +13,30 @@ if (!engine) {
 
 const view = createCalculatorView();
 const cameraView = createCameraView();
+const trackingView = createTrackingView();
 const render = () => view.render(engine.getState());
+let trackingAttempt = 0;
 
-subscribeToCameraState((state) => cameraView.render(state));
+subscribeToCameraState((state) => {
+  cameraView.render(state);
+
+  if (state !== "active") {
+    trackingAttempt += 1;
+    stopTracking();
+    trackingView.setIdle();
+    return;
+  }
+
+  const attempt = ++trackingAttempt;
+  trackingView.setLoading();
+  startTracking(cameraView.videoEl, cameraView.canvasEl)
+    .then(() => {
+      if (attempt === trackingAttempt) trackingView.setReady();
+    })
+    .catch(() => {
+      if (attempt === trackingAttempt) trackingView.setFailure();
+    });
+});
 cameraView.bindControls({
   start: () => startCamera(cameraView.videoEl),
   stop: stopCamera,

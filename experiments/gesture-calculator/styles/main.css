@@ -66,6 +66,7 @@ h2 { font-size: 1rem; letter-spacing: -0.025em; }
 .camera-state { color: #f0c971; border-color: #635028; }
 
 .camera-stage { margin-top: 1.25rem; }
+.camera-visual { position: relative; }
 
 .camera-placeholder, .camera-video {
   display: grid;
@@ -79,8 +80,9 @@ h2 { font-size: 1rem; letter-spacing: -0.025em; }
   text-align: center;
 }
 
-.camera-video { width: 100%; object-fit: cover; background: #090d13; }
-.camera-video[hidden], .camera-placeholder[hidden] { display: none; }
+.camera-video { display: block; width: 100%; background: #090d13; }
+.hand-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.camera-video[hidden], .hand-canvas[hidden], .camera-placeholder[hidden] { display: none; }
 
 .camera-placeholder p { color: #abb9cb; font-size: .9rem; }
 .hand-mark { display: flex; align-items: end; justify-content: center; gap: .22rem; height: 6rem; }
@@ -92,6 +94,7 @@ h2 { font-size: 1rem; letter-spacing: -0.025em; }
 .hand-mark span:nth-child(5) { height: 3.9rem; }
 .camera-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem .1rem 0; }
 .camera-message { margin: 0; color: #aab9cc; font-size: .82rem; }
+.tracking-message { margin: .25rem 0 0; color: #83b6ff; font-size: .76rem; }
 .camera-actions { display: flex; gap: .5rem; flex-shrink: 0; }
 .camera-actions button { padding: .55rem .8rem; border: 1px solid #4a6d97; border-radius: .55rem; background: #233e60; color: #eaf4ff; font-weight: 700; cursor: pointer; }
 .camera-actions button:disabled { cursor: wait; opacity: .65; }

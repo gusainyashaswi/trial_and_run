@@ -8,6 +8,7 @@ const STATUS_COPY = {
 
 export function createCameraView(root = document) {
   const videoEl = root.querySelector(".camera-video");
+  const canvasEl = root.querySelector(".hand-canvas");
   const placeholder = root.querySelector(".camera-placeholder");
   const stateLabel = root.querySelector(".camera-state");
   const message = root.querySelector(".camera-message");
@@ -15,12 +16,13 @@ export function createCameraView(root = document) {
   const retryButton = root.querySelector(".camera-retry");
   const stopButton = root.querySelector(".camera-stop");
 
-  if (!videoEl || !placeholder || !stateLabel || !message || !startButton || !retryButton || !stopButton) {
+  if (!videoEl || !canvasEl || !placeholder || !stateLabel || !message || !startButton || !retryButton || !stopButton) {
     throw new Error("Camera view elements are required");
   }
 
   return {
     videoEl,
+    canvasEl,
     render(state) {
       const isActive = state === "active";
       const isRequesting = state === "requesting";
@@ -28,6 +30,7 @@ export function createCameraView(root = document) {
       stateLabel.textContent = state[0].toUpperCase() + state.slice(1);
       message.textContent = STATUS_COPY[state];
       videoEl.hidden = !isActive;
+      canvasEl.hidden = !isActive;
       placeholder.hidden = isActive;
       startButton.hidden = state !== "idle";
       retryButton.hidden = state === "idle" || isActive;
