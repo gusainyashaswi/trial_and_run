@@ -118,6 +118,22 @@
       window.gestureCalculatorEngine = window.module.exports;
       delete window.module;
     </script>
+    <script>
+      window.module = { exports: {} };
+    </script>
+    <script src="src/gestures/fingerCounter.js"></script>
+    <script>
+      window.gestureFingerCounter = window.module.exports;
+      delete window.module;
+    </script>
+    <script>
+      window.module = { exports: {} };
+    </script>
+    <script src="src/gestures/combineCounts.js"></script>
+    <script>
+      window.gestureCountCombiner = window.module.exports;
+      delete window.module;
+    </script>
     <script type="module" src="src/main.js"></script>
   </body>
 </html>
