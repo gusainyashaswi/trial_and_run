@@ -6,6 +6,7 @@ const fingerCounter = typeof require === "function"
   : window.gestureFingerCounter;
 
 const DEFAULT_HOLD_MS = 1_000;
+const CLEAR_HOLD_MS = 1_500;
 const THUMB_IP_INDEX = 3;
 const THUMB_TIP_INDEX = 4;
 const INDEX_MCP_INDEX = 5;
@@ -16,6 +17,7 @@ const THUMBS_DOWN_MIN_DROP = 0.05;
 const COMMAND_CLEAR = "clear";
 const COMMAND_EQUALS = "equals";
 const COMMAND_BACKSPACE = "backspace";
+const COMMAND_FIST = "fist";
 const FINGER_NAMES = ["index", "middle", "ring", "pinky"];
 
 function detectCommand(landmarks, handedness) {
@@ -23,7 +25,7 @@ function detectCommand(landmarks, handedness) {
   const thumbExtended = isThumbExtended(landmarks);
 
   if (allFourFingersFolded && !thumbExtended) {
-    return COMMAND_CLEAR;
+    return COMMAND_FIST;
   }
 
   const thumbTipIsBelowWrist = landmarks[THUMB_TIP_INDEX].y > landmarks[WRIST_INDEX].y + THUMBS_DOWN_MIN_DROP;
@@ -97,5 +99,5 @@ function validateCommand(command, timestampMs) {
   }
 }
 
-module.exports = { detectCommand, createCommandHold };
+module.exports = { detectCommand, createCommandHold, CLEAR_HOLD_MS };
 })();

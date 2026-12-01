@@ -11,9 +11,9 @@ export function createCommandStatusView(root = document) {
   statusNote.append(" ", commandMessage);
 
   return {
-    render(command) {
+    render(command, message = command === null ? "" : `Command: ${command}`) {
       commandMessage.hidden = command === null;
-      commandMessage.textContent = command === null ? "" : `Command: ${command}`;
+      commandMessage.textContent = message;
     },
   };
 }

@@ -4,8 +4,8 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { detectCommand, createCommandHold } = require("../src/gestures/commands.js");
 
-test("recognizes a fist as clear", () => {
-  assert.equal(detectCommand(createFist(), "Right"), "clear");
+test("recognizes a fist as fist", () => {
+  assert.equal(detectCommand(createFist(), "Right"), "fist");
 });
 
 test("recognizes a thumbs-up as equals", () => {
