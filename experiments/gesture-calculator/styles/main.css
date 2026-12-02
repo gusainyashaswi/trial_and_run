@@ -112,13 +112,8 @@ h2 { font-size: 1rem; letter-spacing: -0.025em; }
 .camera-video[hidden], .hand-canvas[hidden], .camera-placeholder[hidden] { display: none; }
 
 .camera-placeholder p { color: #abb9cb; font-size: .9rem; }
-.hand-mark { display: flex; align-items: end; justify-content: center; gap: .22rem; height: 6rem; }
-.hand-mark span { display: block; width: .72rem; border-radius: 999px; background: linear-gradient(#b7dbff, #5794e5); box-shadow: 0 0 1.2rem rgba(112, 174, 249, .45); }
-.hand-mark span:nth-child(1) { height: 3rem; transform: translateY(1.25rem) rotate(-28deg); }
-.hand-mark span:nth-child(2) { height: 5rem; }
-.hand-mark span:nth-child(3) { height: 6rem; }
-.hand-mark span:nth-child(4) { height: 5.25rem; }
-.hand-mark span:nth-child(5) { height: 3.9rem; }
+.camera-placeholder-icon { width: 2.5rem; height: 1.7rem; border: 1.5px solid currentColor; border-radius: .45rem; color: #7193c2; }
+.camera-placeholder-icon::after { display: block; width: .52rem; height: .52rem; margin: .5rem auto; border: 1.5px solid currentColor; border-radius: 50%; content: ""; }
 .camera-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem .1rem 0; }
 .camera-message { margin: 0; color: #d4e0f0; font-size: .82rem; }
 .tracking-message { margin: .25rem 0 0; color: #b9d6ff; font-size: .76rem; }
@@ -215,7 +210,7 @@ button:focus-visible {
   background: linear-gradient(135deg, #edf5ff, #f8fbff);
 }
 .camera-placeholder p { color: #526175; }
-.hand-mark span { background: linear-gradient(#76a9fa, #2563eb); box-shadow: 0 0 1.2rem rgba(37, 99, 235, .25); }
+.camera-placeholder-icon { color: #5e83b6; }
 .camera-message { color: #34465d; }
 .tracking-message { color: #2458a8; }
 .camera-message[data-state="denied"], .camera-message[data-state="unavailable"], .tracking-message[data-state="error"] { color: #a11b1b; }
