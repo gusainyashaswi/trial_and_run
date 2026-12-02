@@ -169,3 +169,83 @@ h2 { font-size: 1rem; letter-spacing: -0.025em; }
   .operation-row .equals { grid-column: span 2; }
   .operation-row .clear { margin-left: 0; }
 }
+
+/* Light interface theme */
+:root {
+  color-scheme: light;
+  background: #f4f7fb;
+  color: #172033;
+}
+
+body {
+  background: radial-gradient(circle at 12% 0%, #dcecff 0, transparent 34rem), #f4f7fb;
+}
+
+button:focus-visible {
+  outline-color: #1d4ed8;
+  box-shadow: 0 0 0 6px rgba(29, 78, 216, .18);
+}
+
+.intro, .privacy-note, .status-note { color: #5d6b7e; }
+.eyebrow { color: #2563eb; }
+.mode-badge, .camera-state {
+  border-color: #c9d5e5;
+  background: #ffffffcc;
+  color: #38516e;
+}
+
+.calculator-display, .camera-panel, .status-panel, .operations {
+  border-color: #dce4ef;
+  background: rgba(255, 255, 255, .9);
+  box-shadow: 0 1rem 2.5rem rgba(27, 44, 68, .08);
+}
+
+.display-label { color: #64748b; }
+.expression { color: #526175; }
+.result { color: #172033; }
+.result[data-error] { color: #b42318; }
+.display-error { color: #9f1c16; }
+
+.camera-state { color: #8a5700; border-color: #e8c76a; }
+.camera-state[data-state="active"] { color: #166534; border-color: #97d7aa; }
+.camera-state[data-state="denied"], .camera-state[data-state="unavailable"] { color: #a11b1b; border-color: #f3b4b4; }
+
+.camera-placeholder {
+  border-color: #b9c9dc;
+  background: linear-gradient(135deg, #edf5ff, #f8fbff);
+}
+.camera-placeholder p { color: #526175; }
+.hand-mark span { background: linear-gradient(#76a9fa, #2563eb); box-shadow: 0 0 1.2rem rgba(37, 99, 235, .25); }
+.camera-message { color: #34465d; }
+.tracking-message { color: #2458a8; }
+.camera-message[data-state="denied"], .camera-message[data-state="unavailable"], .tracking-message[data-state="error"] { color: #a11b1b; }
+.camera-actions button {
+  border-color: #b7c9e6;
+  background: #edf4ff;
+  color: #1e4fa3;
+}
+
+.status-dot { background: #2563eb; box-shadow: 0 0 0 .3rem rgba(37, 99, 235, .12); }
+.detected-number { background: #eef5ff; }
+.detected-number span { color: #56729b; }
+.detected-number strong { color: #1d4ed8; }
+.status-list div { border-color: #e3eaf2; }
+.status-list dt { color: #5d6b7e; }
+.status-list dd { color: #172033; }
+.status-list dd[data-state="idle"] { color: #475569; }
+.status-list dd[data-state="pending"] { color: #1e4fa3; }
+.status-list dd[data-state="accepted"] { color: #16713a; text-shadow: none; }
+.status-list dd[data-state="cooldown"] { color: #8a5700; }
+.status-list dd[data-state="error"] { color: #a11b1b; }
+.stability-progress { background: #d8e3f1; }
+.stability-progress > span { background: #2563eb; }
+.command-status { color: #8a5700; }
+
+.operation-row button {
+  border-color: #d5deea;
+  background: #f8fafc;
+  color: #26364c;
+}
+.operation-row .equals { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+.operation-row .clear { border-color: #f1c4c1; background: #fff4f3; color: #a11b1b; }
+.debug-overlay { border-color: #93b4e7; background: rgba(247, 250, 255, .94); color: #172033; }
