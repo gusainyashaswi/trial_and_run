@@ -21,8 +21,14 @@ const COMMAND_CLEAR = "clear";
 const COMMAND_EQUALS = "equals";
 const COMMAND_BACKSPACE = "backspace";
 const COMMAND_ZERO = "zero";
+const OPERATOR_PLUS = "+";
+const OPERATOR_MINUS = "-";
+const OPERATOR_MULTIPLY = "×";
 const FINGER_NAMES = ["index", "middle", "ring", "pinky"];
 const OK_FINGER_NAMES = ["middle", "ring", "pinky"];
+const ROCK_SIGN_FINGERS = ["index", "pinky"];
+const CALL_ME_SIGN_FINGERS = ["pinky"];
+const L_SHAPE_FINGERS = ["index"];
 
 function detectCommand(landmarks, handedness) {
   if (isOkSign(landmarks)) {
@@ -44,6 +50,31 @@ function detectCommand(landmarks, handedness) {
   const thumbTipIsAboveWrist = landmarks[THUMB_TIP_INDEX].y < landmarks[WRIST_INDEX].y - THUMB_UP_Y_OFFSET;
   if (allFourFingersFolded && thumbExtended && thumbTipIsAboveWrist) {
     return COMMAND_EQUALS;
+  }
+
+  return null;
+}
+
+function detectOperator(landmarks, handedness) {
+  if (detectCommand(landmarks, handedness) !== null) {
+    return null;
+  }
+
+  const thumbExtended = isThumbExtended(landmarks);
+  const fingerStates = Object.fromEntries(
+    FINGER_NAMES.map((fingerName) => [fingerName, fingerCounter.isFingerExtended(landmarks, fingerName)]),
+  );
+
+  if (matchesFingerPose(fingerStates, thumbExtended, ROCK_SIGN_FINGERS, false)) {
+    return OPERATOR_PLUS;
+  }
+
+  if (matchesFingerPose(fingerStates, thumbExtended, CALL_ME_SIGN_FINGERS, true)) {
+    return OPERATOR_MINUS;
+  }
+
+  if (matchesFingerPose(fingerStates, thumbExtended, L_SHAPE_FINGERS, true)) {
+    return OPERATOR_MULTIPLY;
   }
 
   return null;
@@ -101,13 +132,28 @@ function isOkSign(landmarks) {
   return pinchDistance < OK_PINCH_RATIO * handSize && supportingFingersExtended;
 }
 
+function matchesFingerPose(fingerStates, thumbExtended, extendedFingers, expectedThumbState) {
+  return thumbExtended === expectedThumbState
+    && FINGER_NAMES.every((fingerName) => fingerStates[fingerName] === extendedFingers.includes(fingerName));
+}
+
 function distance2DFrom(first, second) {
   return Math.hypot(second.x - first.x, second.y - first.y);
 }
 
 function validateCommand(command, timestampMs) {
-  if (command !== null && command !== COMMAND_CLEAR && command !== COMMAND_EQUALS && command !== COMMAND_BACKSPACE && command !== COMMAND_ZERO) {
-    throw new TypeError('command must be "clear", "equals", "backspace", "zero", or null');
+  const allowedCommands = [
+    COMMAND_CLEAR,
+    COMMAND_EQUALS,
+    COMMAND_BACKSPACE,
+    COMMAND_ZERO,
+    OPERATOR_PLUS,
+    OPERATOR_MINUS,
+    OPERATOR_MULTIPLY,
+  ];
+
+  if (command !== null && !allowedCommands.includes(command)) {
+    throw new TypeError('command must be a supported gesture command or null');
   }
 
   if (!Number.isFinite(timestampMs)) {
@@ -115,5 +161,5 @@ function validateCommand(command, timestampMs) {
   }
 }
 
-module.exports = { detectCommand, createCommandHold, CLEAR_HOLD_MS };
+module.exports = { detectCommand, detectOperator, createCommandHold, CLEAR_HOLD_MS };
 })();

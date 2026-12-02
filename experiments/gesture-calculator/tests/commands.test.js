@@ -2,8 +2,8 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { detectCommand, createCommandHold } = require("../src/gestures/commands.js");
-const { createPose, setPoint } = require("./helpers/landmarks.js");
+const { detectCommand, detectOperator, createCommandHold } = require("../src/gestures/commands.js");
+const { createHand, createPose, setPoint } = require("./helpers/landmarks.js");
 
 test("recognizes a fist as clear", () => {
   assert.equal(detectCommand(createFist(), "Right"), "clear");
@@ -67,6 +67,41 @@ test("runs a command at exactly holdMs", () => {
 
   hold.update("equals", 0);
   assert.deepEqual(hold.update("equals", 1_000), { type: "run", command: "equals" });
+});
+
+test("recognizes the rock sign as plus", () => {
+  assert.equal(detectOperator(createHand({ extendedFingers: ["index", "pinky"] }), "Right"), "+");
+});
+
+test("recognizes the call-me sign as minus", () => {
+  assert.equal(detectOperator(createHand({ thumbExtended: true, extendedFingers: ["pinky"] }), "Right"), "-");
+});
+
+test("recognizes the L shape as multiply", () => {
+  assert.equal(detectOperator(createHand({ thumbExtended: true, extendedFingers: ["index"] }), "Right"), "×");
+});
+
+test("does not treat a single index finger or open palm as an operator", () => {
+  assert.equal(detectOperator(createHand({ extendedFingers: ["index"] }), "Right"), null);
+  assert.equal(detectOperator(createHand({
+    thumbExtended: true,
+    extendedFingers: ["index", "middle", "ring", "pinky"],
+  }), "Right"), null);
+});
+
+test("does not treat a thumbs-up as an operator", () => {
+  assert.equal(detectOperator(createPose("thumbsUp"), "Right"), null);
+});
+
+test("runs a held operator once and restarts when the pose changes", () => {
+  const hold = createCommandHold({ holdMs: 800 });
+
+  assert.equal(hold.update("+", 0), null);
+  assert.equal(hold.update("+", 400), null);
+  assert.equal(hold.update("-", 500), null);
+  assert.equal(hold.update("-", 1_299), null);
+  assert.deepEqual(hold.update("-", 1_300), { type: "run", command: "-" });
+  assert.equal(hold.update("-", 1_500), null);
 });
 
 function createFist() {

@@ -14,13 +14,14 @@ const engine = window.gestureCalculatorEngine;
 const { countFingers } = window.gestureFingerCounter ?? {};
 const { combineCounts } = window.gestureCountCombiner ?? {};
 const { createStabilizer } = window.gestureStabilizer ?? {};
-const { detectCommand, createCommandHold, CLEAR_HOLD_MS } = window.gestureCommands ?? {};
+const { detectCommand, detectOperator, createCommandHold, CLEAR_HOLD_MS } = window.gestureCommands ?? {};
 const STABLE_MS = 800;
 const COOLDOWN_MS = 600;
 const ZERO_HOLD_MS = 800;
+const OPERATOR_HOLD_MS = 800;
 const DEBUG = false;
 
-if (!engine || !countFingers || !combineCounts || !createStabilizer || !detectCommand || !createCommandHold || !CLEAR_HOLD_MS) {
+if (!engine || !countFingers || !combineCounts || !createStabilizer || !detectCommand || !detectOperator || !createCommandHold || !CLEAR_HOLD_MS) {
   throw new Error("Required calculator modules failed to load");
 }
 
@@ -35,6 +36,7 @@ const debugOverlay = DEBUG ? createDebugOverlay() : null;
 const stabilizer = createStabilizer();
 const commandHold = createCommandHold({ holdMs: CLEAR_HOLD_MS });
 const zeroCommandHold = createCommandHold({ holdMs: ZERO_HOLD_MS });
+const operatorHold = createCommandHold({ holdMs: OPERATOR_HOLD_MS });
 let lastEngineError = null;
 const render = () => {
   const state = engine.getState();
@@ -150,16 +152,19 @@ function stopGestureStatusLoop() {
   gestureStatusView.render(combineCounts([]));
   commandHold.reset();
   zeroCommandHold.reset();
+  operatorHold.reset();
   commandStatusView.render(null);
   resetGestureInput();
 }
 
 function updateGestureInput(combinedCounts, firstHand, timestampMs, includeDebugCommand) {
   const command = firstHand ? detectCommand(firstHand.landmarks, firstHand.handedness) : null;
+  const operator = firstHand ? detectOperator(firstHand.landmarks, firstHand.handedness) : null;
   const isZeroCommand = command === "zero";
 
   if (isZeroCommand) {
     commandHold.update(null, timestampMs);
+    operatorHold.update(null, timestampMs);
     const zeroResult = zeroCommandHold.update("zero", timestampMs);
     commandStatusView.render("zero", "Hold OK for 0");
     resetGestureInput();
@@ -199,6 +204,24 @@ function updateGestureInput(combinedCounts, firstHand, timestampMs, includeDebug
 
     return includeDebugCommand ? command : null;
   }
+
+  commandHold.update(null, timestampMs);
+  const operatorResult = operatorHold.update(operator, timestampMs);
+
+  if (operator !== null) {
+    commandStatusView.render(operator, `Hold for ${operator}`);
+    resetGestureInput();
+
+    if (operatorResult?.type === "run") {
+      engine.setOperation(operatorResult.command === "×" ? "*" : operatorResult.command);
+      render();
+      liveAnnouncer.announce(`Selected ${operatorResult.command}`);
+    }
+
+    return includeDebugCommand ? operator : null;
+  }
+
+  operatorHold.update(null, timestampMs);
 
   if (combinedCounts.perHand.length === 0) {
     resetGestureInput();
