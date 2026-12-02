@@ -66,7 +66,7 @@ h2 { font-size: 1rem; letter-spacing: -0.025em; }
   white-space: nowrap;
 }
 
-.calculator-display, .camera-panel, .status-panel, .operations {
+.calculator-display, .camera-panel, .status-panel, .operations, .gesture-guide {
   border: 1px solid #2a3546;
   border-radius: 1.25rem;
   background: rgba(23, 31, 43, .78);
@@ -145,6 +145,16 @@ h2 { font-size: 1rem; letter-spacing: -0.025em; }
 .operation-row button { min-width: 2.75rem; min-height: 2.75rem; padding: .7rem 1rem; border: 1px solid #3a4a61; border-radius: .7rem; background: #1b2736; color: #eef3fa; cursor: pointer; font-size: clamp(1.1rem, 3vw, 1.35rem); font-weight: 700; }
 .operation-row .equals { background: #75aeef; border-color: #75aeef; color: #0b192a; }
 .operation-row .clear { margin-left: auto; color: #ffb8bd; border-color: #6b3f49; background: #342126; }
+.gesture-guide { margin-top: 1rem; padding: 1.25rem; }
+.gesture-guide-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; }
+.gesture-guide-heading h2, .gesture-guide-heading p, .gesture-guide-hint { margin: 0; }
+.gesture-guide-heading > p, .gesture-guide-hint { color: #91a1b6; font-size: .82rem; }
+.gesture-guide-list { margin: 1.25rem 0 0; }
+.gesture-guide-list > div { display: grid; grid-template-columns: minmax(10.5rem, .8fr) minmax(0, 2fr); gap: 1rem; padding: .85rem 0; border-top: 1px solid #2c3849; }
+.gesture-guide-list dt { display: flex; align-items: center; gap: .55rem; color: #e3eaf4; font-size: .88rem; font-weight: 700; }
+.gesture-guide-list dt span[aria-hidden="true"] { display: inline-grid; width: 1.5rem; place-items: center; font-size: 1.1rem; }
+.gesture-guide-list dd { margin: 0; color: #aab6c8; font-size: .84rem; line-height: 1.45; }
+.gesture-guide-hint { margin-top: 1rem; }
 .privacy-note { margin-top: 1rem; color: #8291a5; font-size: .75rem; text-align: center; }
 
 @media (max-width: 599.98px) {
@@ -155,12 +165,14 @@ h2 { font-size: 1rem; letter-spacing: -0.025em; }
   .camera-controls { align-items: flex-start; flex-direction: column; }
   .camera-actions { width: 100%; }
   .camera-actions button { flex: 1 1 2.75rem; }
-  .camera-panel, .status-panel, .operations { padding: 1rem; }
+  .camera-panel, .status-panel, .operations, .gesture-guide { padding: 1rem; }
   .calculator-display { padding: 1.1rem 1rem; }
   .operation-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
   .operation-row button { width: 100%; min-width: 0; padding-inline: .4rem; }
   .operation-row .equals { grid-column: span 2; }
   .operation-row .clear { margin-left: 0; }
+  .gesture-guide-heading { align-items: flex-start; flex-direction: column; }
+  .gesture-guide-list > div { grid-template-columns: 1fr; gap: .35rem; }
 }
 
 /* Light interface theme */
@@ -187,7 +199,7 @@ button:focus-visible {
   color: #38516e;
 }
 
-.calculator-display, .camera-panel, .status-panel, .operations {
+.calculator-display, .camera-panel, .status-panel, .operations, .gesture-guide {
   border-color: #dce4ef;
   background: rgba(255, 255, 255, .9);
   box-shadow: 0 1rem 2.5rem rgba(27, 44, 68, .08);
@@ -240,4 +252,8 @@ button:focus-visible {
 }
 .operation-row .equals { background: #2563eb; border-color: #2563eb; color: #ffffff; }
 .operation-row .clear { border-color: #f1c4c1; background: #fff4f3; color: #a11b1b; }
+.gesture-guide-heading > p, .gesture-guide-hint { color: #5d6b7e; }
+.gesture-guide-list > div { border-color: #e3eaf2; }
+.gesture-guide-list dt { color: #26364c; }
+.gesture-guide-list dd { color: #526175; }
 .debug-overlay { border-color: #93b4e7; background: rgba(247, 250, 255, .94); color: #172033; }
